@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Kick-off Agent: MVP Mockup</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F2F5F4; --panel: #FCFDFD; --line: #D5E3E6; --line-2: #E6EDEF;
+    --ink: #1F2A30; --soft: #4A5A60; --muted: #6B7B80;
+    --deep: #00566B; --teal: #00677F; --blue: #0093AF; --sky: #CFE8EE; --mist: #EEF6F8;
+    --green: #6E8B3D; --green-d: #4F6A26; --leaf: #E9F0DD;
+    --amber: #9A6A00; --amber-bg: #FBF1D6; --red: #A63A2B; --red-bg: #F8E3DF;
+    --ol: #0F6CBD; --word: #185ABD;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Outfit", "Segoe UI", Arial, sans-serif; font-size: 15px; line-height: 1.45; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  /* App shell */
+  .app { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: auto auto 1fr; height: 100vh; }
+  header.top { grid-column: 1 / -1; background: var(--deep); color: #F4F8F8; }
+  header.top .in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding: 12px 20px; }
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--sky); }
+  .crumbs .sep { opacity: .6; }
+  .crumbs b { color: #F4F8F8; font-weight: 600; }
+  .crumbs .agent { display: inline-flex; align-items: center; gap: 6px; }
+  .crumbs .agent i { width: 8px; height: 8px; border-radius: 50%; background: #9FD3A0; display: inline-block; }
+  .projbox { margin-left: auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .projbox .p { text-align: right; font-size: 12px; color: var(--sky); }
+  .projbox .p b { display: block; font-size: 16px; color: #F4F8F8; font-weight: 600; }
+  .vswitch { display: inline-flex; background: rgba(255,255,255,.12); border-radius: 8px; padding: 3px; }
+  .vswitch button { border: none; background: transparent; color: var(--sky); padding: 5px 12px; border-radius: 6px; font-weight: 600; font-size: 13px; }
+  .chatbtn { border: 1px solid var(--sky); background: transparent; color: #F4F8F8; border-radius: 8px; padding: 6px 12px; font-weight: 600; font-size: 13px; }
+  .chatbtn:hover { background: rgba(255,255,255,.1); }
+  .strip { grid-column: 1 / -1; display: flex; height: 4px; } .strip i:first-child { flex: 3; background: var(--green); } .strip i:last-child { flex: 1; background: var(--blue); }
+
+  nav.side { background: var(--panel); border-right: 1px solid var(--line); padding: 14px 10px; overflow-y: auto; }
+  nav.side button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; border: none; background: none; padding: 9px 12px; border-radius: 8px; color: var(--soft); font-weight: 500; margin-bottom: 2px; }
+  nav.side button:hover { background: var(--mist); }
+  nav.side button[aria-current="true"] { background: var(--mist); color: var(--deep); font-weight: 600; box-shadow: inset 3px 0 0 var(--blue); }
+  nav.side .grp { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); padding: 14px 12px 6px; font-weight: 600; }
+  nav.side .today { margin: 16px 8px 0; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 8px; font-size: 12.5px; color: var(--muted); }
+  .count { min-width: 22px; padding: 0 6px; border-radius: 10px; background: var(--amber-bg); color: var(--amber); font-size: 12px; font-weight: 600; text-align: center; }
+  .count.red { background: var(--red-bg); color: var(--red); }
+
+  main { overflow-y: auto; padding: 22px 26px 50px; min-width: 0; }
+
+  .ph { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; border-radius: 4px; padding: 1px 6px; vertical-align: 2px; white-space: nowrap; }
+  .ph1 { background: var(--leaf); color: var(--green-d); }
+  .ph2 { background: #E1F0F4; color: #1E6E82; }
+  .ph3 { background: #EEE8F5; color: #5B4A7A; }
+  .tbd { background: var(--amber-bg); color: var(--amber); }
+
+  h2 { font-size: 24px; font-weight: 600; color: var(--deep); margin: 0 0 4px; }
+  h3 { font-size: 17px; font-weight: 600; margin: 0 0 10px; color: var(--deep); }
+  h4 { font-size: 13px; font-weight: 600; margin: 0 0 6px; color: var(--soft); text-transform: uppercase; letter-spacing: .8px; }
+  p.lede { margin: 0 0 18px; color: var(--soft); max-width: 80ch; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 1100px) { .g2, .g3 { grid-template-columns: 1fr; } }
+  .muted { color: var(--muted); font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .spacer { flex: 1; }
+
+  .btn { border: 1px solid var(--teal); background: var(--teal); color: #F4F8F8; border-radius: 7px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+  .btn:hover { background: var(--deep); }
+  .btn.ghost { background: transparent; color: var(--teal); }
+  .btn.ghost:hover { background: var(--mist); }
+  .btn.green { background: var(--green-d); border-color: var(--green-d); }
+  .btn.small { padding: 4px 9px; font-size: 13px; }
+  .btn.ol { background: var(--ol); border-color: var(--ol); }
+  .btn[disabled] { opacity: .45; cursor: default; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .kpi b { display: block; font-size: 28px; font-weight: 600; color: var(--deep); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .kpi b.red { color: var(--red); } .kpi b.amber { color: var(--amber); } .kpi b.green { color: var(--green-d); }
+  .kpi span { font-size: 13px; color: var(--muted); }
+
+  .pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 2px 10px 2px 8px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .st-none { background: #EEF1F2; color: #56656A; }
+  .st-drafted { background: #E1F0F4; color: #1E6E82; }
+  .st-review { background: var(--amber-bg); color: var(--amber); }
+  .st-approved { background: var(--leaf); color: var(--green-d); }
+  .st-shared { background: var(--deep); color: #fff; }
+  .st-overdue { background: var(--red-bg); color: var(--red); }
+  .st-progress { background: #E1F0F4; color: #1E6E82; }
+  .st-done { background: var(--leaf); color: var(--green-d); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 6px; background: var(--mist); color: var(--deep); border: 1px solid var(--sky); white-space: nowrap; }
+  .tag.lock { background: #F4EFE3; color: #6B5320; border-color: #E6D8B5; }
+  .od { color: var(--red); font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); padding: 8px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  td { padding: 8px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+  tr.late td { background: #FDF6F4; }
+  tr.cat td { background: var(--mist); font-weight: 600; color: var(--deep); font-size: 13px; }
+
+  .banner { border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; background: var(--mist); color: var(--deep); border: 1px solid var(--sky); }
+  .banner.warn { background: var(--amber-bg); color: #5A4300; border-color: #EBD9A2; }
+  .banner.ok { background: var(--leaf); color: var(--green-d); border-color: #CFDDB8; }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px; z-index: 50; max-width: 90vw; }
+
+  /* Architecture stack */
+  .stack { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .stack .box { border: 1.5px solid var(--teal); border-radius: 10px; padding: 8px 14px; background: #fff; text-align: center; min-width: 240px; font-size: 14px; }
+  .stack .box.me { background: var(--deep); color: #fff; border-color: var(--deep); }
+  .stack .box.dash { border-style: dashed; color: var(--muted); }
+  .stack .box small { display: block; font-size: 12px; color: var(--muted); }
+  .stack .box.me small { color: var(--sky); }
+  .stack .arr { color: var(--teal); font-size: 13px; }
+
+  /* Doc preview */
+  .docwrap { display: grid; grid-template-columns: 250px 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 1100px) { .docwrap { grid-template-columns: 1fr; } }
+  .doclist button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 6px; text-align: left; border: 1px solid transparent; background: none; padding: 7px 9px; border-radius: 7px; font-size: 13.5px; color: var(--soft); }
+  .doclist button:hover { background: var(--mist); }
+  .doclist button.on { background: var(--mist); border-color: var(--sky); color: var(--deep); font-weight: 600; }
+  .doclist .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .wordapp { border: 1px solid #C8CDD3; border-radius: 8px; overflow: hidden; background: #E9ECEF; }
+  .wordbar { background: var(--word); color: #fff; display: flex; align-items: center; gap: 12px; padding: 7px 14px; font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; }
+  .wordbar b { font-weight: 600; }
+  .wordbar .wl { background: #fff; color: var(--word); border-radius: 3px; font-weight: 800; padding: 0 5px; font-size: 12px; }
+  .wordrib { background: #F3F3F3; border-bottom: 1px solid #D5D5D5; padding: 6px 14px; font-family: "Segoe UI", Arial, sans-serif; font-size: 12.5px; color: #444; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .paperzone { padding: 24px; max-height: calc(100vh - 290px); overflow-y: auto; }
+  .paper { background: #fff; max-width: 8.5in; margin: 0 auto; padding: .8in .85in; box-shadow: 0 1px 4px rgba(0,0,0,.18); font-family: Calibri, "Segoe UI", "Outfit", Arial, sans-serif; font-size: 11pt; line-height: 1.4; color: #222; }
+  .paper .samp { display: inline-block; border: 1px solid #C9A227; background: #FFF8E1; color: #7A5D00; font-size: 9pt; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 1px 7px; border-radius: 3px; }
+  .paper .dochead { border-bottom: 3px solid var(--deep); padding-bottom: 8px; margin: 10px 0 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .paper .dochead .t { font-size: 20pt; color: var(--deep); font-weight: 600; line-height: 1.15; }
+  .paper .dochead .hga { font-weight: 800; color: var(--deep); letter-spacing: 2px; font-size: 13pt; }
+  .paper h5 { font-size: 12pt; color: var(--teal); margin: 16px 0 6px; font-weight: 700; }
+  .paper h6 { font-size: 10.5pt; color: var(--deep); margin: 10px 0 4px; font-weight: 700; }
+  .paper table { font-size: 10pt; margin: 4px 0 8px; }
+  .paper th { background: var(--mist); color: var(--deep); font-size: 9pt; letter-spacing: .4px; padding: 5px 7px; border: 1px solid #D5E3E6; }
+  .paper td { padding: 5px 7px; border: 1px solid #E1E8EA; }
+  .paper ul, .paper ol { margin: 4px 0 8px; padding-left: 20px; }
+  .paper li { margin: 2px 0; }
+  .paper .grp { display: inline-block; font-size: 8.5pt; font-weight: 700; color: var(--green-d); background: var(--leaf); border-radius: 3px; padding: 0 5px; margin-left: 4px; }
+  .paper .who { margin-top: 18px; border-top: 1px solid #DDD; padding-top: 8px; font-size: 9pt; color: #666; }
+  .paper .foot { margin-top: 22px; font-size: 8.5pt; color: #888; display: flex; justify-content: space-between; }
+  .paper .kv { display: grid; grid-template-columns: 150px 1fr; gap: 3px 10px; font-size: 10.5pt; }
+  .paper .kv dt { color: #666; } .paper .kv dd { margin: 0; }
+  .paper .box2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  .paper .cardp { border: 1px solid #D5E3E6; border-left: 4px solid var(--teal); border-radius: 4px; padding: 7px 10px; }
+  .paper .cardp.g { border-left-color: var(--green); }
+  .paper .priv { background: #F4EFE3; border: 1px solid #E6D8B5; color: #6B5320; padding: 6px 10px; border-radius: 4px; font-size: 10pt; margin-bottom: 10px; }
+
+  /* Outlook */
+  .olmail { border: 1px solid #D1D5DB; border-radius: 8px; background: #fff; overflow: hidden; font-family: "Segoe UI", "Outfit", Arial, sans-serif; color: #1F2A30; }
+  .olmail .bar { background: var(--ol); color: #fff; padding: 6px 12px; font-size: 12px; font-weight: 600; }
+  .olmail .hd { padding: 10px 14px; border-bottom: 1px solid #EEF0F3; font-size: 13px; color: #4B5563; }
+  .olmail .hd b { color: #111827; }
+  .olmail .bd { padding: 12px 14px 14px; font-size: 14px; }
+  .olmail .bd ul { padding-left: 18px; margin: 6px 0 12px; }
+  .teams { display: inline-flex; align-items: center; gap: 6px; background: #EEF0FA; color: #464EB8; border-radius: 6px; padding: 4px 9px; font-size: 13px; font-weight: 600; }
+  .attach { display: inline-flex; gap: 6px; align-items: center; border: 1px solid #D1D5DB; border-radius: 6px; padding: 4px 9px; font-size: 13px; margin: 2px 6px 2px 0; }
+  .attach i { font-style: normal; background: var(--word); color: #fff; border-radius: 2px; font-size: 10px; font-weight: 800; padding: 0 4px; }
+
+  /* At the meeting */
+  .stage { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .stage .hero { background: linear-gradient(120deg, var(--deep), var(--teal) 70%, var(--blue)); color: #fff; padding: 30px 36px 26px; }
+  .stage .hero small { color: var(--sky); font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 600; }
+  .stage .hero h1 { margin: 6px 0 4px; font-size: 36px; font-weight: 600; line-height: 1.1; }
+  .stage .hero p { margin: 0; color: #E3F2F5; font-size: 16px; }
+  .stage .sbody { padding: 24px 36px 30px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px 36px; }
+  @media (max-width: 1100px) { .stage .sbody { grid-template-columns: 1fr; } }
+  .stage h4 { color: var(--teal); margin-bottom: 10px; }
+  .values { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .values div { background: var(--mist); border-radius: 10px; padding: 12px 14px; font-size: 16px; color: var(--deep); font-weight: 500; }
+  .targets div { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line-2); font-size: 15.5px; }
+  .targets div span { color: var(--muted); font-size: 13px; margin-left: auto; white-space: nowrap; }
+  .tl { display: flex; gap: 0; margin-top: 6px; }
+  .tl div { flex: 1; border-top: 6px solid var(--sky); padding: 8px 6px 0; font-size: 13px; color: var(--soft); }
+  .tl div b { display: block; color: var(--deep); font-size: 14px; }
+  .tl div.now { border-top-color: var(--green); }
+  .leads { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+  .leads div { border: 1.5px dashed var(--line); border-radius: 10px; padding: 9px 11px; font-size: 14px; color: var(--soft); }
+  .leads div b { display: block; color: var(--deep); }
+  .fw { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; }
+  .fw span { background: var(--leaf); color: var(--green-d); border-radius: 6px; padding: 6px 8px; font-size: 13px; font-weight: 600; text-align: center; }
+  .qs li { margin: 6px 0; font-size: 15.5px; }
+  body.presenting .app { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+  body.presenting header.top, body.presenting .strip, body.presenting nav.side, body.presenting .noprez { display: none; }
+  body.presenting main { padding: 16px; }
+  body.presenting .stage .hero h1 { font-size: 44px; }
+
+  /* Diff */
+  .diff { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 14px; margin: 8px 0 10px; background: #fff; }
+  .diff div { padding: 5px 10px 5px 30px; position: relative; border-bottom: 1px solid var(--line-2); }
+  .diff div:last-child { border-bottom: none; }
+  .diff div::before { position: absolute; left: 10px; font-weight: 700; }
+  .diff .del { background: #FCEDEA; color: #7A2A1F; text-decoration: line-through; text-decoration-color: rgba(166,58,43,.5); }
+  .diff .del::before { content: "−"; text-decoration: none; color: var(--red); }
+  .diff .add { background: #EEF5E4; color: #33461A; }
+  .diff .add::before { content: "+"; color: var(--green-d); }
+  .diff .ctx { color: var(--muted); }
+  .chg { margin-bottom: 14px; }
+  .chg.done { opacity: .75; }
+
+  /* Deliverables */
+  .dnum { width: 28px; height: 28px; border-radius: 50%; background: var(--deep); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; flex: none; }
+  .life { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 12px 0 0; }
+  .life div { border-top: 5px solid var(--sky); padding: 6px 4px 0; font-size: 12.5px; color: var(--soft); }
+  .life div b { display: block; color: var(--deep); font-size: 13px; }
+  .life div.done { border-top-color: var(--green); }
+  .life div.now { border-top-color: #E2B84C; }
+  .paper .toc { font-size: 9.5pt; color: #444; background: var(--mist); border-radius: 4px; padding: 6px 10px; margin-bottom: 4px; }
+  .doclist .secs { margin: 2px 0 6px; border-left: 2px solid var(--sky); margin-left: 12px; }
+  .doclist .secs button { padding: 4px 9px; font-size: 12.5px; }
+
+  /* Iris */
+  .irisapp { background: #1F1F1F; color: #ECECEC; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; height: calc(100vh - 250px); min-height: 520px; font-family: "Segoe UI", "Outfit", Arial, sans-serif; }
+  .irishead { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #333; font-size: 14px; color: #BDBDBD; flex-wrap: wrap; }
+  .irishead b { color: #fff; font-size: 16px; }
+  .irishead .agentpick { background: #2C2C2C; border: 1px solid #444; border-radius: 8px; padding: 4px 10px; color: #fff; }
+  .msgs { flex: 1; overflow-y: auto; padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; }
+  .bub { max-width: 82%; padding: 9px 13px; border-radius: 14px; font-size: 14.5px; }
+  .bub.me { align-self: flex-end; background: #2F2F2F; color: #fff; }
+  .bub.ai { align-self: flex-start; max-width: 100%; padding: 2px 0; }
+  .bub.ai ul, .bub.ai ol { margin: 6px 0; padding-left: 20px; } .bub.ai li { margin: 3px 0; }
+  .bub .tool { font-size: 12.5px; color: #A8A8A8; margin-bottom: 6px; }
+  .bub .tool b { color: #DADADA; font-weight: 600; }
+  .bub .src { font-size: 12px; color: #9A9A9A; margin-top: 6px; }
+  .bub .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .bub .btn.ghost { color: #7FD0E2; border-color: #4A7F8C; }
+  .bub .btn.ghost:hover { background: #2A3A3E; }
+  .bub .approve { border: 1px dashed #8A6E2A; background: #3A3220; color: #F0D9A0; border-radius: 8px; padding: 8px 10px; font-size: 13px; margin-top: 8px; }
+  .bub .done-note { border: 1px solid #4F6A26; background: #26301A; color: #CFE3B0; border-radius: 8px; padding: 8px 10px; font-size: 13px; margin-top: 8px; }
+  .bub .olmail { margin-top: 8px; max-width: 560px; }
+  .bub table { font-size: 13.5px; max-width: 640px; } .bub th { background: transparent; color: #9A9A9A; border-color: #3A3A3A; } .bub td { border-color: #333; }
+  .bub .od { color: #F19A88; }
+  .sugg { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 22px 10px; }
+  .sugg button { border: 1px solid #444; background: #2A2A2A; color: #DDD; border-radius: 999px; padding: 4px 11px; font-size: 12.5px; }
+  .sugg button:hover { background: #333; }
+  .chatin { display: flex; gap: 8px; padding: 12px 22px 16px; border-top: 1px solid #333; }
+  .chatin input { flex: 1; border: 1px solid #444; border-radius: 8px; padding: 8px 10px; background: #2A2A2A; color: #fff; }
+
+  @media (max-width: 1000px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: auto auto auto 1fr; }
+    nav.side { display: flex; overflow-x: auto; padding: 6px; border-right: none; border-bottom: 1px solid var(--line); }
+    nav.side .grp, nav.side .today { display: none; }
+    nav.side button { width: auto; white-space: nowrap; }
+  }
+</style>
+<link rel="stylesheet" href="collab.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="files.js"></script>
+<script src="collab.js"></script>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Sample data (all fictional) ----------
+  const TODAY = "2027-01-13";
+  const PROJECT = "Riverside Health Pavilion (sample)";
+  const TEAM = {
+    dana: {name: "Dana Ortiz", role: "Principal in charge"},
+    sam: {name: "Sam Patel", role: "Project manager"},
+    hannah: {name: "Hannah Kim", role: "Design lead"},
+    marcus: {name: "Marcus Lee", role: "Sustainability lead"},
+    priya: {name: "Priya Shah", role: "Interiors lead"},
+    tom: {name: "Tom Becker", role: "Mechanical engineer"},
+    kelly: {name: "Kelly Moran", role: "Technical lead"},
+    aisha: {name: "Aisha Brown", role: "Marketing"}
+  };
+  const P = k => TEAM[k].name;
+
+  // Canonical leads. "pre" = already known before the meeting.
+  const LEADS = [
+    {role: "Sustainability", who: "marcus", pre: true},
+    {role: "Equity", who: "priya"},
+    {role: "Stakeholder Engagement", who: "hannah"},
+    {role: "Quality", who: "kelly"},
+    {role: "Research", who: "tom"},
+    {role: "Project Story Champion", who: "priya"},
+    {role: "Marketing coordinator", who: "aisha", pre: true}
+  ];
+  const TO_NAME = "to name at the meeting";
+  const leadName = (l, v) => v === 1 && !l.pre ? TO_NAME : P(l.who);
+
+  const STATUS = {none: "Not started", drafted: "AI drafted", review: "Waiting for review", approved: "Approved", shared: "Shared"};
+  const SDOT = {none: "#C9D3D6", drafted: "#7FB8C6", review: "#E2B84C", approved: "#6E8B3D", shared: "#00566B"};
+
+  // The four deliverables
+  const DELIV = [
+    {id: "invite", n: 1, name: "Invite with agenda", sub: "One Outlook invite. The agenda (HGA Project Kick-Off Template topics) is in the body, with the Teams link and a link to the Brief draft.", to: "All attendees", when: "Before the meeting", status: "shared", upd: "Jan 5 · sent after Sam Patel approved it",
+      who: ["sends it, then reminders 2 days and 1 hour before", "drafts the agenda from the template and the proposal", "the PM approves once"]},
+    {id: "brief", n: 2, name: "Project Kick-off Brief", sub: "One living document. Drafted before the meeting, shown on screen at it, recap added after, kept current at each phase.", to: "Team", when: "Before, at, after, later", status: "review", upd: "v2 draft · Jan 12, 3:10 pm · recap added from Sam's notes",
+      who: ["keeps the version history and saves it to the project site", "drafts it and adds the recap from the PM's notes", "the PM approves each version before it is shared"]},
+    {id: "tracker", n: 3, name: "Kick-off tracker", sub: "Action items and decisions in one list, each with an owner. Actions have a due date, status and automatic follow-up.", to: "Team; each owner gets their own items", when: "After, kept current", status: "shared", upd: "Live on the project site · updated Jan 13, 8:00 am", live: true,
+      who: ["reminds owners and follows up on overdue items", "pulls items and decisions from the notes", "owners mark items done; the PM confirms new items"]},
+    {id: "notes", n: 4, name: "PM and Principal notes", sub: "Team goals and mentorship. Separate only because access is restricted.", to: "PM and Principal only", when: "After", status: "drafted", upd: "Jan 12, 3:15 pm · drafted from the development-opportunity topics", lock: true,
+      who: ["nothing; stays private", "drafts from the development-opportunity topics", "the PM and Principal review"]}
+  ];
+  const D = id => DELIV.find(o => o.id === id);
+
+  // Kick-off tracker: actions and decisions in one list
+  const ITEMS = [
+    {id: "a1", type: "Action", text: "Share proposal and interview deck with the whole team", who: "dana", due: "2027-01-07", st: "done", from: "Prep"},
+    {id: "a2", type: "Action", text: "File pursuit materials in Presentations/Marketing on the project site", who: "aisha", due: "2027-01-08", st: "open", from: "Prep", sent: 2},
+    {id: "a3", type: "Action", text: "Confirm Specifications and BIM coordinator staffing", who: "kelly", due: "2027-01-11", st: "open", from: "Prep", sent: 1},
+    {id: "d1", type: "Decision", topic: "All-electric", text: "Carry all-electric as the base concept into SD; confirm after SD. Tom Becker prices heat pumps against a gas baseline. Budget contingency goes to the client kick-off (Feb 2).", by: "Dana Ortiz, Sam Patel, with the team", dst: "Internal; to confirm with client", from: "Kick-off"},
+    {id: "d2", type: "Decision", topic: "LEED", text: "Work toward LEED v5 Gold as the internal target until the client confirms.", by: "Team", dst: "Internal; to confirm with client", from: "Kick-off"},
+    {id: "d3", type: "Decision", topic: "AIA 2030", text: "The project qualifies. Report through DDx; Marcus Lee sets up the DDx project.", by: "Marcus Lee, with the team", dst: "Agreed", from: "Kick-off"},
+    {id: "d4", type: "Decision", topic: "Daylight and views", text: "Daylight and views in every exam room is a design goal. Hannah Kim leads the design study; Tom Becker, as Research lead, frames it as a research opportunity.", by: "Team", dst: "Internal draft", from: "Kick-off"},
+    {id: "d5", type: "Decision", topic: "Ways of working", text: "Weekly internal coordination Tuesdays 9:00 in Teams. Charrettes booked at least two weeks ahead so every discipline can attend.", by: "Team", dst: "Agreed", from: "Kick-off"},
+    {id: "d6", type: "Decision", topic: "Leads", text: "Sustainability: Marcus Lee. Equity: Priya Shah. Stakeholder Engagement: Hannah Kim. Quality: Kelly Moran. Research: Tom Becker. Project Story Champion: Priya Shah. Marketing coordinator: Aisha Brown.", by: "Dana Ortiz, Sam Patel", dst: "Agreed", from: "Kick-off"},
+    {id: "a4", type: "Action", text: "Check SE 2050 with the structural consultant", who: "marcus", due: "2027-01-19", st: "progress", from: "Kick-off"},
+    {id: "a5", type: "Action", text: "Write up the agreed communication protocols in the project Teams channel", who: "sam", due: "2027-01-15", st: "done", from: "Kick-off"},
+    {id: "a6", type: "Action", text: "Outline the stakeholder engagement approach for the client kick-off", who: "hannah", due: "2027-01-27", st: "open", from: "Kick-off", note: "Stakeholder Engagement lead"},
+    {id: "a7", type: "Action", text: "Ask the client whether the community wellness room is used after hours", who: "dana", due: "2027-01-22", st: "open", from: "Kick-off"},
+    {id: "a8", type: "Action", text: "Price the all-electric heat-pump option against a gas baseline", who: "tom", due: "2027-01-29", st: "progress", from: "Kick-off"},
+    {id: "a9", type: "Action", text: "Outline the daylight and views study for exam rooms", who: "hannah", due: "2027-02-05", st: "open", from: "Kick-off", note: "with Tom Becker (Research lead)"},
+    {id: "a10", type: "Action", text: "Set the marketing touch-point schedule with the Story Champion (Priya Shah)", who: "aisha", due: "2027-01-29", st: "open", from: "Kick-off"},
+    {id: "a11", type: "Action", text: "Set up the DDx project for AIA 2030 reporting and start the AIA COTE SuperSpreadsheet", who: "marcus", due: "2027-02-12", st: "open", from: "Kick-off"}
+  ];
+  const ACTS = () => ITEMS.filter(i => i.type === "Action");
+  const DECS = () => ITEMS.filter(i => i.type === "Decision");
+
+  // Changes to the Brief (shown as before/after, approved by the PM)
+  const CHANGES = [
+    {id: "c1", title: "Team and leads", sec: "Team and leads", from: "Sam Patel's notes, pasted Jan 12, 2:40 pm", st: "pending", brief: true,
+      lines: [["ctx", "Sustainability lead: Marcus Lee"], ["del", "Equity lead: to name at the meeting"], ["add", "Equity lead: Priya Shah"], ["del", "Stakeholder Engagement lead: to name at the meeting"], ["add", "Stakeholder Engagement lead: Hannah Kim"], ["del", "Quality lead: to name at the meeting"], ["add", "Quality lead: Kelly Moran"], ["del", "Research lead: to name at the meeting"], ["add", "Research lead: Tom Becker"], ["del", "Project Story Champion: to name at the meeting"], ["add", "Project Story Champion: Priya Shah"], ["ctx", "Marketing coordinator: Aisha Brown"]]},
+    {id: "c2", title: "Goals and sustainability targets", sec: "Goals; Sustainability targets", from: "Sam Patel's notes, pasted Jan 12, 2:40 pm", st: "pending", brief: true,
+      lines: [["del", "Energy: explore all-electric"], ["add", "Energy: all-electric is the base concept for SD; confirm after SD. Pricing against gas due Jan 29 (Tom Becker)"], ["del", "Well-being: daylight and views in exam rooms (to discuss)"], ["add", "Well-being: daylight and views in every exam room; design study led by Hannah Kim"], ["add", "Discovery: daylight study as a research opportunity (Tom Becker, Research lead)"], ["ctx", "Status: internal draft, not yet confirmed with the client"]]},
+    {id: "c3", title: "Decisions, open questions and next meetings", sec: "Decisions; Open questions; Next meetings", from: "Sam Patel's notes, pasted Jan 12, 2:40 pm", st: "pending", brief: true,
+      lines: [["add", "Decisions: all-electric, LEED v5 Gold, AIA 2030 with DDx, daylight and views, ways of working, leads (6 decisions)"], ["del", "Open question: is all-electric the base concept?"], ["add", "Open question: SE 2050, to check with the structural consultant"], ["add", "Next meetings: weekly coordination Tuesdays 9:00 from Jan 19; client kick-off Tue Feb 2, 2027"], ["ctx", "New action items go to the Kick-off tracker, not into the Brief."]]},
+    {id: "c4", title: "Pricing date for the all-electric option (held for the PM)", sec: "Decisions; Kick-off tracker", from: "Tom Becker, by Teams reply, Jan 13, 8:20 am", st: "pending", held: true,
+      lines: [["del", "Pricing for all-electric option: Jan 29"], ["add", "Pricing for all-electric option: Feb 3 (needs utility rate data)"], ["ctx", "Updates the Brief's Decisions section and the tracker item. Changes from anyone other than the PM wait for the PM."]]},
+    {id: "c5", title: "Kick-off agenda template: add a Project story topic", sec: "Invite with agenda (template)", from: "Agent suggestion across kick-offs", st: "pending", tmpl: true,
+      lines: [["ctx", "5. Project team"], ["add", "5b. Project story: who is the Story Champion; marketing touch points; phase-transition touch points (Field Guide p. 4)"], ["ctx", "6. Internal communication protocols [Discuss as group]"], ["ctx", "Proposed: the 2021 template has no Story Champion topic. HGA Sustainability decides whether the shared template changes."]]}
+  ];
+
+  // The Brief's version history
+  const VERS = [
+    {v: "v1", when: "Jan 11, 4:00 pm", what: "Pre-meeting draft from Sam Patel's answers, the proposal and the discipline replies. Shown on screen at the kick-off, Jan 12.", appr: "Sam Patel, Jan 11"},
+    {v: "v2", when: "Jan 12, 3:10 pm", what: "Recap added from Sam Patel's notes: leads named, decisions, goals agreed, open questions, next meetings.", appr: ""}
+  ];
+
+  const S = {view: "how", doc: "brief", phase: 1, chat: [], paused: false, filter: "all", present: false, mver: 1};
+
+  // ---------- Helpers ----------
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
+  const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", {month: "short", day: "numeric"});
+  const days = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
+  const addDays = (d, n) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+  const nowT = () => new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"}).toLowerCase();
+  const ph = n => `<span class="ph ph${n}">Phase ${n}</span>`;
+  const tbd = `<span class="ph tbd">To be decided</span>`;
+  const pill = st => `<span class="pill st-${st}">${STATUS[st]}</span>`;
+  const late = a => a.type === "Action" && a.st !== "done" && a.due < TODAY;
+  const aStatus = a => a.st === "done" ? `<span class="pill st-done">Done</span>` : late(a) ? `<span class="pill st-overdue">Overdue ${days(a.due, TODAY)}d</span>` : a.st === "progress" ? `<span class="pill st-progress">In progress</span>` : `<span class="pill st-none">Open</span>`;
+  function nextFollow(a) {
+    if (a.st === "done") return "Stopped: done";
+    if (S.paused) return "Paused for this project";
+    if (late(a)) return (a.sent || 0) >= 2 ? "Jan 14 · copies the PM (3rd try)" : `Jan 14 · reminder ${(a.sent || 0) + 1} of 2`;
+    const d = days(TODAY, a.due);
+    return d <= 2 ? `${fmt(a.due)} · due-day reminder` : `${fmt(addDays(a.due, -2))} · heads-up 2 days before`;
+  }
+  const pending = () => CHANGES.filter(c => c.st === "pending").length;
+  const overdue = () => ACTS().filter(late);
+  const briefWaiting = () => ["drafted", "review"].includes(D("brief").status);
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2800); }
+
+  // ---------- Shell ----------
+  const INTRO = "Discuss the top 3 outcomes of a project kick-off: what each outcome is, how we will know we achieved it, and how we will track and document it. Anyone with the link can write here. Text saves as you type, and everyone sees the same page.";
+  const NAV = [
+    {grp: "Start here"},
+    {id: "how", label: "How it works"},
+    {grp: "Discuss"},
+    {id: "outcomes", label: "Top 3 outcomes"},
+    {id: "files", label: "Meeting files"},
+    {grp: "Kick-off"},
+    {id: "deliverables", label: "Deliverables", count: () => DELIV.filter(o => o.status === "review" || o.status === "drafted").length},
+    {id: "doc", label: "Document preview"},
+    {id: "meeting", label: "At the meeting"},
+    {grp: "Follow up"},
+    {id: "tracker", label: "Kick-off tracker", count: () => overdue().length, red: true},
+    {id: "versions", label: "Version history", count: pending},
+    {grp: "Talk to it"},
+    {id: "iris", label: "In Iris"}
+  ];
+  function shell() {
+    document.getElementById("app").innerHTML = `
+      <header class="top"><div class="in">
+        <div class="crumbs"><b>HGA · Project Kick-off</b><span class="sep">·</span><span>dashboard</span><span class="sep">·</span><span class="agent"><i></i>agent lives in Iris</span></div>
+        <div class="projbox">
+          <div class="p">Sample project, fictional<b>${PROJECT}</b></div>
+          <button class="chatbtn" data-view="iris">Ask in Iris</button>
+        </div>
+      </div></header>
+      <div class="strip"><i></i><i></i></div>
+      <nav class="side" id="nav"></nav>
+      <main id="main"></main>`;
+  }
+  function renderNav() {
+    document.getElementById("nav").innerHTML = NAV.map(n => n.grp ? `<div class="grp">${n.grp}</div>` :
+      `<button data-view="${n.id}" aria-current="${S.view === n.id}"><span>${n.label}</span>${n.count && n.count() ? `<span class="count ${n.red ? "red" : ""}">${n.count()}</span>` : ""}</button>`).join("") +
+      `<div class="today">Mockup date: <b>Wed, Jan 13, 2027</b>, the day after the internal kick-off. All names and data are fictional.</div>`;
+  }
+  function render() {
+    renderNav();
+    document.body.classList.toggle("presenting", S.present && S.view === "meeting");
+    const m = document.getElementById("main");
+    m.innerHTML = ({how, deliverables, doc, meeting, tracker, versions, iris, outcomes: () => Collab.outcomesView(INTRO), files: () => Collab.filesView()})[S.view]();
+    if (S.view === "iris") renderChat();
+    Collab.after(S.view === "doc" ? "doc/" + S.doc : S.view);
+  }
+
+  // ---------- How it works ----------
+  const PHASES = [
+    {n: 1, name: "Run the kick-off (MVP)", col: "var(--green-d)", goal: "One project team runs its internal kick-off with the agent doing the prep, the writing and the chasing.",
+      where: "Its own agent in Iris: “Project Kick-off”.",
+      items: ["Drafts the invite with agenda from the HGA Project Kick-Off Template; sends it once the PM approves", "Drafts the Project Kick-off Brief; the same Brief goes on screen at the meeting", "Adds the recap to the Brief the same day; the PM approves before it is shared", "Keeps the Kick-off tracker: action items and decisions in one list, with automatic follow-up", "Keeps the Brief current at each phase transition, with a version history", "Keeps private PM and Principal notes", "Everything works in the dashboard, in Iris, or both"]},
+    {n: 2, name: "Behind the Holistic front door", col: "var(--blue)", goal: "People ask the Holistic Design Guide Agent; kick-off questions are handed to this agent.",
+      where: "Under the Holistic Design Guide Agent. Same kick-off record either way in.",
+      items: ["Routing by role and phase", "Hand-off to the Integrated Design Team Charrette sub-agent (to be decided)", "Hand-off of internal goals to the Client Goals sub-agent (to be decided)", "Team Miro visioning board (to be decided)"]},
+    {n: 3, name: "Later, to be decided", col: "#7A68A0", goal: "Extend it once Phases 1 and 2 work.",
+      where: "To be decided.",
+      items: ["Capturing decisions live during the meeting", "Other Field Guide steps under the same front door"]}
+  ];
+  function how() {
+    const split = [
+      ["Runs automatically", "Regular software rules", "var(--teal)", ["Sends the invite with agenda and the Teams link once the PM approves it", "Sends reminders 2 days and 1 hour before the meeting", "Follows up on overdue tracker items: up to 2 reminders, then copies the PM", "At most one message per person per day; stops as soon as someone answers", "Pause button per project", "Keeps the Brief's version history: what changed, when, who approved", "Saves the Brief, tracker and notes to the project's SharePoint/Teams site"]],
+      ["The AI agent does", "Work that needs reading and writing", "var(--deep)", ["Runs the kick-off conversation, one question at a time, or takes a dump of notes and files", "Looks up commission number, client and dates where HGA data has them, and asks the PM to confirm", "Drafts the agenda and the Brief from the HGA Project Kick-Off Template topics", "Turns pasted meeting notes into the Brief's recap and new tracker items", "Turns “here's an update” into a before/after change to the Brief", "Answers questions from the Brief, the tracker and the Field Guide, naming the page; says so when the guide is silent"]],
+      ["People decide", "One click each", "var(--green-d)", ["PM approves the invite and the kick-off plan once: agenda, attendees, time, reminders, follow-up rules", "PM and Principal name the leads and the Story Champion at the meeting", "PM approves each version of the Brief before it is shared", "PM accepts each change; changes from others are held for the PM", "Anyone shares the Brief with one click", "The team agrees goals and ways of working at the meeting"]]
+    ];
+    const roles = [
+      ["Project manager", P("sam"), [["Once", "Approve the invite and the kick-off plan."], ["Prep", "Answer questions or paste notes (about 10 minutes)."], ["After", "Paste notes; approve the Brief's new version."]], "Drafts the invite and the Brief, books the meeting, sends reminders, adds the recap to the Brief, chases tracker items."],
+      ["Principal", P("dana"), [["Prep", "Share client values and pursuit strategy; review the Brief draft."], ["Meeting", "Lead the kick-off with the PM."]], "Asks for client values once and puts them in the Brief."],
+      ["Discipline leads", "or a representative per discipline", [["Prep", "Reply to a 5-minute ask: staffing, goals, conflicts."], ["After", "Do their tracker items; pop in with changes."]], "Sends each person only their tracker items, reminds them, stops when they answer."],
+      ["The leads", "Sustainability, Equity, Stakeholder Engagement, Quality, Research, Project Story Champion", [["After", "Read the Field Guide text for their role."]], "Once they are named in the Brief, sends each lead their role text, steps and tools from the Field Guide."],
+      ["Marketing coordinator", P("aisha"), [["After", "Set touch points with the Story Champion (Priya Shah)."]], "Proposes phase-transition touch points in the Brief from the project schedule."]
+    ];
+    const both = [
+      ["See where the kick-off stands", "Deliverables", "“What's still open before Tuesday?”"],
+      ["Get the invite drafted", "Deliverables: Invite with agenda", "“Draft the invite with agenda”"],
+      ["Read the Brief", "Document preview", "“Open the Brief”"],
+      ["Approve or send back", "Approve / Send back buttons", "“Approve the Brief”"],
+      ["Share with the team", "Share button (one click)", "“Share the Brief”, then one click"],
+      ["Show it in the room", "At the meeting: present the Brief", "“Put the Brief on screen”"],
+      ["Add the meeting outcome", "Version history: approve the changes", "“Add the recap to the Brief”"],
+      ["Check follow-up", "Kick-off tracker", "“Who hasn't done their action items?”"],
+      ["Look up a decision", "Kick-off tracker: Decisions", "“What did we decide about all-electric?”"],
+      ["Change something", "Version history: approve the change", "“Tom's pricing moves to Feb 3”"]
+    ];
+    return `
+      <h2>How it works</h2>
+      <div class="banner ok" style="font-size:15px"><b>Four things, not ten: one invite, one living Brief, one tracker, private notes.</b></div>
+      <p class="lede">An AI agent in Iris that runs HGA's internal project kick-off (Field Guide to Holistic Design, p. 4). It prepares, books, reminds, records and chases. People make the decisions and approve before anything is shared. It is <b>not connected to the LEED Tracker</b>; a LEED target is recorded only as a goal in the Brief.</p>
+      <div class="grid g3" style="margin-bottom:22px">${PHASES.map(p => `<div class="card" style="border-top:4px solid ${p.col}">
+        <div class="row">${ph(p.n)}${p.n === 3 ? tbd : ""}<b style="color:var(--deep);font-size:16px">${p.name}</b></div>
+        <p style="margin:8px 0;font-size:14px">${p.goal}</p>
+        <div class="muted" style="margin-bottom:6px"><b style="color:var(--soft)">Where you talk to it:</b> ${p.where}</div>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--soft)">${p.items.map(i => `<li>${i.replace("(to be decided)", tbd)}</li>`).join("")}</ul></div>`).join("")}</div>
+      <div class="grid g2" style="margin-bottom:22px;grid-template-columns:1fr 1.4fr">
+        <div class="card"><h3>Where it sits</h3>
+          <div class="stack">
+            <div class="box">Iris<small>HGA's internal AI platform</small></div><div class="arr">▼</div>
+            <div class="box dash">Holistic Design Guide Agent<small>front door from Phase 2</small></div><div class="arr">▼</div>
+            <div class="box me">Project Kick-off agent<small>Phase 1: its own agent in Iris</small></div>
+            <div class="arr">▼ hand-offs, to be decided</div>
+            <div class="row" style="justify-content:center"><div class="box dash" style="min-width:0">Charrette sub-agent</div><div class="box dash" style="min-width:0">Client Goals sub-agent</div></div>
+          </div>
+          <p class="muted" style="margin:12px 0 0">Not connected to the LEED Tracker. IT chooses how agents connect inside Iris.</p></div>
+        <div class="card"><h3>A kick-off in four steps</h3>
+          <ol style="margin:0;padding-left:20px;font-size:14px">
+            <li style="margin-bottom:8px"><b>Project win.</b> The agent checks in with the PM, looks up the project and reads the RFP and proposal.</li>
+            <li style="margin-bottom:8px"><b>Prep.</b> The PM answers or pastes notes; the agent drafts the invite with agenda and the Brief. <b>The PM approves once.</b> The invite and reminders then go out on their own.</li>
+            <li style="margin-bottom:8px"><b>The meeting.</b> PM and Principal lead it; the Brief is on screen. The agent is not in the room in Phase 1.</li>
+            <li><b>After.</b> The PM pastes notes. The agent adds the recap to the Brief and new items to the tracker. <b>The PM approves; one click shares it.</b> Follow-up on tracker items runs until they close.</li>
+          </ol></div>
+      </div>
+      <h3>Who does what</h3>
+      <div class="grid g3">${split.map(([h, sub, col, items]) => `<div class="card" style="border-top:4px solid ${col}"><h3 style="margin-bottom:2px">${h}</h3><div class="muted" style="margin-bottom:10px">${sub}</div><ul style="margin:0;padding-left:18px;font-size:14px">${items.map(i => `<li style="margin:5px 0">${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>
+      <div class="card" style="padding:0 16px;margin-top:16px"><table><thead><tr><th style="width:22%">Who</th><th style="width:42%">What they do</th><th>What the agent does for them</th></tr></thead><tbody>
+      ${roles.map(([r, sub, does, auto]) => `<tr><td><b>${r}</b><div class="muted">${sub}</div></td><td>${does.map(([w, t]) => `<div style="margin-bottom:6px"><span class="tag">${w}</span> ${esc(t)}</div>`).join("")}</td><td class="muted" style="font-size:14px">${esc(auto)}</td></tr>`).join("")}
+      </tbody></table></div>
+      <h3 style="margin-top:22px">Dashboard, Iris, or both</h3>
+      <p class="muted">Everything can be done either way. Same kick-off record: a change in one shows up in the other. Same approval rules.</p>
+      <div class="card" style="padding:0"><table><thead><tr><th>To...</th><th>In the dashboard</th><th>In Iris</th></tr></thead><tbody>
+        ${both.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+      </tbody></table></div>`;
+  }
+
+  // ---------- Deliverables ----------
+  function dActs(o, inDoc) {
+    const b = [];
+    if (!inDoc) b.push(o.id === "tracker" ? `<button class="btn small ghost" data-view="tracker">Open the tracker</button>` : `<button class="btn small ghost" data-doc="${o.id}">Preview</button>`);
+    if (o.id === "brief" && !inDoc) b.push(`<button class="btn small ghost" data-view="versions">Version history</button>`);
+    if (o.status === "drafted" || o.status === "review") b.push(`<button class="btn small ghost" data-sendback="${o.id}">Send back</button>`, `<button class="btn small green" data-approve="${o.id}">Approve</button>`);
+    if (o.status === "approved") b.push(`<button class="btn small" data-share="${o.id}">${o.lock ? "Share with PM + Principal" : "Share"}</button>`);
+    return b.join("");
+  }
+  function lifecycle() {
+    const b = D("brief").status;
+    const after = b === "shared" ? "done" : "now";
+    return `<div class="life">
+      <div class="done"><b>Before</b>Draft from the PM's answers (v1)</div>
+      <div class="done"><b>At the meeting</b>Shown on screen</div>
+      <div class="${after}"><b>After</b>${b === "shared" ? "Recap added and shared" : b === "approved" ? "Recap added; approved, not yet shared" : "Recap added (v2); waiting for the PM"}</div>
+      <div><b>Later</b>Updated at SD, DD and CD</div></div>`;
+  }
+  function deliverables() {
+    const acts = ACTS();
+    return `<h2>Deliverables</h2>
+      <p class="lede">The whole kick-off produces four things, saved on the project's SharePoint/Teams site. Nothing is shared until a person approves it; sharing is one click.</p>
+      <div class="grid g2">${DELIV.map(o => `<div class="card dcard">
+        <div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="dnum">${o.n}</span><div><b style="color:var(--deep);font-size:17px">${o.name}</b>${o.lock ? ` <span class="tag lock">Private</span>` : ""}<div class="muted" style="font-size:13.5px;margin-top:2px">${o.sub}</div></div></div>
+        ${o.id === "brief" ? lifecycle() : ""}
+        ${o.id === "tracker" ? `<div class="muted" style="margin:10px 0 0"><b style="color:var(--deep)">${acts.length}</b> actions · <b style="color:var(--deep)">${DECS().length}</b> decisions · <b class="od">${overdue().length}</b> overdue · follow-up ${S.paused ? "paused" : "running"}</div>` : ""}
+        <div class="muted" style="margin:10px 0 0"><b style="color:var(--soft)">Goes to:</b> ${o.to} · <b style="color:var(--soft)">When:</b> ${o.when}</div>
+        <div class="row" style="margin-top:10px">${o.live ? `<span class="pill st-progress">Live</span>` : pill(o.status)}<span class="muted">${o.upd}</span></div>
+        <div class="muted" style="font-size:12.5px;margin-top:8px">Runs automatically: ${o.who[0]} · AI agent: ${o.who[1]} · People: ${o.who[2]}</div>
+        <div class="row" style="margin-top:12px">${dActs(o)}</div></div>`).join("")}</div>
+      <p class="muted" style="margin-top:12px">Statuses: AI drafted → Waiting for review → Approved → Shared. “Send back” returns a draft to the agent with a note; it redrafts. Team and leads, goals, project story and the recap are sections of the Brief; what changed is the Brief's version history.</p>`;
+  }
+
+  // ---------- Documents ----------
+  const samp = `<span class="samp">Sample project – fictional</span>`;
+  const head = (t, sub) => `${samp}<div class="dochead"><div><div class="t">${t}</div><div style="color:#666;font-size:10pt">${sub || PROJECT + " · Riverside Health System (fictional) · Minneapolis, MN"}</div></div><div class="hga">HGA</div></div>`;
+  const whoBox = (auto, ai, ppl) => `<div class="who"><b>Who did what.</b> Runs automatically: ${auto} · AI agent: ${ai} · People decided: ${ppl}</div>`;
+  const foot = n => `<div class="foot"><span>Project Kick-off agent · draft for HGA review</span><span>${n}</span></div>`;
+
+  const TOPICS = [
+    ["10:00", "1. Introductions", "Name and role; one get-to-know-you question"],
+    ["10:10", "2. Project overview", "Pursuit background, client, mission and values"],
+    ["10:20", "3. Goals", "Business, design, functional, equity, sustainability, research"],
+    ["10:30", "4. Field Guide / AIA Framework", "Opportunities by theme; certification; AIA 2030 and SE 2050", true],
+    ["10:45", "5. Project team", "Client, HGA team, consultants; name the leads"],
+    ["10:50", "5b. Project story", "Story Champion; marketing and phase-transition touch points (proposed topic)"],
+    ["10:55", "6. Internal communication protocols", "Tools, meeting rhythm, core hours, notes", true],
+    ["11:03", "7. External communication protocols", "Who sends what to the client and consultants", true],
+    ["11:08", "8. Development opportunity", "Client exposure, presentation practice"],
+    ["11:11", "9. Scope of services", "Contract type, unique deliverables"],
+    ["11:15", "10. Development opportunity", "Healthcare outpatient experience"],
+    ["11:17", "11. Project budget", "Internal team only"],
+    ["11:22", "12. Construction delivery method", "To confirm with the client"],
+    ["11:24", "13. Schedule", "SD Feb–Mar 2027 through completion Aug 2029"],
+    ["11:28", "14. Design fee / budget", "Internal team only"]
+  ];
+  const CLIENT_GOALS = ["Patient wellbeing", "A welcoming presence for the neighborhood", "Low operating cost", "Flexibility for future programs"];
+  const FW = [["Integration", "Shared vision workshop at SD start"], ["Equitable Communities", "Community wellness room open to the neighborhood (after-hours use to confirm). Equity lead: Priya Shah"], ["Ecosystems", "To discuss"], ["Water", "To discuss"], ["Economy", "Low operating cost as a design driver"], ["Energy", "All-electric as the base concept for SD; confirm after SD"], ["Well-being", "Daylight and views in every exam room"], ["Resources", "SE 2050: to check with the structural consultant"], ["Change", "Flexibility for future programs"], ["Discovery", "Daylight study as a research opportunity (Tom Becker, Research lead, with Hannah Kim)"]];
+  const targets = v => [
+    ["LEED v5 Gold", "internal target; to confirm with the client", "Marcus Lee"],
+    ["AIA 2030", "qualifies; report through DDx", "Marcus Lee"],
+    ["All-electric", v === 1 ? "explore; decide today" : "base concept for SD; confirm after SD", "Tom Becker (pricing)"],
+    ["SE 2050", "to check with the structural consultant", "Marcus Lee"],
+    ["Daylight and views in exam rooms", v === 1 ? "well-being; to discuss" : "every exam room; design goal", "Hannah Kim"]
+  ];
+  const openQs = v => (v === 1 ? [["Is all-electric the base concept?", "decide at the kick-off"]] : []).concat([
+    ["Budget contingency for all-electric", "raise at the client kick-off, Feb 2 (Dana Ortiz)"],
+    ["Is the community wellness room used after hours?", "Dana Ortiz asks the client by Jan 22"],
+    ["The client's own sustainability commitments", "client kick-off, Feb 2"]
+  ]).concat(v === 1 ? [] : [["SE 2050", "Marcus Lee checks with the structural consultant by Jan 19"]]);
+  const NEXT = [["Weekly internal coordination", "Tuesdays 9:00, Teams, from Jan 19", "Sam Patel"], ["Client kick-off", "Tuesday, February 2, 2027", "Dana Ortiz, Sam Patel"], ["Brief update for SD", "Start of SD, Feb 2027: the agent updates the Brief; the PM approves", "Agent; Sam Patel"]];
+  const SECS = [["glance", "Project at a glance"], ["team", "Team and leads"], ["goals", "Goals"], ["targets", "Sustainability targets"], ["story", "Project story and touch-points"], ["decisions", "Decisions"], ["open", "Open questions"], ["next", "Next meetings"], ["versions", "Version history"]];
+  const sh = (k, i) => `<h5 id="s-${k}">${i + 1}. ${SECS[i][1]}</h5>`;
+
+  function verLabel() {
+    const st = D("brief").status;
+    return st === "shared" ? "v2 · shared with the team" : st === "approved" ? "v2 · approved by Sam Patel" : "v2 draft · waiting for Sam Patel";
+  }
+  function versRows() {
+    return VERS.map(x => `<tr><td><b>${x.v}</b></td><td style="white-space:nowrap">${x.when}</td><td>${x.what}${x.shared ? `<br><i style="color:#777">${x.shared}</i>` : ""}</td><td>${x.appr || "<b style='color:#9A6A00'>Waiting for Sam Patel</b>"}</td></tr>`).join("") +
+      `<tr><td style="color:#888">next</td><td style="color:#888">Feb 2027</td><td style="color:#888">Start of SD: the agent updates the Brief for the new phase</td><td style="color:#888">PM approves</td></tr>`;
+  }
+  const DOCS = {
+    brief: () => {
+      const acts = ACTS(), open = acts.filter(a => a.st !== "done");
+      return `${head("Project Kick-off Brief", PROJECT + " · " + verLabel())}
+        <div class="toc"><b>One living document.</b> Drafted before the internal kick-off, shown on screen at it, recap added after, kept current at each phase. ${SECS.map((s, i) => `${i + 1} ${s[1]}`).join(" · ")}</div>
+        ${sh("glance", 0)}
+        <dl class="kv"><dt>Project</dt><dd>3-story, 85,000 sf outpatient clinic with a community wellness room</dd><dt>Client</dt><dd>Riverside Health System (fictional)</dd><dt>Location, market</dt><dd>Minneapolis, MN · Healthcare</dd><dt>HGA Commission No.</dt><dd>0000-000-00 (sample)</dd><dt>Phase now</dt><dd>Pre-design</dd>
+        <dt>Internal kick-off</dt><dd>Tuesday, January 12, 2027 · 10:00–11:30 · conference room (sample) and Teams</dd><dt>Client kick-off</dt><dd>Tuesday, February 2, 2027</dd>
+        <dt>Schedule</dt><dd>SD Feb–Mar 2027 · DD Apr–Jun 2027 · CD Jul–Oct 2027 · construction start Mar 2028 · substantial completion Aug 2029</dd></dl>
+        ${sh("team", 1)}
+        <div class="box2"><table><thead><tr><th>Project team</th><th>Person</th></tr></thead><tbody>${["dana", "sam", "hannah", "marcus", "priya", "tom", "kelly", "aisha"].map(k => `<tr><td>${TEAM[k].role}</td><td>${P(k)}</td></tr>`).join("")}</tbody></table>
+        <table><thead><tr><th>Lead (Field Guide, p. 4)</th><th>Person</th></tr></thead><tbody>${LEADS.map(l => `<tr><td>${l.role}</td><td><b>${leadName(l, 2)}</b></td></tr>`).join("")}</tbody></table></div>
+        <p style="font-size:10pt;color:#555;margin:2px 0 0">Discipline representatives for Civil, Structural, Electrical, Lighting and Landscape: staffing in progress. Each lead receives the Field Guide text for their role.</p>
+        ${sh("goals", 2)}
+        <h6>What the client told us</h6><ul>${CLIENT_GOALS.map(g => `<li>${g}</li>`).join("")}</ul>
+        <h6>Holistic goals and opportunities by AIA Framework theme (internal draft, not confirmed with the client)</h6>
+        <table><tbody>${FW.map(r => `<tr><td style="width:28%">${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table>
+        ${sh("targets", 3)}
+        <table><thead><tr><th>Target</th><th>Status</th><th>Owner</th></tr></thead><tbody>${targets(2).map(t => `<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join("")}</tbody></table>
+        <p style="font-size:10pt;color:#555;margin:2px 0 0">Field Guide, p. 4: at least one sustainability goal on every project (met), and AIA 2030 and SE 2050 reporting for projects that qualify. Not connected to the LEED Tracker.</p>
+        ${sh("story", 4)}
+        <p><b>Project Story Champion:</b> Priya Shah · <b>Marketing coordinator:</b> Aisha Brown (touch-point schedule due Jan 29)</p>
+        <table><thead><tr><th>Phase transition</th><th>Approximate date</th><th>Capture</th></tr></thead><tbody>
+        <tr><td>Discover–Design</td><td>Feb 2027</td><td>Vision, guiding principles, kick-off photos</td></tr><tr><td>Design–Document</td><td>Jul 2027</td><td>Design story, early metrics</td></tr><tr><td>Document–Deliver</td><td>Mar 2028</td><td>Metrics in the AIA COTE SuperSpreadsheet</td></tr><tr><td>Construction completion</td><td>Aug 2029</td><td>Outcomes, photography, award potential</td></tr></tbody></table>
+        ${sh("decisions", 5)}
+        <table><thead><tr><th>Topic</th><th>Decision</th><th>Made by</th><th>Status</th></tr></thead><tbody>${DECS().map(d => `<tr><td><b>${d.topic}</b></td><td>${d.text}</td><td>${d.by}</td><td>${d.dst}</td></tr>`).join("")}</tbody></table>
+        <p style="font-size:10pt;color:#555;margin:2px 0 0">Action items are not repeated here: ${open.length} open (${overdue().length} overdue) in the Kick-off tracker, each with an owner and a due date.</p>
+        ${sh("open", 6)}
+        <ul>${openQs(2).map(q => `<li><b>${q[0]}</b>: ${q[1]}</li>`).join("")}</ul>
+        ${sh("next", 7)}
+        <table><thead><tr><th>Meeting</th><th>When</th><th>Leads it</th></tr></thead><tbody>${NEXT.map(n => `<tr><td>${n[0]}</td><td>${n[1]}</td><td>${n[2]}</td></tr>`).join("")}</tbody></table>
+        ${sh("versions", 8)}
+        <table><thead><tr><th>Version</th><th>When</th><th>What changed</th><th>Approved by</th></tr></thead><tbody>${versRows()}</tbody></table>
+        ${whoBox("version history; saved to the project site", "drafted v1 from the PM's answers; added the recap from Sam Patel's notes", "Dana Ortiz and Sam Patel named the leads; Sam Patel approves each version")}${foot("Project Kick-off Brief · " + verLabel())}`;
+    },
+    notes: () => `${head("PM and Principal notes", PROJECT + " · Team goals and mentorship")}
+      <div class="priv">PM and Principal only. Not shared with the team or passed to any other agent.</div>
+      <table><thead><tr><th>Person</th><th>Goal or interest</th><th>Opportunity on this project</th></tr></thead><tbody>
+      <tr><td>Kelly Moran</td><td>More client-facing presentation practice</td><td>Present the technical approach at a DD client meeting</td></tr>
+      <tr><td>Priya Shah</td><td>Learn outpatient healthcare planning; build marketing experience</td><td>Pair with Hannah on exam-room layouts; Project Story Champion with Aisha Brown</td></tr>
+      <tr><td>Hannah Kim</td><td>Facilitation with clients and community</td><td>Stakeholder Engagement lead for the client kick-off</td></tr>
+      <tr><td>Tom Becker</td><td>Electrification and research experience</td><td>Own the all-electric pricing; Research lead on the daylight study</td></tr></tbody></table>
+      <h5>What success looks like for the team (from the meeting)</h5><ul><li>Every discipline at every charrette</li><li>No late-night deadline crunch at 100% CD</li></ul>
+      ${whoBox("nothing; stays private", "drafted from the development-opportunity topics", "Sam Patel and Dana Ortiz review")}${foot("Private")}`
+  };
+  function inviteHtml() {
+    return `<div class="olmail"><div class="bar">Outlook · Meeting</div>
+      <div class="hd"><b>Internal kick-off: Riverside Health Pavilion (sample)</b><br>Tue Jan 12, 2027 · 10:00–11:30 · Conference room (sample) + Teams<br>To: Dana Ortiz, Hannah Kim, Marcus Lee, Priya Shah, Tom Becker, Kelly Moran, Aisha Brown; discipline representatives · From: Sam Patel</div>
+      <div class="bd">Please join the internal kick-off for Riverside Health Pavilion. We'll share client values, agree how we work together, and name the project leads.
+      <ul><li>Read the proposal and interview deck before the meeting</li><li>Bring one opportunity you see for this project</li><li>Can't make it? Send a representative for your discipline</li></ul>
+      <b>Agenda (90 minutes, HGA Project Kick-Off Template)</b>
+      <table style="font-size:13px;margin:6px 0 12px"><tbody>${TOPICS.map(([t, h, n, g]) => `<tr><td style="width:48px;color:#6B7B80">${t}</td><td style="width:42%"><b style="font-weight:600">${h}</b>${g ? ` <span class="tag" style="font-size:10.5px">Discuss as group</span>` : ""}</td><td style="color:#4B5563">${n}</td></tr>`).join("")}</tbody></table>
+      <span class="attach" style="cursor:pointer" data-doc="brief"><i>W</i>Project Kick-off Brief (draft) · project site</span> <span class="muted">Ready Jan 11; it's what we'll have on screen.</span><br><br><span class="teams">Join Microsoft Teams meeting</span>
+      <p class="muted" style="margin:12px 0 0">Sample project – fictional. Topic 5b is a proposed addition, not in the 2021 template. Reminders go out 2 days and 1 hour before. Sent after Sam Patel approved it Jan 4.</p></div></div>`;
+  }
+  function doc() {
+    const o = D(S.doc);
+    const body = S.doc === "invite" ? `<div class="paperzone"><div style="max-width:720px;margin:0 auto">${inviteHtml()}</div></div>` : `<div class="paperzone" id="paperzone"><div class="paper">${DOCS[S.doc]()}</div></div>`;
+    const file = S.doc === "invite" ? "Outlook" : o.name + ".docx";
+    return `<h2>Document preview</h2>
+      <p class="lede">The invite as it lands in Outlook, and the Brief and private notes as the team sees them in Word, filled for the sample project. The tracker has its own view.</p>
+      <div class="docwrap">
+        <div class="card doclist" style="padding:8px">${DELIV.map(x => `<button class="${x.id === S.doc ? "on" : ""}" data-doc="${x.id}"><span>${x.n}. ${x.name}${x.lock ? " 🔒" : ""}</span><span class="dot" style="background:${x.live ? "#7FB8C6" : SDOT[x.status]}" title="${x.live ? "Live" : STATUS[x.status]}"></span></button>
+          ${x.id === "brief" && S.doc === "brief" ? `<div class="secs">${SECS.map((s, i) => `<button data-sec="${s[0]}">${i + 1}. ${s[1]}</button>`).join("")}</div>` : ""}`).join("")}</div>
+        <div>
+          <div class="row" style="margin-bottom:10px"><b style="color:var(--deep);font-size:17px">${o.name}</b>${pill(o.status)}<span class="muted">${o.upd}</span><span class="spacer"></span>${S.doc === "brief" ? `<button class="btn small ghost" data-view="meeting">Present it</button>` : ""}${dActs(o, true)}</div>
+          <div class="wordapp"><div class="wordbar" ${S.doc === "invite" ? `style="background:var(--ol)"` : ""}><span class="wl" ${S.doc === "invite" ? `style="color:var(--ol)"` : ""}>${S.doc === "invite" ? "O" : "W"}</span><b>${file}</b><span style="opacity:.8">· Project site › Kick-off</span><span class="spacer"></span><span style="opacity:.8">Read-only preview</span></div>
+          ${S.doc === "invite" ? "" : `<div class="wordrib"><span>File</span><span>Home</span><span>Insert</span><span>Review</span><span>View</span><span class="spacer"></span><span>Comments</span><span>Editing ▾</span></div>`}
+          ${body}</div>
+        </div>
+      </div>`;
+  }
+
+  // ---------- At the meeting: the Brief on screen ----------
+  function meeting() {
+    const v = S.mver;
+    const vs = [[1, "v1 · as shown Jan 12"], [2, "v2 · after the meeting"]];
+    return `<div class="noprez"><div class="row" style="margin-bottom:6px"><h2>At the meeting</h2><span class="spacer"></span>
+        <div class="vswitch" style="background:var(--mist)">${vs.map(([n, l]) => `<button data-mver="${n}" style="${v === n ? "background:var(--deep);color:#fff" : "color:var(--deep)"}">${l}</button>`).join("")}</div>
+        <button class="btn ghost" data-doc="brief">Open as Word</button><button class="btn" data-act="present">Present full screen</button></div>
+      <p class="lede">The Project Kick-off Brief, presented on screen in the room and in Teams. It is the same document as in Document preview, in a screen layout; there is nothing separate to prepare. In Phase 1 the agent is not in the room: the PM takes notes and pastes them in afterwards, and the agent adds the recap to this same Brief.</p></div>
+      ${S.present ? `<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn small ghost" data-act="present">Exit full screen</button></div>` : ""}
+      <div class="stage">
+        <div class="hero"><small>Project Kick-off Brief · ${v === 1 ? "v1 · internal kick-off, Tuesday, January 12, 2027" : "v2 · " + verLabel().replace(/^v2( draft)? · /, "")} · Sample project – fictional</small><h1>Riverside Health Pavilion</h1><p>3-story, 85,000 sf outpatient clinic with a community wellness room · Minneapolis · Riverside Health System</p></div>
+        <div class="sbody">
+          <div><h4>Goals · what the client told us</h4><div class="values">${CLIENT_GOALS.map(g => `<div>${g}</div>`).join("")}</div></div>
+          <div><h4>Sustainability targets · to confirm with the client</h4><div class="targets">${targets(v).map(t => `<div>${t[0]}<span>${t[1]}</span></div>`).join("")}</div></div>
+          <div style="grid-column:1/-1"><h4>Schedule</h4><div class="tl"><div class="now"><b>Pre-design</b>now</div><div><b>SD</b>Feb–Mar 2027</div><div><b>DD</b>Apr–Jun 2027</div><div><b>CD</b>Jul–Oct 2027</div><div><b>Construction</b>from Mar 2028</div><div><b>Complete</b>Aug 2029</div></div></div>
+          <div><h4>${v === 1 ? "Team and leads · to name today" : "Team and leads"}</h4><div class="leads">${LEADS.map(l => { const n = leadName(l, v); return `<div style="${n !== TO_NAME ? "border-style:solid;border-color:var(--teal)" : ""}"><b>${l.role}</b>${n}</div>`; }).join("")}</div></div>
+          <div>${v === 1 ? `<h4>Goals by AIA Framework theme</h4><div class="fw">${FW.map(x => `<span>${x[0]}</span>`).join("")}</div>
+            <h4 style="margin-top:14px">Questions for the room (Field Guide)</h4><ol class="qs" style="padding-left:20px;margin:0"><li>What can this project do to advance HGA goals?</li><li>How does it meet HGA's sustainability commitments?</li><li>Who will capture the project story as it evolves?</li><li>What does success look like for the team, and for each of us?</li></ol>`
+            : `<h4>Decisions</h4><ul class="qs" style="padding-left:20px;margin:0">${DECS().filter(d => d.topic !== "Leads").map(d => `<li><b>${d.topic}:</b> ${d.text.split(". ")[0].replace(/\.$/, "")}.</li>`).join("")}</ul>`}</div>
+          <div style="grid-column:1/-1"><h4>Open questions${v === 2 ? " · next meetings" : ""}</h4><div class="muted" style="font-size:14px">${openQs(v).map(q => q[0]).join(" · ")}${v === 2 ? `<br>${NEXT.map(n => `${n[0]}: ${n[1]}`).join(" · ")}` : ""}</div></div>
+        </div>
+      </div>`;
+  }
+
+  // ---------- Kick-off tracker ----------
+  function tracker() {
+    const f = S.filter;
+    const list = ITEMS.filter(a => f === "all" || (f === "action" ? a.type === "Action" : f === "decision" ? a.type === "Decision" : f === "late" ? late(a) : a.type === "Action" && a.st !== "done"));
+    const acts = ACTS(), od = overdue();
+    const row = a => a.type === "Decision"
+      ? `<tr><td><span class="tag" style="background:var(--leaf);color:var(--green-d);border-color:#CFDDB8">Decision</span></td><td><b style="font-weight:600">${a.topic}:</b> ${a.text}<div class="muted">${a.from} · in the Brief, section 6</div></td><td style="font-size:13.5px">${a.by}</td><td class="muted">–</td><td><span class="tag">${a.dst}</span></td><td class="muted" style="font-size:13.5px">None; recorded</td><td></td></tr>`
+      : `<tr class="${late(a) ? "late" : ""}"><td><span class="tag">Action</span></td><td><b style="font-weight:500">${a.text}</b><div class="muted">${a.from}${a.note ? " · " + a.note : ""}</div></td><td>${P(a.who)}<div class="muted">${TEAM[a.who].role}</div></td><td style="white-space:nowrap">${fmt(a.due)}</td><td>${aStatus(a)}${a.sent && a.st !== "done" ? `<div class="muted">${a.sent} reminder${a.sent > 1 ? "s" : ""} sent</div>` : ""}</td><td style="font-size:13.5px">${nextFollow(a)}</td><td>${a.st !== "done" ? `<button class="btn small ghost" data-doneitem="${a.id}">Mark done</button>` : ""}</td></tr>`;
+    return `<h2>Kick-off tracker</h2>
+      <p class="lede">Action items and decisions in one list. Every action has an owner and a due date; follow-up runs on its own under the plan the PM approved once. Decisions also appear in the Brief.</p>
+      <div class="banner ${S.paused ? "warn" : "ok"}"><div class="row"><span><b>Follow-up plan approved by Sam Patel, Jan 4.</b> ${S.paused ? "Paused: no reminders are going out for this project." : "Running: heads-up 2 days before the due date; reminder on the due day; up to 2 reminders when overdue, then the PM is copied. One message per person per day at most. Stops as soon as the owner answers."}</span><span class="spacer"></span><button class="btn small ${S.paused ? "" : "ghost"}" data-act="pause">${S.paused ? "Resume" : "Pause for this project"}</button></div></div>
+      <div class="kpis">
+        <div class="kpi"><b>${acts.length}</b><span>actions</span></div>
+        <div class="kpi"><b>${DECS().length}</b><span>decisions</span></div>
+        <div class="kpi"><b class="red">${od.length}</b><span>overdue</span></div>
+        <div class="kpi"><b class="green">${acts.filter(a => a.st === "done").length}</b><span>actions done</span></div>
+      </div>
+      <div class="row" style="margin-bottom:10px"><div class="vswitch" style="background:var(--mist)">${[["all", "All"], ["action", "Actions"], ["decision", "Decisions"], ["open", "Open actions"], ["late", "Overdue"]].map(([k, l]) => `<button data-filter="${k}" style="${f === k ? "background:var(--deep);color:#fff" : "color:var(--deep)"}">${l}</button>`).join("")}</div><span class="spacer"></span><button class="btn small ghost" data-doc="brief">Decisions in the Brief</button></div>
+      <div class="card" style="padding:0 16px"><table><thead><tr><th>Type</th><th style="width:36%">Item</th><th>Owner</th><th>Due</th><th>Status</th><th>Next automatic follow-up</th><th></th></tr></thead><tbody>
+      ${list.map(row).join("") || `<tr><td colspan="7" class="muted">Nothing here.</td></tr>`}
+      </tbody></table></div>`;
+  }
+
+  // ---------- Version history (the Brief's) ----------
+  function versions() {
+    const card = c => `<div class="card chg ${c.st !== "pending" ? "done" : ""}">
+      <div class="row"><b style="color:var(--deep);font-size:16px">${c.title}</b>${c.held ? `<span class="tag lock">Held for the PM</span>` : ""}${c.tmpl ? `<span class="ph tbd">Proposed</span>` : ""}<span class="spacer"></span>${c.st === "pending" ? `<button class="btn small ghost" data-rejectc="${c.id}">Send back</button><button class="btn small green" data-approvec="${c.id}">${c.tmpl ? "Send to HGA Sustainability" : "Approve"}</button>` : `<span class="pill ${c.st === "approved" ? "st-approved" : "st-none"}">${c.st === "approved" ? (c.tmpl ? "Sent for decision" : "Approved") : "Sent back"}</span>`}</div>
+      <div class="muted">From: ${c.from}</div>
+      <div class="diff">${c.lines.map(([k, t]) => `<div class="${k}">${esc(t)}</div>`).join("")}</div>
+      <div class="muted">Updates: ${c.tmpl ? `<a href="#" data-doc="invite">${c.sec}</a>` : `<a href="#" data-doc="brief">Project Kick-off Brief</a> › ${c.sec}`}</div></div>`;
+    const v2 = CHANGES.filter(c => c.brief), other = CHANGES.filter(c => !c.brief && !c.tmpl), tm = CHANGES.filter(c => c.tmpl);
+    const pv2 = v2.filter(c => c.st === "pending").length;
+    return `<h2>Version history</h2>
+      <p class="lede">The Brief's version history. When someone pastes notes or pops in with an update, the agent shows the change to the Brief as a before and after. One yes from the PM applies it and records a new version. Changes from anyone other than the PM are held for the PM.</p>
+      ${pending() ? "" : `<div class="banner ok">All changes handled.</div>`}
+      ${v2.length ? `<div class="row" style="margin-top:6px"><h3 style="margin:0">v2: recap from the kick-off</h3><span class="spacer"></span>${pv2 ? `<button class="btn small green" data-act="approveallc">Approve all ${pv2} from the PM's notes</button>` : ""}</div><p class="muted" style="margin-top:4px">Red lines come out, green lines go in.</p>${v2.map(card).join("")}` : ""}
+      ${other.length ? `<h3 style="margin-top:18px">Updates since</h3>${other.map(card).join("")}` : ""}
+      ${tm.length ? `<h3 style="margin-top:18px">Template improvements</h3><p class="muted" style="margin-top:-6px">Suggestions for the shared HGA agenda template. Not applied by the PM; HGA Sustainability decides.</p>${tm.map(card).join("")}` : ""}
+      <h3 style="margin-top:22px">All versions of the Brief</h3>
+      <div class="card" style="padding:0 16px"><table><thead><tr><th>Version</th><th>When</th><th>What changed</th><th>Approved by</th></tr></thead><tbody>${versRows()}</tbody></table></div>`;
+  }
+
+  // ---------- Iris ----------
+  const AGENT = {1: "Project Kick-off", 2: "Holistic Design Guide Agent"};
+  const SUGG = ["Draft the invite with agenda", "Add the recap to the Brief", "Share the Brief", "What did we decide about all-electric?", "Who hasn't done their action items?", "Tom's pricing moves to Feb 3", "Who is the Story Champion?", "What's HGA's required LEED level for healthcare?"];
+  function iris() {
+    return `<h2>In Iris</h2>
+      <p class="lede">The PM talks to the agent in Iris. Buttons in its answers open the matching dashboard page. Switch phases to see how the front door changes; the kick-off agent stays the same.</p>
+      <div class="row" style="margin-bottom:12px"><div class="vswitch" style="background:var(--mist)">${[1, 2].map(n => `<button data-phase="${n}" style="${S.phase === n ? "background:var(--deep);color:#fff" : "color:var(--deep)"}">Phase ${n}: ${n === 1 ? "own agent" : "under the Holistic Design Guide Agent"}</button>`).join("")}</div></div>
+      <div class="irisapp"><div class="irishead"><b>Iris</b><span class="agentpick">${AGENT[S.phase]} ▾</span><span>Project: ${PROJECT}</span><span class="spacer"></span><span>Signed in: Sam Patel (PM)</span></div><div id="chat" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>`;
+  }
+  const route = () => S.phase === 2 ? "Holistic Design Guide Agent → <b>Project Kick-off</b> · " : "";
+  function renderChat() {
+    const c = document.getElementById("chat"); if (!c) return;
+    if (!S.chat.length) S.chat.push({ai: true, html: `${S.phase === 2 ? `<div class="tool">Holistic Design Guide Agent handed this to <b>Project Kick-off</b></div>` : ""}Morning, Sam. Yesterday's kick-off is in. I added the recap to the <b>Brief</b> from your notes (v2 draft): leads, decisions, goals agreed, open questions and next meetings. It's waiting for you. ${overdue().length} tracker items are overdue; follow-up is running on the plan you approved Jan 4.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the Brief</button><button class="btn small ghost" data-view="versions">See what changed</button></div>`});
+    c.innerHTML = `<div class="msgs" id="msgs">${S.chat.map(m => `<div class="bub ${m.ai ? "ai" : "me"}">${m.html}</div>`).join("")}</div>
+      <div class="sugg">${SUGG.map(s => `<button data-ask="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+      <form class="chatin" id="chatform"><input id="chatq" placeholder="Message ${AGENT[S.phase]}…" aria-label="Message Iris"><button class="btn">Send</button></form>`;
+    const m = document.getElementById("msgs"); m.scrollTop = m.scrollHeight;
+  }
+  function answer(q) {
+    const ql = q.toLowerCase(), t = n => `<div class="tool">${route()}Ran <b>${n}</b></div>`;
+    const b = D("brief");
+    if (/invite|agenda/.test(ql)) {
+      const o = D("invite");
+      return t("draft_invite_with_agenda") + `The invite with agenda ${o.status === "shared" ? "went out Jan 5 after you approved it" : "is ready for you"}: one Outlook invite with the Teams link and the HGA Project Kick-Off Template topics in the body, with times. The three group-discussion topics are left open for the room.<ul><li>Pre-filled from the proposal and your answers: client values, goals, schedule</li><li>Budget and fee topics are marked internal only</li><li>Links to the Brief draft, which is what goes on screen</li><li>I suggested a short <b>Project story</b> topic after Project team; it isn't in the 2021 template</li></ul>${o.status === "shared" ? "Want a refreshed invite for the SD start meeting?" : ""}<div class="acts"><button class="btn small ghost" data-doc="invite">Open the invite</button></div><div class="src">Source: HGA Project Kick-Off Template; Field Guide p. 4</div>`;
+    }
+    if (/share|send/.test(ql)) {
+      if (b.status === "shared") return t("get_brief_status") + `The Brief (v2) was already shared with the team. It's in the version history.<div class="acts"><button class="btn small ghost" data-view="versions">Open version history</button></div>`;
+      return t("prepare_share") + `Here's what goes out once you click. ${b.status !== "approved" ? "The Brief's v2 is still <b>waiting for your review</b>, so this button approves and shares in one step." : ""}
+        <div class="olmail"><div class="bar">Outlook · New message</div><div class="hd"><b>Riverside Health Pavilion (sample): Project Kick-off Brief, updated after the kick-off</b><br>To: all 8 attendees + discipline representatives · From: Sam Patel</div>
+        <div class="bd">Thanks for yesterday. The Brief now has the recap: leads, decisions, goals agreed, open questions and next meetings. Your action items are in the Kick-off tracker, and you'll get a reminder before anything you own is due.<br><br><span class="attach"><i>W</i>Project Kick-off Brief (v2) · project site</span></div></div>
+        <div class="approve">Nothing is sent until you click.</div><div class="acts"><button class="btn small green" data-share="brief" data-fromchat="1">${b.status === "approved" ? "Share" : "Approve and share"}</button><button class="btn small ghost" data-doc="brief">Read it first</button></div>`;
+    }
+    if (/approve/.test(ql) && /brief|recap/.test(ql)) {
+      if (briefWaiting()) setStatus("brief", "approved", "Sam Patel");
+      return t("approve_brief") + `The Brief's v2 is approved. Say “Share the Brief” or use the Share button when you're ready.`;
+    }
+    if (/recap/.test(ql)) {
+      if (!briefWaiting()) return t("get_brief_status") + `The recap is already in the Brief (v2), ${b.status === "shared" ? "approved and shared" : "approved, not yet shared"}.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the Brief</button></div>`;
+      return t("add_recap_to_brief") + `Done from your notes yesterday; it's v2 of the Brief, waiting for you. What changes:<ul><li><b>Team and leads:</b> Equity Priya Shah, Stakeholder Engagement Hannah Kim, Quality Kelly Moran, Research Tom Becker, Story Champion Priya Shah</li><li><b>Goals and targets:</b> all-electric as the SD base concept; daylight and views in every exam room</li><li><b>Decisions, open questions, next meetings:</b> 6 decisions; client kick-off Feb 2</li></ul>New action items went to the Kick-off tracker. Tom's later pricing date is held separately for you.<div class="acts"><button class="btn small green" data-approve="brief" data-fromchat="1">Approve v2</button><button class="btn small ghost" data-view="versions">See the before and after</button></div>`;
+    }
+    if (/electric/.test(ql)) {
+      const d = ITEMS.find(x => x.id === "d1"), a = ITEMS.find(x => x.id === "a8");
+      return t("search_kickoff_tracker") + `At the kick-off on Jan 12 the team agreed to <b>carry all-electric as the base concept into SD</b>, to confirm after SD.<ul><li>Tom Becker prices a heat-pump option against a gas baseline, due ${fmt(a.due)} (${a.st === "done" ? "done" : "in progress"})</li><li>Budget contingency stays open; Dana raises it at the client kick-off, Feb 2</li><li>Status: ${d.dst.toLowerCase()}</li></ul><div class="acts"><button class="btn small ghost" data-view="tracker">Open the tracker</button><button class="btn small ghost" data-doc="brief">See it in the Brief</button></div><div class="src">Kick-off tracker and the Brief, section 6; recorded from your notes, Jan 12</div>`;
+    }
+    if (/action item|hasn.t|behind|overdue|who.*done/.test(ql)) {
+      const od = overdue();
+      return t("list_tracker_items") + (od.length ? `<b>${od.length} items are overdue:</b><table><thead><tr><th>Item</th><th>Owner</th><th>Due</th><th>Follow-up</th></tr></thead><tbody>${od.map(a => `<tr><td>${a.text}</td><td>${P(a.who)}</td><td class="od">${fmt(a.due)}</td><td>${a.sent || 0} sent · ${nextFollow(a)}</td></tr>`).join("")}</tbody></table>Follow-up is ${S.paused ? "<b>paused</b>" : "running on its own"}; you don't need to do anything unless you want to step in. Next due: Sam, communication protocols, Jan 15.` : `No one is overdue. Next due: Marcus Lee, SE 2050 check, Jan 19.`) + `<div class="acts"><button class="btn small ghost" data-view="tracker">Open the tracker</button></div>`;
+    }
+    if (/tom|feb 3|moves|slip|push/.test(ql)) {
+      const c = CHANGES.find(x => x.id === "c4");
+      return t("draft_brief_change") + (c.st === "pending" ? `Tom flagged this by Teams this morning and I held it for you. The change:<div class="diff" style="color:#1F2A30"><div class="del">Pricing for all-electric option: Jan 29</div><div class="add">Pricing for all-electric option: Feb 3 (needs utility rate data)</div></div>This updates the Brief's Decisions section and the tracker item, and adds a line to the version history. Reminders move with it.<div class="acts"><button class="btn small green" data-approvec="c4" data-fromchat="1">Approve</button><button class="btn small ghost" data-view="versions">Open version history</button></div>` : `That change is already ${c.st === "approved" ? "applied" : "sent back"}.`);
+    }
+    if (/story champion/.test(ql)) return t("get_field_guide_step") + `<b>Priya Shah</b> was named Project Story Champion at the kick-off; she is also the Equity lead. The Field Guide (p. 4) says the role is responsible for:<ul><li>Advocating for ongoing project story capture, such as presentation templates with the project vision, guiding principles and holistic design goals</li><li>Working with marketing to capture the project story in marketing materials at regular intervals</li><li>Capturing project metrics in Vision or the tool the team chooses (e.g. the AIA COTE SuperSpreadsheet)</li></ul>Aisha Brown, marketing coordinator, sets the touch-point schedule with her by Jan 29. The touch points are in the Brief, section 5.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the Brief</button></div><div class="src">Source: Field Guide to Holistic Design, Beta V1, p. 4</div>`;
+    if (/leed level|required leed|policy|required/.test(ql)) return t("get_field_guide_step") + `The Field Guide doesn't set a required LEED level. It requires <b>at least one sustainability goal on all projects</b>, and <b>AIA 2030 and SE 2050 reporting for projects that qualify</b>. For anything beyond that, check with HGA Sustainability.<div class="src">Source: Field Guide to Holistic Design, Beta V1, p. 4</div>`;
+    if (/screen|meeting|present/.test(ql)) return t("open_brief") + `The Brief is what goes on screen; there's no separate handout to prepare. At the kick-off the team saw v1, with the leads still to name.<div class="acts"><button class="btn small ghost" data-view="meeting">Open the meeting screen</button><button class="btn small ghost" data-doc="brief">Open as Word</button></div>`;
+    if (/brief/.test(ql)) return t("open_brief") + `Here's the Brief, ${verLabel()}.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the Brief</button><button class="btn small ghost" data-view="versions">Version history</button></div>`;
+    if (/open|still|left|status/.test(ql)) return t("get_kickoff_status") + `Waiting on you: ${DELIV.filter(o => o.status === "review" || o.status === "drafted").map(o => o.name).join(", ") || "nothing"}. Open questions in the Brief: ${openQs(2).map(q => q[0].toLowerCase()).join("; ")}.<div class="acts"><button class="btn small ghost" data-view="deliverables">Open deliverables</button></div>`;
+    return t("search_kickoff_record") + `I can draft the invite, update the Brief, look up a decision, list who owes what in the tracker, apply an update, or answer from the Field Guide. Try one of the suggestions below.`;
+  }
+  function ask(q) { S.view = "iris"; S.chat.push({ai: false, html: esc(q)}); S.chat.push({ai: true, html: answer(q)}); render(); }
+
+  // ---------- Actions ----------
+  function setStatus(id, st, who) {
+    const o = D(id); o.status = st;
+    o.upd = `${id === "brief" ? "v2 · " : ""}Jan 13, ${nowT()} · ${STATUS[st].toLowerCase()} by ${who}`;
+    if (id === "brief") {
+      const v2 = VERS.find(x => x.v === "v2");
+      if (st === "approved") { CHANGES.filter(c => c.brief && c.st === "pending").forEach(c => { c.st = "approved"; }); v2.appr = `${who}, Jan 13`; }
+      if (st === "shared") { if (!v2.appr) v2.appr = `${who}, Jan 13`; v2.shared = `Shared with the team, Jan 13, ${nowT()}`; }
+      if (st === "drafted") v2.appr = "";
+    }
+  }
+  function applyChange(id, ok) {
+    const c = CHANGES.find(x => x.id === id); if (!c || c.st !== "pending") return;
+    c.st = ok ? "approved" : "rejected";
+    if (ok && c.id === "c4") {
+      ITEMS.find(x => x.id === "a8").due = "2027-02-03";
+      const d = ITEMS.find(x => x.id === "d1"); d.text = d.text.replace("prices heat pumps against a gas baseline", "prices heat pumps against a gas baseline by Feb 3");
+      VERS.push({v: "v2.1", when: `Jan 13, ${nowT()}`, what: "Tom Becker's pricing date for the all-electric option moved to Feb 3 (Decisions; tracker item updated).", appr: "Sam Patel, Jan 13"});
+    }
+    if (c.brief && briefWaiting() && !CHANGES.some(x => x.brief && x.st === "pending")) {
+      if (CHANGES.every(x => !x.brief || x.st === "approved")) setStatus("brief", "approved", "Sam Patel");
+    }
+  }
+
+  document.addEventListener("click", e => {
+    const el = e.target.closest("button, a, [data-doc]"); if (!el) return;
+    const ds = el.dataset;
+    if (el.tagName === "A") e.preventDefault();
+    if (ds.view) { S.view = ds.view; S.present = false; render(); document.getElementById("main").scrollTop = 0; return; }
+    if (ds.doc && !ds.approve) { if (ds.doc === "tracker") S.view = "tracker"; else { S.doc = ds.doc; S.view = "doc"; } render(); document.getElementById("main").scrollTop = 0; return; }
+    if (ds.sec) { const s = document.getElementById("s-" + ds.sec); if (s) s.scrollIntoView({block: "start", behavior: "smooth"}); return; }
+    if (ds.mver) { S.mver = +ds.mver; render(); return; }
+    if (ds.phase) { S.phase = +ds.phase; S.chat = []; render(); return; }
+    if (ds.ask) { ask(ds.ask); return; }
+    if (ds.filter) { S.filter = ds.filter; render(); return; }
+    if (ds.approve) {
+      setStatus(ds.approve, "approved", "Sam Patel"); toast(`${D(ds.approve).name} approved`);
+      if (ds.fromchat) S.chat.push({ai: true, html: `<div class="done-note">Approved: the Brief's v2 is in the version history. Say “Share the Brief” when you're ready.</div>`});
+      render(); return;
+    }
+    if (ds.sendback) { setStatus(ds.sendback, "drafted", "Sam Patel"); toast(`Sent back to the agent with your note; it redrafts`); render(); return; }
+    if (ds.share) {
+      const o = D(ds.share); if (o.status !== "approved") setStatus(ds.share, "approved", "Sam Patel");
+      setStatus(ds.share, "shared", "Sam Patel");
+      toast(`${o.name} shared ${o.lock ? "with the PM and Principal" : "with the team"} through Outlook (simulated)`);
+      if (ds.fromchat) S.chat.push({ai: true, html: `<div class="done-note">Shared with the team at ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}. Each person's next steps are in their reminder schedule. Recorded in the Brief's version history.</div>`});
+      render(); return;
+    }
+    if (ds.approvec) { applyChange(ds.approvec, true); toast(ds.approvec === "c5" ? "Sent to HGA Sustainability for a decision" : "Change approved; the Brief is updated"); if (ds.fromchat) S.chat.push({ai: true, html: `<div class="done-note">Applied. Tom's item is now due Feb 3, the Brief's Decisions section shows the new date, and the version history has a new line.</div>`}); render(); return; }
+    if (ds.rejectc) { applyChange(ds.rejectc, false); toast("Sent back; the agent asks for the correction"); render(); return; }
+    if (ds.doneitem) { const a = ITEMS.find(x => x.id === ds.doneitem); a.st = "done"; toast("Marked done; follow-up stops for this item"); render(); return; }
+    switch (ds.act) {
+      case "present": S.present = !S.present; render(); break;
+      case "pause": S.paused = !S.paused; toast(S.paused ? "Follow-up paused for this project" : "Follow-up resumed"); render(); break;
+      case "approveallc": CHANGES.filter(c => c.st === "pending" && c.brief).forEach(c => applyChange(c.id, true)); toast("Changes from your notes approved; the Brief's v2 is approved"); render(); break;
+    }
+  });
+  document.addEventListener("submit", e => { if (e.target.id === "chatform") { e.preventDefault(); const q = document.getElementById("chatq").value.trim(); if (q) ask(q); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && S.present) { S.present = false; render(); } });
+
+  shell(); render();
+})();
+</script>
+</body>
+</html>

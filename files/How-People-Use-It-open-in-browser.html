@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internal Kick-off Sub-agent: Interaction Map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #F2F5F4; --panel: #FCFDFD; --line: #D5E3E6; --line-2: #E6EDEF;
+    --ink: #1F2A30; --soft: #4A5A60; --muted: #6B7B80;
+    --deep: #00566B; --teal: #00677F; --blue: #0093AF; --sky: #CFE8EE; --mist: #EEF6F8;
+    --green: #6E8B3D; --green-d: #4F6A26; --leaf: #E9F0DD;
+    --amber: #9A6A00; --amber-bg: #FBF1D6; --red: #A63A2B; --red-bg: #F8E3DF;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Outfit", "Segoe UI", Arial, sans-serif; font-size: 15px; line-height: 1.45; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  header.top { background: var(--deep); color: #F4F8F8; }
+  .top-in { max-width: 1440px; margin: 0 auto; padding: 18px 28px; display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .brand small { display: block; color: var(--sky); font-size: 12px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; }
+  .brand strong { font-size: 22px; font-weight: 600; }
+  .crumb { margin-left: auto; font-size: 13px; color: var(--sky); text-align: right; }
+  .crumb b { color: #F4F8F8; font-weight: 600; }
+  .strip { display: flex; height: 5px; } .strip i:first-child { flex: 3; background: var(--green); } .strip i:last-child { flex: 1; background: var(--blue); }
+
+  main { max-width: 1440px; margin: 0 auto; padding: 22px 28px 60px; }
+  .intro { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 18px; }
+  .intro p { margin: 0; max-width: 760px; color: var(--soft); }
+  .controls { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .controls button { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 6px 14px; font-size: 13px; color: var(--soft); }
+  .controls button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: #fff; }
+
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--soft); margin-bottom: 14px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  .layout { display: grid; grid-template-columns: 1fr 340px; gap: 18px; align-items: start; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } }
+
+  .map { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+  .grid { display: grid; grid-template-columns: 150px repeat(5, minmax(170px, 1fr)); min-width: 1000px; }
+  .colhead { padding: 14px 12px 10px; border-bottom: 1px solid var(--line); background: var(--mist); }
+  .colhead b { display: block; color: var(--deep); font-weight: 600; }
+  .colhead small { color: var(--muted); font-size: 12px; }
+  .corner { background: var(--mist); border-bottom: 1px solid var(--line); }
+  .rowhead { padding: 12px; border-bottom: 1px solid var(--line-2); font-weight: 600; color: var(--teal); font-size: 14px; }
+  .rowhead small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .rowhead.agent { background: var(--leaf); color: var(--green-d); }
+  .cell { padding: 8px; border-bottom: 1px solid var(--line-2); border-left: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 6px; }
+  .cell.agent { background: #F5F8EF; }
+
+  .card { text-align: left; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 8px; padding: 7px 9px; font-size: 13px; line-height: 1.3; }
+  .card:hover { border-color: var(--blue); }
+  .card.sel { box-shadow: 0 0 0 2px var(--blue); }
+  .card.p2 { border-left-color: var(--green); }
+  .card.p3 { border-left-color: var(--muted); border-style: dashed; border-left-style: solid; }
+  .card.dim { opacity: .28; }
+  .card .tags { display: flex; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
+  .tag { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 8px; background: var(--mist); color: var(--teal); }
+  .tag.p2 { background: var(--leaf); color: var(--green-d); }
+  .tag.p3 { background: var(--line-2); color: var(--muted); }
+  .tag.ok { background: var(--amber-bg); color: var(--amber); }
+  .tag.fg { background: var(--sky); color: var(--deep); }
+  .tag.auto { background: var(--deep); color: #fff; }
+  .tag.prop { background: #fff; border: 1px dashed var(--muted); color: var(--muted); }
+  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  aside.detail { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; position: sticky; top: 16px; }
+  aside h2 { margin: 0 0 4px; font-size: 18px; color: var(--deep); font-weight: 600; }
+  aside .meta { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  aside h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 14px 0 4px; font-weight: 600; }
+  aside p, aside li { margin: 0; color: var(--soft); font-size: 14px; }
+  aside ul { margin: 0; padding-left: 18px; }
+  .confirm { margin-top: 12px; background: var(--amber-bg); color: var(--amber); border-radius: 8px; padding: 8px 10px; font-size: 13px; font-weight: 500; }
+  .noconfirm { margin-top: 12px; background: var(--mist); color: var(--teal); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+
+  section.below { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+  @media (max-width: 1000px) { section.below { grid-template-columns: 1fr; } }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .box h3 { margin: 0 0 8px; font-size: 15px; color: var(--deep); font-weight: 600; }
+  .box ul { margin: 0; padding-left: 18px; color: var(--soft); font-size: 14px; }
+  .box li + li { margin-top: 4px; }
+
+  .modes-h { display: flex; align-items: baseline; gap: 12px; margin: 4px 0 10px; }
+  .modes-h h2 { margin: 0; font-size: 18px; color: var(--deep); font-weight: 600; }
+  .modes-h p { margin: 0; color: var(--soft); font-size: 14px; }
+  .modes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 26px; }
+  @media (max-width: 1300px) { .modes { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 900px) { .modes { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px) { .modes { grid-template-columns: 1fr; } }
+  .mode { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .mode h3 { margin: 0; font-size: 15px; color: var(--deep); font-weight: 600; }
+  .mode .when { font-size: 12px; color: var(--muted); margin-top: -6px; }
+  .chat { display: flex; flex-direction: column; gap: 6px; }
+  .msg { font-size: 13px; line-height: 1.35; padding: 7px 10px; border-radius: 10px; max-width: 92%; }
+  .msg.u { align-self: flex-end; background: var(--deep); color: #F4F8F8; border-bottom-right-radius: 3px; }
+  .msg.a { align-self: flex-start; background: var(--mist); color: var(--ink); border: 1px solid var(--line-2); border-bottom-left-radius: 3px; }
+  .msg .att { display: inline-block; margin-top: 4px; font-size: 11px; background: rgba(255,255,255,.18); padding: 1px 6px; border-radius: 6px; }
+  .out { margin-top: auto; border-top: 1px solid var(--line-2); padding-top: 8px; font-size: 12px; color: var(--soft); }
+  .out b { color: var(--green-d); font-weight: 600; }
+  .mode .ph { font-size: 11px; font-weight: 600; color: var(--teal); }
+  aside .chat { margin-top: 6px; }
+
+  .who { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 26px; }
+  .who table { width: 100%; border-collapse: collapse; }
+  .who th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 600; padding: 10px 14px; background: var(--mist); border-bottom: 1px solid var(--line); }
+  .who th.ag { background: var(--leaf); color: var(--green-d); }
+  .who td { vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line-2); font-size: 14px; color: var(--soft); }
+  .who td.when { width: 170px; }
+  .who td.when b { display: block; color: var(--deep); font-weight: 600; }
+  .who td.when small { color: var(--muted); font-size: 12px; }
+  .who td.ag { background: #F8FAF3; }
+  .who ul { margin: 0; padding-left: 0; list-style: none; }
+  .who li + li { margin-top: 5px; }
+  .who .r { display: inline-block; min-width: 92px; font-weight: 600; color: var(--teal); font-size: 13px; }
+  .who .ok { background: var(--amber-bg); color: var(--amber); font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 8px; margin-left: 4px; }
+  .who .none { color: var(--muted); font-style: italic; }
+
+  .res td.have { width: 120px; font-size: 12px; }
+  .have-y { color: var(--green-d); font-weight: 600; } .have-n { color: var(--amber); font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 26px; }
+  @media (max-width: 1100px) { .two { grid-template-columns: 1fr; } }
+  .two .who { margin-bottom: 0; }
+
+  .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 26px; }
+  @media (max-width: 1000px) { .phases { grid-template-columns: 1fr; } }
+  .phase { background: var(--panel); border: 1px solid var(--line); border-top: 6px solid var(--blue); border-radius: 12px; padding: 14px 16px; }
+  .phase.p2 { border-top-color: var(--green); } .phase.p3 { border-top-color: var(--muted); }
+  .phase h3 { margin: 0 0 2px; font-size: 16px; color: var(--deep); font-weight: 600; }
+  .phase .lead { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .phase ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--soft); }
+  .phase li + li { margin-top: 4px; }
+  .phase .door { margin-top: 10px; font-size: 13px; background: var(--mist); border-radius: 8px; padding: 7px 10px; color: var(--teal); }
+  .tree { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .tree { grid-template-columns: 1fr; } }
+  .tree .root { grid-column: 1 / -1; font-weight: 600; color: var(--deep); font-size: 15px; }
+  .node { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; }
+  .node > b { color: var(--teal); font-weight: 600; }
+  .node .kids { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; padding-left: 14px; border-left: 2px solid var(--line); }
+  .leaf { font-size: 13px; padding: 6px 9px; border-radius: 8px; background: var(--mist); color: var(--soft); }
+  .leaf.me { background: var(--deep); color: #fff; font-weight: 600; }
+  .leaf small { display: block; font-weight: 400; opacity: .85; font-size: 12px; }
+  .pt { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 8px; margin-left: 6px; background: var(--sky); color: var(--deep); }
+  .pt.p2 { background: var(--leaf); color: var(--green-d); } .pt.p3 { background: var(--line-2); color: var(--muted); }
+  .tree .note { grid-column: 1 / -1; font-size: 13px; color: var(--soft); margin: 0; }
+  footer { margin-top: 22px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><small>HGA Field Guide to Holistic Design · Phase 1 pilot</small><strong>Internal Kick-off Sub-agent: Interaction Map</strong></div>
+    <div class="crumb">Iris › Holistic Design Guide agent › <b>Internal Kick-off</b><br>Draft for review · Dec 3, 2026</div>
+  </div>
+  <div class="strip"><i></i><i></i></div>
+</header>
+
+<main>
+  <div class="intro">
+    <p>The agent runs the internal kick-off from project win to the first weeks after: it asks, drafts the invite and the Project Kick-off Brief, schedules, sends reminders and checks in. Rows are people; columns run from project win to the first weeks after the kick-off. Select any card for detail. Content follows the Field Guide's Internal Kick-off page (p. 4). Items marked <i>Proposed</i> are for HGA to confirm.</p>
+    <div class="controls" role="group" aria-label="Show phases">
+      <button data-ph="1" aria-pressed="false">Phase 1 only</button>
+      <button data-ph="2" aria-pressed="false">Phases 1–2</button>
+      <button data-ph="3" aria-pressed="true">All phases</button>
+    </div>
+  </div>
+
+
+
+
+  <div class="modes-h"><h2>Phases</h2><p>What people can do at the end of each phase.</p></div>
+  <div class="phases">
+    <div class="phase">
+      <h3>Phase 1 · The agent runs the kick-off</h3>
+      <div class="lead">MVP. Pilot on live projects.</div>
+      <ul>
+        <li>Starts the kick-off when a project is set up and checks in with the PM</li>
+        <li>Takes answers, dumped notes, files or questions in any order</li>
+        <li>Produces four things: invite with agenda, Project Kick-off Brief, kick-off tracker, private PM and Principal notes</li>
+        <li>Finds a time in Outlook, sends the invite, sends reminders</li>
+        <li>Updates everything when someone pops in with a change</li>
+        <li>Chases open items, weekly check-in to the PM</li>
+      </ul>
+      <div class="door"><b>Where:</b> in Iris, through the Holistic Design Guide agent. Kick-off is its first sub-agent.</div>
+    </div>
+    <div class="phase p2">
+      <h3>Phase 2 · More of the Holistic Design Guide agent</h3>
+      <div class="lead">Connects the kick-off to the rest of the work.</div>
+      <ul>
+        <li>Holistic Design Guide agent routes by role, phase and team to Kick-off, Charrette and Client Goals</li>
+        <li>Hands off to Charrette and Client Goals automatically</li>
+        <li>Shared goals record the whole team sees</li>
+        <li>Creates the team's Miro visioning board</li>
+      </ul>
+      <div class="door"><b>Where:</b> in Iris, through the Holistic Design Guide agent. One kick-off record per project.</div>
+    </div>
+    <div class="phase p3">
+      <h3>Phase 3 · Extend it</h3>
+      <div class="lead">Later.</div>
+      <ul>
+        <li>Helps during the meeting: captures decisions live</li>
+        <li>Phase-transition check-ins across the whole project</li>
+        <li>Phase-start refresh: updates the Brief and shares what changed at the start of SD, DD and CD (the template says it "may be revisited at the start of each design phase")</li>
+        <li>More Field Guide steps added as sub-agents under the same front door</li>
+      </ul>
+      <div class="door"><b>Where:</b> in Iris, plus prompts inside the other Field Guide sub-agents.</div>
+    </div>
+  </div>
+
+  <div class="modes-h"><h2>Where it sits</h2><p>The Kick-off sub-agent sits under the Holistic Design Guide agent. The LEED Documentation Tracker is a separate tool and is not connected.</p></div>
+  <div class="tree">
+    <div class="root">Iris</div>
+    <div class="node"><b>Holistic Design Guide agent</b><span class="pt">Ph 1</span>
+      <div class="kids">
+        <div class="leaf me">Internal Kick-off sub-agent<span class="pt">Ph 1</span><small>Full Field Guide kick-off.</small></div>
+        <div class="leaf">Integrated Design Team Charrette sub-agent<span class="pt p2">hand-off Ph 2</span></div>
+        <div class="leaf">Establish + Track Client Goals sub-agent<span class="pt p2">hand-off Ph 2</span></div>
+        <div class="leaf">Later Field Guide steps<span class="pt p3">Ph 3</span></div>
+      </div>
+    </div>
+    <div class="node"><b>LEED agent</b> (HGA IT)
+      <div class="kids">
+        <div class="leaf">LEED Documentation Tracker<small>Separate tool, not connected to the kick-off. Whether it also goes under the Holistic Design Guide agent is to be decided.</small></div>
+      </div>
+    </div>
+    <p class="note">There is one kick-off per project; the PM and Principal open the same record from the Holistic Design Guide agent. If a project pursues LEED, that work is handled separately in the LEED Tracker. IT chooses how the agents connect inside Iris.</p>
+  </div>
+  <div class="modes-h"><h2>Who does what</h2><p>People make the decisions. The agent does the rest.</p></div>
+  <p style="margin:-4px 0 12px;color:var(--soft);font-size:14px"><b style="color:var(--deep)">Where people use it:</b> in Iris. Open Iris and ask; the Holistic Design Guide agent hands off to the Kick-off sub-agent. Nothing to install or bookmark. Check-ins and reminders arrive in Outlook or Teams and link back to the same Iris conversation.</p>
+  <div class="who"><table>
+    <thead><tr><th>When</th><th>People do</th><th class="ag">Agent does</th></tr></thead>
+    <tbody>
+      <tr><td class="when"><b>Project win</b><small>Day 1–3</small></td>
+        <td><ul>
+          <li><span class="r">PM</span>Says "yes, start the kick-off."</li>
+          <li><span class="r">Principal</span>Replies with client values; forwards the proposal and interview deck.</li>
+        </ul></td>
+        <td class="ag"><ul>
+          <li>Spots the new project and checks in with the PM.</li>
+          <li>Looks up commission number, client, and where available schedule, budget and fees; reads the RFP and proposal.</li>
+          <li>Asks the Principal for client values and pursuit strategy.</li>
+        </ul></td></tr>
+      <tr><td class="when"><b>Prep</b><small>Up to the meeting</small></td>
+        <td><ul>
+          <li><span class="r">PM</span>Answers questions or dumps notes (about 10 min). Approves the kick-off plan once.<span class="ok">Approve</span></li>
+          <li><span class="r">PM + Principal</span>Name the six leads, or leave them open for the meeting.</li>
+          <li><span class="r">Discipline leads</span>Reply to a 5-minute ask: who's staffed, goals, conflicts. Accept the invite.</li>
+          <li><span class="r">Principal</span>Reviews the agenda and draft Brief.</li>
+        </ul></td>
+        <td class="ag"><ul>
+          <li>Drafts the invite with HGA's Project Kick-Off Template agenda in the body (header, invitees by role, 14 topics), and the Project Kick-off Brief.</li>
+          <li>Finds a time in Outlook and sends the invite with Teams link.</li>
+          <li>Asks each discipline for its input; chases once if no reply.</li>
+          <li><i>Phase 2:</i> creates the team's Miro visioning board.</li>
+          <li>Sends reminders 2 days and 1 hour before, with agenda and board link.</li>
+        </ul></td></tr>
+      <tr><td class="when"><b>Kick-off meeting</b><small>About 90 min</small></td>
+        <td><ul>
+          <li><span class="r">PM + Principal</span>Lead the meeting.</li>
+          <li><span class="r">All disciplines</span>Attend, or send a representative.</li>
+          <li><span class="r">Team</span>Names leads and the Story Champion; agrees goals and how to work together.</li>
+        </ul></td>
+        <td class="ag"><ul><li class="none">Not in the room in Phase 1. The Brief it drafted is what's shown on screen; decisions and action items go into the tracker.</li></ul></td></tr>
+      <tr><td class="when"><b>After</b><small>Same day</small></td>
+        <td><ul>
+          <li><span class="r">PM</span>Pastes notes or a few lines. Approves the recap and change list.<span class="ok">Approve</span></li>
+        </ul></td>
+        <td class="ag"><ul>
+          <li>Checks in an hour after: "What changed?"</li>
+          <li>Adds the recap to the Brief and logs it in the version history; updates the tracker.</li>
+          <li>Once the PM approves, shares the Brief with each discipline's next steps.</li>
+          <li>Sends each lead their Field Guide role, steps, tools and docs.</li>
+          <li>Schedules the Story Champion's touch-point meeting with marketing.</li>
+        </ul></td></tr>
+      <tr><td class="when"><b>First weeks</b><small>Until all items close</small></td>
+        <td><ul>
+          <li><span class="r">Anyone</span>Answers when asked. Pops in with updates or questions.</li>
+          <li><span class="r">PM</span>Reads the weekly check-in; steps in only when the agent escalates.</li>
+        </ul></td>
+        <td class="ag"><ul>
+          <li><i>Phase 2:</i> hands goals to Client Goals and the team to Charrette.</li>
+          <li>Chases open items; escalates to the PM after two tries; stops when answered.</li>
+          <li>Sends a weekly status check-in to the PM.</li>
+          <li>Reminds the Story Champion before each phase transition.</li>
+        </ul></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two">
+  <div>
+  <div class="modes-h"><h2>What the agent produces: four things</h2></div>
+  <div class="who"><table>
+    <thead><tr><th>Deliverable</th><th class="ag">Agent creates and updates it</th><th>Goes to</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Invite with agenda</b><br><small>Outlook invite with Teams link; HGA's Project Kick-Off Template topics in the body: header, invitees by role, 14 topics [FG]</small></td><td class="ag">Prep; updated if the date, attendees or leads change</td><td>All attendees</td></tr>
+      <tr><td><b>2. Project Kick-off Brief</b><br><small>One living document: Project at a glance · Team and leads · Goals · Sustainability targets · Project story and touch-points · Decisions · Open questions · Next meetings · Version history</small></td><td class="ag">Drafted in prep; shown on screen at the meeting; recap added the same day; kept current at each phase transition</td><td>Team, after PM approval; goals to Client Goals sub-agent as internal draft</td></tr>
+      <tr><td><b>3. Kick-off tracker</b><br><small>Action items and decisions in one list, with owner, due date and status</small></td><td class="ag">At the meeting; updated as items change; follows up on open items</td><td>Team; each owner</td></tr>
+      <tr><td><b>4. PM and Principal notes</b><br><small>Team goals and mentorship. Private: PM and Principal only (Proposed)</small></td><td class="ag">Prep; updated after the meeting</td><td>PM, Principal</td></tr>
+    </tbody>
+  </table></div>
+  </div>
+  <div>
+  <div class="modes-h"><h2>Field Guide resources the agent uses</h2></div>
+  <div class="who res"><table>
+    <thead><tr><th>Resource [FG page]</th><th class="ag">Agent uses it to…</th><th>Have it?</th></tr></thead>
+    <tbody>
+      <tr><td>Project Kick-Off Template (HiP) [p. 4]</td><td class="ag">The agenda itself: the agent fills it in</td><td class="have"><span class="have-y">Have it</span></td></tr>
+      <tr><td>Holistic Design Visioning &amp; AIA Framework Template (Miro) [p. 4]</td><td class="ag">Create the team's board before the meeting (Phase 2)</td><td class="have"><span class="have-n">Need from Maggie</span></td></tr>
+      <tr><td>AIA Framework for Design Excellence [p. 4]</td><td class="ag">Organize goals by the 10 principles</td><td class="have"><span class="have-y">Public</span></td></tr>
+      <tr><td>"Does my project need to be reported to AIA 2030?" flowchart [p. 3]</td><td class="ag">Ask the qualifying questions; mark AIA 2030 yes / no / check</td><td class="have"><span class="have-n">Need from Maggie</span></td></tr>
+      <tr><td>AIA 2030 Commitment + Reporting Guide [p. 4, 7]</td><td class="ag">Send to the Sustainability lead with their next steps</td><td class="have"><span class="have-y">Public</span> / <span class="have-n">guide from Maggie</span></td></tr>
+      <tr><td>SE 2050 + HGA Embodied Carbon Action Plan [p. 4]</td><td class="ag">Ask if SE 2050 applies; send the plan to Structural and the Sustainability lead</td><td class="have"><span class="have-y">Public</span> / <span class="have-n">plan from Maggie</span></td></tr>
+      <tr><td>Sustainability Leaders list [p. 2]</td><td class="ag">Suggest who could be Sustainability lead</td><td class="have"><span class="have-n">Need from Maggie</span></td></tr>
+      <tr><td>Pursuit materials: capture plan, RFP, proposal, interview approach [p. 3–4]</td><td class="ag">Pull client values and project story into the Brief</td><td class="have">Per project</td></tr>
+      <tr><td>Pursuit Rationale Form [p. 2]</td><td class="ag">Read pursuit rationale at project win</td><td class="have"><span class="have-n">Need from Maggie</span></td></tr>
+      <tr><td>Project Storytelling Guidelines [p. 3]</td><td class="ag">Send to the Story Champion in their welcome note</td><td class="have"><span class="have-n">Need from Maggie</span></td></tr>
+      <tr><td>AIA COTE SuperSpreadsheet / AIA DDx [p. 4]</td><td class="ag">Remind the team to start tracking strategies, especially if awards are likely</td><td class="have"><span class="have-y">Public</span> (guide link outdated)</td></tr>
+      <tr><td>Vision (appears to be HGA's project and billing system) [p. 4; Kick-Off Template]</td><td class="ag">Point the Story Champion to where metrics go; billing notes</td><td class="have"><span class="have-n">Confirm with Maggie</span></td></tr>
+      <tr><td>Marketing deliverables folder (Presentations/Marketing) [p. 4]</td><td class="ag">Remind the PM to file pursuit materials there</td><td class="have">Network folder</td></tr>
+    </tbody>
+  </table></div>
+  </div>
+  </div>
+  <div class="modes-h"><h2>How people talk to it</h2><p>The agent runs the kick-off: it asks, drafts the invite and the Brief, schedules, reminds and follows up. People talk to it in any order, any time.</p></div>
+  <div class="modes">
+    <div class="mode">
+      <h3>1 · It asks, you answer</h3>
+      <div class="when">First session. The agent leads, one question at a time.</div>
+      <div class="chat">
+        <div class="msg a">Who's leading Sustainability, Equity and Project Story Capture? The Field Guide asks for all six leads at the kick-off.</div>
+        <div class="msg u">Marcus Lee on sustainability. Not sure on the others yet.</div>
+        <div class="msg a">Got it. I'll mark Equity and Story Capture as open in the Brief so the team can fill them in the meeting.</div>
+      </div>
+      <div class="out"><b>Comes out:</b> invite with agenda and a draft Brief. Open items flagged. <span class="ph">Ph 1</span></div>
+    </div>
+    <div class="mode">
+      <h3>2 · Dump what you have</h3>
+      <div class="when">Paste notes, drop files, or type it all in one go. No order needed.</div>
+      <div class="chat">
+        <div class="msg u">Here's the RFP and my notes from the interview. Team so far: Tom mech, civil consultant TBD, Priya interiors. Client cares a lot about staff wellbeing and wants LEED Gold, v5.<br><span class="att">📎 RFP.pdf</span> <span class="att">📎 interview-notes.docx</span></div>
+        <div class="msg a">I pulled this out. Check it:<br>• Team: Mechanical – Tom Becker, Civil – to name, Interiors – Priya Shah<br>• Client value: staff wellbeing<br>• LEED v5, target Gold<br>• From the RFP: 100% SD due Mar 12<br>Still missing: Principal, six leads, kick-off date. Want to do those now?</div>
+      </div>
+      <div class="out"><b>Comes out:</b> the agent sorts it into the record and asks only what's still missing. <span class="ph">Ph 1</span></div>
+    </div>
+    <div class="mode">
+      <h3>3 · Ask it back</h3>
+      <div class="when">Any time. Answers come from the Field Guide, with the page named.</div>
+      <div class="chat">
+        <div class="msg u">What does a Project Story Champion actually do? And who usually takes it?</div>
+        <div class="msg a">Field Guide p. 4: they advocate for ongoing story capture, work with marketing at regular intervals, and capture project metrics. The guide notes it "may be an opportunity for less experienced staff."</div>
+        <div class="msg u">What's still open before Thursday?</div>
+        <div class="msg a">Three things: Equity lead, Story Champion, and whether AIA 2030 applies.</div>
+      </div>
+      <div class="out"><b>Comes out:</b> an answer, no change to the record. If the guide doesn't say, the agent says so. <span class="ph">Ph 1</span></div>
+    </div>
+    <div class="mode">
+      <h3>4 · Pop in with an update</h3>
+      <div class="when">After the meeting, a week later, whenever something changes.</div>
+      <div class="chat">
+        <div class="msg u">Update: Priya Shah is Equity lead and Story Champion. 50% SD moved to Feb 26. We added a daylight goal.</div>
+        <div class="msg a">Here's what changes:<br>• Equity lead: open → Priya Shah<br>• Story Champion: open → Priya Shah<br>• 50% SD: Mar 5 → Feb 26<br>• New goal: daylight (Well-being)<br>Save these and update the Brief and tracker?</div>
+        <div class="msg u">Yes</div>
+      </div>
+      <div class="out"><b>Comes out:</b> updated Brief with a version-history entry, dates moved. A person confirms first. <span class="ph">Ph 1</span></div>
+    </div>
+    <div class="mode">
+      <h3>5 · It comes to you</h3>
+      <div class="when">The agent starts the conversation: check-ins, reminders, chasing.</div>
+      <div class="chat">
+        <div class="msg a">Kick-off is Thursday. 5 of 6 disciplines replied. Still waiting on Structural; I've asked the structural consultant twice. Want me to ask the Principal to name a rep?</div>
+        <div class="msg u">yes</div>
+        <div class="msg a">Done. I'll send everyone the Brief and Miro link tomorrow morning.</div>
+      </div>
+      <div class="out"><b>Comes out:</b> nobody has to remember the next step. Stops as soon as an item is answered. <span class="ph">Ph 1</span></div>
+    </div>
+  </div>
+
+  <div class="modes-h"><h2>Detail by person</h2><p>Select a card for what people do, what the agent does, and a sample exchange.</p></div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--blue)"></i>Phase 1 (MVP)</span>
+    <span><i class="dot" style="background:var(--green)"></i>Phase 2</span>
+    <span><i class="dot" style="background:var(--muted)"></i>Phase 3</span>
+    <span><span class="tag auto">Auto</span> agent does it without being asked</span>
+    <span><span class="tag ok">Approve</span> a person says yes first</span>
+    <span><span class="tag fg">FG</span> from the Field Guide</span>
+    <span><span class="tag prop">Proposed</span> for HGA to confirm</span>
+  </div>
+
+  <div class="layout">
+    <div class="map"><div class="grid" id="grid"></div></div>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </div>
+
+  <section class="below">
+    <div class="box">
+      <h3>AI does the work</h3>
+      <ul>
+        <li>Starts the kick-off when a project is set up</li>
+        <li>Runs the conversation; takes answers, dumped notes, files or questions in any order</li>
+        <li>Produces four things: invite with agenda, Project Kick-off Brief, kick-off tracker, private PM and Principal notes</li>
+        <li>Gives each person their Field Guide steps, tools and docs</li>
+        <li>Notices gaps and chases the right person</li>
+        <li>Turns "here's an update" into a change list and updates the Brief and tracker</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Regular software does it</h3>
+      <ul>
+        <li>Stores the kick-off record the whole team sees</li>
+        <li>Sends Outlook invites, Teams messages and reminders on schedule</li>
+        <li>Saves each version of the Brief and logs it in the version history</li>
+        <li>Keeps the kick-off tracker: action items and decisions, linked resources</li>
+        <li>Enforces the reminder limits: one per person per day, stop when answered</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Approve once, then it runs</h3>
+      <ul>
+        <li><b>The kick-off plan:</b> agenda, attendees, time, reminder schedule, hand-offs. One yes from the PM.</li>
+        <li><b>Each Brief update</b> (the recap, or a change list): one yes from the PM before it is shared.</li>
+        <li>After that, invites, reminders, chasing and hand-offs go out on their own.</li>
+        <li>Nothing goes to the client from this agent. Fees and budget stay with the internal team.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Mockup for discussion. Nothing on this page is connected to live systems. IT chooses how to build it. Source detail: 07-agent-design/interaction-map.md and conversation-design.md.</footer>
+</main>
+
+<script>
+const COLS = [
+  { id: "win",   name: "Project win",      sub: "Pursuit → project" },
+  { id: "prep",  name: "Prep",             sub: "Days before the kick-off" },
+  { id: "meet",  name: "Kick-off meeting", sub: "People run it" },
+  { id: "after", name: "After",            sub: "Same week" },
+  { id: "weeks", name: "First weeks",      sub: "Hand-offs and touch points" }
+];
+const ROWS = [
+  { id: "pm",    name: "Project Manager",   sub: "Main user, owns the record" },
+  { id: "prin",  name: "Principal",         sub: "Co-leads the kick-off" },
+  { id: "disc",  name: "Discipline leads",  sub: "Or one rep per discipline" },
+  { id: "leads", name: "Named leads",       sub: "Six Field Guide roles" },
+  { id: "story", name: "Story Champion + marketing", sub: "Project story capture" },
+  { id: "agent", name: "Kick-off sub-agent", sub: "What the AI does", agent: true }
+];
+
+// Each item: row, col, phase, title, who starts, person does, agent does, confirm (text or null), fg, proposed
+const ITEMS = [
+  // PM
+  { row:"pm", col:"win", ph:1, t:"Gets a check-in: \"New project. Start the kick-off?\"", auto:true,
+    start:"Agent, when the project appears in HGA project data", person:"Replies \"yes\" or snoozes.", agent:"Pulls project number, name, client, office and market. Opens the kick-off with those filled in.", confirm:null,
+    ex:[["a","New project set up: Riverside Health Pavilion (sample). You're listed as PM. Want to start the internal kick-off? It takes about 10 minutes, and I'll do the scheduling and follow-up."],["u","yes"]] },
+  { row:"pm", col:"prep", ph:1, t:"Answers, dumps notes, or asks back",
+    start:"PM, any order", person:"Answers questions, drops the RFP and interview notes, or asks \"what does an Equity lead do?\"", agent:"Sorts everything into the record. Asks only what's missing. Answers from the Field Guide with the page named.", confirm:null, fg:true,
+    ex:[["u","here's the RFP and my notes. team so far Tom mech, Priya interiors."],["a","Pulled it in. Still missing: Principal, six leads, kick-off date. Want to do those now or should I ask the team directly?"],["u","ask the team"]] },
+  { row:"pm", col:"prep", ph:1, t:"Approves the kick-off plan once", auto:true,
+    start:"Agent", person:"Reviews one screen: invite with agenda, draft Brief, attendee list, proposed time, reminder plan. Says yes.", agent:"Bundles everything it will send into one plan.", confirm:"PM approves the plan once. After that the agent runs it.",
+    ex:[["a","Here's the plan:<br>• Kick-off Tue Jan 12, 10–11:30, Teams + Room 4B (everyone's free)<br>• Agenda in the invite, draft Brief linked<br>• I'll ask Mechanical, Civil and Interiors for their part by Jan 11<br>• Reminders 2 days and 1 hour before<br>Send it?"],["u","yes, go"]] },
+  { row:"pm", col:"meet", ph:1, t:"Runs the meeting with the Brief on screen",
+    start:"PM and Principal", person:"Works through the agenda with the Brief on screen, plus the Miro visioning board.", agent:"Has already sent the invite with agenda, the Brief, the Field Guide steps and the board link.", confirm:null, fg:true },
+  { row:"pm", col:"after", ph:1, t:"Gets a check-in: \"What changed?\"", auto:true,
+    start:"Agent, 1 hour after the meeting ends", person:"Pastes notes, forwards the Teams recap, or types a few lines.", agent:"Adds the recap to the Brief, shows a before/after list, updates the tracker.", confirm:"PM approves the recap and change list before the Brief is shared.",
+    ex:[["a","How did the kick-off go? Paste your notes or the Teams recap and I'll add the recap to the Brief."],["u","Priya Shah is Equity lead and story champion, 50% SD moved to Feb 27, added a daylight goal"],["a","4 changes, added to the Brief with the recap. Share the Brief with the team?"],["u","yes"]] },
+  { row:"pm", col:"weeks", ph:1, t:"Gets a weekly status check-in", auto:true,
+    start:"Agent, weekly until everything is closed", person:"Reads, replies to anything that needs them.", agent:"\"Done: 5 of 6 leads, Brief shared. Open: Research lead. I've asked twice; want me to ask the Principal?\"", confirm:null },
+  { row:"pm", col:"weeks", ph:2, t:"Charrette and Client Goals set up automatically", auto:true,
+    start:"Agent, after the plan is approved", person:"Nothing, unless something is missing.", agent:"Hands goals to Client Goals (as internal draft) and the team to Charrette.", confirm:"Covered by the plan approval.", fg:true },
+
+  // Principal
+  { row:"prin", col:"win", ph:1, t:"Asked for client values and pursuit strategy", auto:true,
+    start:"Agent messages the Principal directly", person:"Replies in Teams, or forwards the proposal and interview deck.", agent:"Pulls client values and project story into the Brief.", confirm:null, fg:true,
+    ex:[["a","Hi Morgan, I'm preparing the internal kick-off for Riverside Health Pavilion with Dana. What does the client care about most? Any pursuit materials I should use?"],["u","Staff wellbeing and showing their board a net-zero path. Proposal attached."]] },
+  { row:"prin", col:"prep", ph:1, t:"Gets the agenda and draft Brief to review", auto:true,
+    start:"Agent", person:"Replies \"looks good\" or edits.", agent:"Sends the agenda and draft Brief; applies edits.", confirm:null },
+  { row:"prin", col:"meet", ph:1, t:"Co-leads the kick-off",
+    start:"Principal", person:"Shares client values and project story.", agent:"—", confirm:null, fg:true },
+
+  // Discipline leads
+  { row:"disc", col:"prep", ph:1, t:"Gets the invite, agenda and a 5-minute ask", auto:true,
+    start:"Agent", person:"Replies with staffing, goals they can drive, milestone conflicts. Or names a representative.", agent:"Sends the Outlook invite, asks each discipline directly, chases once if no reply.", confirm:null, fg:true,
+    ex:[["a","Hi Tom, you're invited to the Riverside Health Pavilion internal kick-off Tue Jan 12. Two quick questions for Mechanical: who's staffed, and any milestone conflicts?"],["u","Me and one of our engineers. 100% SD is tight if the energy model starts late."],["a","Thanks. Flagged the conflict for Sam and added your engineer to the invite."]] },
+  { row:"disc", col:"prep", ph:1, t:"Reminder before the meeting", auto:true,
+    start:"Agent, 2 days and 1 hour before", person:"—", agent:"Reminder with the agenda, Brief and Miro link.", confirm:null },
+  { row:"disc", col:"meet", ph:1, t:"Attends: one per discipline at minimum",
+    start:"—", person:"Relays information to their department as staffing is finalized.", agent:"—", confirm:null, fg:true },
+  { row:"disc", col:"after", ph:1, t:"Gets the Brief with the recap and their next steps", auto:true,
+    start:"Agent", person:"Reads.", agent:"Shares the approved Brief (decisions, leads, goals, dates) and points each discipline to its next steps in the tracker.", confirm:null },
+
+  // Named leads
+  { row:"leads", col:"prep", ph:1, t:"Open lead roles chased", auto:true,
+    start:"Agent", person:"PM or Principal names someone, or it stays open for the meeting.", agent:"Asks the PM and Principal for any of the six leads still open before the meeting.", confirm:null, fg:true },
+  { row:"leads", col:"meet", ph:1, t:"Named: Sustainability, Equity, Engagement, Quality, Research, Story",
+    start:"PM and Principal", person:"Accept the role.", agent:"—", confirm:null, fg:true },
+  { row:"leads", col:"after", ph:1, t:"Welcome note with role steps and docs", auto:true,
+    start:"Agent", person:"Reads; asks back if unsure.", agent:"Sends each lead what the Field Guide says about the role, the steps, the tools, and the next Field Guide step they own.", confirm:null, fg:true,
+    ex:[["a","Hi Priya, you're Equity lead on Riverside Health Pavilion. From the Field Guide: your next step is the Stakeholder Engagement Strategy (p. 6). Here are the steps and tools. Want me to set a check-in before Client Kick-off?"],["u","yes please"]] },
+
+  // Story + marketing
+  { row:"story", col:"meet", ph:1, t:"Story Champion named",
+    start:"PM and Principal", person:"\"May be an opportunity for less experienced staff.\"", agent:"Reminds the team if no one is named.", confirm:null, fg:true },
+  { row:"story", col:"after", ph:1, t:"Touch-point meeting with marketing scheduled", auto:true,
+    start:"Agent", person:"Accepts the invite.", agent:"Finds a time with the marketing coordinator; sends the invite with the touch-points from the Brief's project story section.", confirm:"Covered by the plan approval.", fg:true },
+  { row:"story", col:"weeks", ph:1, t:"Phase-transition reminders", auto:true,
+    start:"Agent, before each transition", person:"Captures the story and metrics.", agent:"Reminds the Story Champion before Discover–Design, Design–Document, Document–Deliver, Construction Completion.", confirm:null, fg:true },
+
+  // Agent
+  { row:"agent", col:"win", ph:1, t:"Looks up the project, starts the kick-off", auto:true,
+    start:"—", person:"—", agent:"Watches for new projects in HGA project data. Pulls commission number, client and, where available, schedule, budget and fees. Reads uploads.", confirm:null },
+  { row:"agent", col:"prep", ph:1, t:"Drafts the invite and the Brief", auto:true,
+    start:"—", person:"—", agent:"Drafts the Outlook invite with HGA's Project Kick-Off Template agenda in the body (header, invitees by role, 14 topics: client, goals, Field Guide and AIA Framework, AIA 2030, SE 2050, team, communication protocols, scope, budget, delivery method, schedule, fees), and the Project Kick-off Brief: team and leads, goals by AIA Framework category, sustainability targets, story and touch-points. Ready to use, not blank forms.", confirm:null, fg:true },
+  { row:"agent", col:"prep", ph:1, t:"Finds a time and sends the invite", auto:true,
+    start:"—", person:"—", agent:"Checks attendees' Outlook availability, books the slot with a Teams link, puts the agenda in the body and links the Brief.", confirm:"Covered by the plan approval." },
+  { row:"agent", col:"prep", ph:2, t:"Creates the team's Miro visioning board", auto:true,
+    start:"—", person:"—", agent:"Copies the Holistic Design Visioning & AIA Framework template, pre-filled with project name and draft goals.", confirm:"Covered by the plan approval.", fg:true, proposed:true },
+  { row:"agent", col:"meet", ph:3, t:"Helps during the meeting",
+    start:"—", person:"—", agent:"Captures decisions live. Later phase.", confirm:null, proposed:true },
+  { row:"agent", col:"after", ph:1, t:"Adds the recap to the Brief, updates the tracker", auto:true,
+    start:"—", person:"—", agent:"Adds decisions, goals agreed and open questions to the Brief; logs the change in its version history; puts action items and decisions in the tracker. Shares the Brief once the PM approves.", confirm:null },
+  { row:"agent", col:"weeks", ph:1, t:"Chases, reminds, checks in", auto:true,
+    start:"—", person:"—", agent:"Reminds anyone with an open item, escalates to the PM after two tries, stops as soon as it's answered. Max one message per person per day.", confirm:null }
+];
+
+let maxPh = 3, selected = null;
+const grid = document.getElementById("grid"), detail = document.getElementById("detail");
+
+function render() {
+  grid.innerHTML = "";
+  grid.insertAdjacentHTML("beforeend", `<div class="corner"></div>`);
+  COLS.forEach(c => grid.insertAdjacentHTML("beforeend", `<div class="colhead"><b>${c.name}</b><small>${c.sub}</small></div>`));
+  ROWS.forEach(r => {
+    grid.insertAdjacentHTML("beforeend", `<div class="rowhead${r.agent ? " agent" : ""}">${r.name}<small>${r.sub}</small></div>`);
+    COLS.forEach(c => {
+      const cell = document.createElement("div");
+      cell.className = "cell" + (r.agent ? " agent" : "");
+      ITEMS.forEach((it, i) => {
+        if (it.row !== r.id || it.col !== c.id) return;
+        const b = document.createElement("button");
+        b.className = `card p${it.ph}` + (it.ph > maxPh ? " dim" : "") + (selected === i ? " sel" : "");
+        b.innerHTML = `${it.t}<span class="tags"><span class="tag${it.ph > 1 ? " p" + it.ph : ""}">Ph ${it.ph}</span>${it.auto ? '<span class="tag auto">Auto</span>' : ""}${it.confirm ? '<span class="tag ok">Approve</span>' : ""}${it.fg ? '<span class="tag fg">FG</span>' : ""}${it.proposed ? '<span class="tag prop">Proposed</span>' : ""}</span>`;
+        b.addEventListener("click", () => { selected = i; render(); show(i); });
+        cell.appendChild(b);
+      });
+      grid.appendChild(cell);
+    });
+  });
+}
+
+function show(i) {
+  const it = ITEMS[i];
+  const row = ROWS.find(r => r.id === it.row).name, col = COLS.find(c => c.id === it.col).name;
+  detail.innerHTML = `
+    <h2>${it.t}</h2>
+    <div class="meta">${row} · ${col} · Phase ${it.ph}${it.fg ? " · Field Guide p. 4" : ""}${it.proposed ? " · Proposed" : ""}</div>
+    <h3>Starts it</h3><p>${it.start}</p>
+    <h3>People do</h3><p>${it.person}</p>
+    <h3>Agent does</h3><p>${it.agent}</p>
+    ${it.ex ? `<h3>Sounds like</h3><div class="chat">${it.ex.map(m => `<div class="msg ${m[0]}">${m[1]}</div>`).join("")}</div>` : ""}
+    ${it.confirm ? `<div class="confirm">Approval: ${it.confirm}</div>` : `<div class="noconfirm">No approval needed.</div>`}`;
+}
+
+function intro() {
+  detail.innerHTML = `
+    <h2>How to read this</h2>
+    <div class="meta">Select a card for detail</div>
+    <ul>
+      <li>The <b>PM</b> row is the main path: open, prep, confirm, meet, update, hand off.</li>
+      <li>The <b>sub-agent</b> row shows what the AI does at each point.</li>
+      <li><b>Auto</b> marks what the agent does on its own. Amber <b>Approve</b> marks the few points where a person says yes first.</li>
+      <li>Use the buttons above to show Phase 1 only.</li>
+    </ul>`;
+}
+
+document.querySelectorAll(".controls button").forEach(b => b.addEventListener("click", () => {
+  maxPh = +b.dataset.ph;
+  document.querySelectorAll(".controls button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+
+render(); intro();
+</script>
+</body>
+</html>
