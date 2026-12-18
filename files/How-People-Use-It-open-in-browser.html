@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holistic Design Guide Agent: How People Use It</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #F2F5F4; --panel: #FCFDFD; --line: #D5E3E6; --line-2: #E6EDEF;
+    --ink: #1F2A30; --soft: #4A5A60; --muted: #6B7B80;
+    --deep: #00566B; --teal: #00677F; --blue: #0093AF; --sky: #CFE8EE; --mist: #EEF6F8;
+    --green: #6E8B3D; --green-d: #4F6A26; --leaf: #E9F0DD;
+    --amber: #9A6A00; --amber-bg: #FBF1D6; --red: #A63A2B; --red-bg: #F8E3DF;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Outfit", "Segoe UI", Arial, sans-serif; font-size: 15px; line-height: 1.45; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  header.top { background: var(--deep); color: #F4F8F8; }
+  .top-in { max-width: 1440px; margin: 0 auto; padding: 18px 28px; display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .brand small { display: block; color: var(--sky); font-size: 12px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; }
+  .brand strong { font-size: 22px; font-weight: 600; }
+  .crumb { margin-left: auto; font-size: 13px; color: var(--sky); text-align: right; }
+  .crumb b { color: #F4F8F8; font-weight: 600; }
+  .strip { display: flex; height: 5px; } .strip i:first-child { flex: 3; background: var(--green); } .strip i:last-child { flex: 1; background: var(--blue); }
+
+  main { max-width: 1440px; margin: 0 auto; padding: 22px 28px 60px; }
+  .intro { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 18px; }
+  .intro p { margin: 0; max-width: 760px; color: var(--soft); }
+  .controls { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .controls button { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 6px 14px; font-size: 13px; color: var(--soft); }
+  .controls button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: #fff; }
+
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--soft); margin-bottom: 14px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  .layout { display: grid; grid-template-columns: 1fr 340px; gap: 18px; align-items: start; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } }
+
+  .map { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+  .grid { display: grid; grid-template-columns: 150px repeat(5, minmax(170px, 1fr)); min-width: 1000px; }
+  .colhead { padding: 14px 12px 10px; border-bottom: 1px solid var(--line); background: var(--mist); }
+  .colhead b { display: block; color: var(--deep); font-weight: 600; }
+  .colhead small { color: var(--muted); font-size: 12px; }
+  .corner { background: var(--mist); border-bottom: 1px solid var(--line); }
+  .rowhead { padding: 12px; border-bottom: 1px solid var(--line-2); font-weight: 600; color: var(--teal); font-size: 14px; }
+  .rowhead small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .rowhead.agent { background: var(--leaf); color: var(--green-d); }
+  .cell { padding: 8px; border-bottom: 1px solid var(--line-2); border-left: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 6px; }
+  .cell.agent { background: #F5F8EF; }
+
+  .card { text-align: left; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 8px; padding: 7px 9px; font-size: 13px; line-height: 1.3; }
+  .card:hover { border-color: var(--blue); }
+  .card.sel { box-shadow: 0 0 0 2px var(--blue); }
+  .card.p2 { border-left-color: var(--green); }
+  .card.p3 { border-left-color: var(--muted); border-style: dashed; border-left-style: solid; }
+  .card.dim { opacity: .28; }
+  .card .tags { display: flex; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
+  .tag { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 8px; background: var(--mist); color: var(--teal); }
+  .tag.p2 { background: var(--leaf); color: var(--green-d); }
+  .tag.p3 { background: var(--line-2); color: var(--muted); }
+  .tag.ok { background: var(--amber-bg); color: var(--amber); }
+  .tag.fg { background: var(--sky); color: var(--deep); }
+  .tag.auto { background: var(--deep); color: #fff; }
+  .tag.prop { background: #fff; border: 1px dashed var(--muted); color: var(--muted); }
+  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  aside.detail { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; position: sticky; top: 16px; }
+  aside h2 { margin: 0 0 4px; font-size: 18px; color: var(--deep); font-weight: 600; }
+  aside .meta { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  aside h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 14px 0 4px; font-weight: 600; }
+  aside p, aside li { margin: 0; color: var(--soft); font-size: 14px; }
+  aside ul { margin: 0; padding-left: 18px; }
+  .confirm { margin-top: 12px; background: var(--amber-bg); color: var(--amber); border-radius: 8px; padding: 8px 10px; font-size: 13px; font-weight: 500; }
+  .noconfirm { margin-top: 12px; background: var(--mist); color: var(--teal); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+
+  section.below { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+  @media (max-width: 1000px) { section.below { grid-template-columns: 1fr; } }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .box h3 { margin: 0 0 8px; font-size: 15px; color: var(--deep); font-weight: 600; }
+  .box ul { margin: 0; padding-left: 18px; color: var(--soft); font-size: 14px; }
+  .box li + li { margin-top: 4px; }
+
+  .modes-h { display: flex; align-items: baseline; gap: 12px; margin: 4px 0 10px; }
+  .modes-h h2 { margin: 0; font-size: 18px; color: var(--deep); font-weight: 600; }
+  .modes-h p { margin: 0; color: var(--soft); font-size: 14px; }
+  .modes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 26px; }
+  @media (max-width: 1300px) { .modes { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 900px) { .modes { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px) { .modes { grid-template-columns: 1fr; } }
+  .mode { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .mode h3 { margin: 0; font-size: 15px; color: var(--deep); font-weight: 600; }
+  .mode .when { font-size: 12px; color: var(--muted); margin-top: -6px; }
+  .chat { display: flex; flex-direction: column; gap: 6px; }
+  .msg { font-size: 13px; line-height: 1.35; padding: 7px 10px; border-radius: 10px; max-width: 92%; }
+  .msg.u { align-self: flex-end; background: var(--deep); color: #F4F8F8; border-bottom-right-radius: 3px; }
+  .msg.a { align-self: flex-start; background: var(--mist); color: var(--ink); border: 1px solid var(--line-2); border-bottom-left-radius: 3px; }
+  .msg .att { display: inline-block; margin-top: 4px; font-size: 11px; background: rgba(255,255,255,.18); padding: 1px 6px; border-radius: 6px; }
+  .out { margin-top: auto; border-top: 1px solid var(--line-2); padding-top: 8px; font-size: 12px; color: var(--soft); }
+  .out b { color: var(--green-d); font-weight: 600; }
+  .mode .ph { font-size: 11px; font-weight: 600; color: var(--teal); }
+  aside .chat { margin-top: 6px; }
+
+  .who { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 26px; }
+  .who table { width: 100%; border-collapse: collapse; }
+  .who th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 600; padding: 10px 14px; background: var(--mist); border-bottom: 1px solid var(--line); }
+  .who th.ag { background: var(--leaf); color: var(--green-d); }
+  .who td { vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line-2); font-size: 14px; color: var(--soft); }
+  .who td.when { width: 170px; }
+  .who td.when b { display: block; color: var(--deep); font-weight: 600; }
+  .who td.when small { color: var(--muted); font-size: 12px; }
+  .who td.ag { background: #F8FAF3; }
+  .who ul { margin: 0; padding-left: 0; list-style: none; }
+  .who li + li { margin-top: 5px; }
+  .who .r { display: inline-block; min-width: 92px; font-weight: 600; color: var(--teal); font-size: 13px; }
+  .who .ok { background: var(--amber-bg); color: var(--amber); font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 8px; margin-left: 4px; }
+  .who .none { color: var(--muted); font-style: italic; }
+
+  .res td.have { width: 120px; font-size: 12px; }
+  .have-y { color: var(--green-d); font-weight: 600; } .have-n { color: var(--amber); font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 26px; }
+  @media (max-width: 1100px) { .two { grid-template-columns: 1fr; } }
+  .two .who { margin-bottom: 0; }
+
+  .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 26px; }
+  @media (max-width: 1000px) { .phases { grid-template-columns: 1fr; } }
+  .phase { background: var(--panel); border: 1px solid var(--line); border-top: 6px solid var(--blue); border-radius: 12px; padding: 14px 16px; }
+  .phase.p2 { border-top-color: var(--green); } .phase.p3 { border-top-color: var(--muted); }
+  .phase h3 { margin: 0 0 2px; font-size: 16px; color: var(--deep); font-weight: 600; }
+  .phase .lead { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .phase ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--soft); }
+  .phase li + li { margin-top: 4px; }
+  .phase .door { margin-top: 10px; font-size: 13px; background: var(--mist); border-radius: 8px; padding: 7px 10px; color: var(--teal); }
+  .tree { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .tree { grid-template-columns: 1fr; } }
+  .tree .root { grid-column: 1 / -1; font-weight: 600; color: var(--deep); font-size: 15px; }
+  .node { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; }
+  .node > b { color: var(--teal); font-weight: 600; }
+  .node .kids { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; padding-left: 14px; border-left: 2px solid var(--line); }
+  .leaf { font-size: 13px; padding: 6px 9px; border-radius: 8px; background: var(--mist); color: var(--soft); }
+  .leaf.me { background: var(--deep); color: #fff; font-weight: 600; }
+  .leaf small { display: block; font-weight: 400; opacity: .85; font-size: 12px; }
+  .pt { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 8px; margin-left: 6px; background: var(--sky); color: var(--deep); }
+  .pt.p2 { background: var(--leaf); color: var(--green-d); } .pt.p3 { background: var(--line-2); color: var(--muted); }
+  .tree .note { grid-column: 1 / -1; font-size: 13px; color: var(--soft); margin: 0; }
+  footer { margin-top: 22px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><small>Holistic Design Guide Agent · for the IT team</small><strong>How People Use It</strong></div>
+    <div class="crumb">Iris › <b>Holistic Design Guide Agent</b> › Kick-off<br>Draft for review · Dec 18, 2026</div>
+  </div>
+  <div class="strip"><i></i><i></i></div>
+</header>
+
+<main>
+  <div class="intro">
+    <p>How the project team finds the project's Holistic Design Guide Agent, uses it and comes back to it, and how the Kick-off agent nested under it helps the PM. Everything is Phase 1 unless marked. All names are fictional.</p>
+  </div>
+
+  <div class="modes-h"><h2>Find it, use it, come back</h2><p>Only the project team uses the project's agent. Nobody installs anything: it's in Iris.</p></div>
+  <div class="who"><table>
+    <thead><tr><th>Who</th><th>Finds it</th><th>Uses it</th><th>Comes back</th></tr></thead>
+    <tbody>
+      <tr><td class="when"><b>Project manager (PM)</b><small>Main user for the kick-off</small></td><td>Opens the project's Holistic Design Guide Agent in Iris and starts it. (Phase 3: it starts on its own when a new project appears in HGA's Data Warehouse.)</td><td>Drops in documents, asks it to prepare the kick-off, checks the drafts, sets the meeting, approves the summary.</td><td>Asks the guide any time; a growth check-in reminder once per design phase.</td></tr>
+      <tr><td class="when"><b>Project team</b><small>Designers, disciplines, technical staff</small></td><td>The PM's invite, and the kick-off doc on screen at the meeting.</td><td>Fill in the gaps together at the meeting; share growth goals.</td><td>Ask the agent what the guide says, for their project.</td></tr>
+      <tr><td class="when"><b>Project leads</b><small>Sustainability, equity, stakeholder engagement, quality, research, project story</small></td><td>Named at the kick-off.</td><td>Ask what the guide says about their topic.</td><td>Whenever their topic comes up.</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin:-14px 0 26px;color:var(--soft);font-size:14px">The only message the agent sends on its own is the PM's growth check-in reminder, once per design phase.</p>
+
+  <div class="modes-h"><h2>The kick-off, step by step</h2></div>
+  <div class="who"><table>
+    <thead><tr><th>Step</th><th>People do</th><th class="ag">Agent does</th></tr></thead>
+    <tbody>
+      <tr><td class="when"><b>1. The PM starts it</b><small>Why: one conversation to start.</small></td>
+        <td><ul><li><span class="r">PM</span>Opens the project's Holistic Design Guide Agent; drops in the proposal, RFP, interview notes and team list.</li></ul></td>
+        <td class="ag"><ul><li>Reads the project folder; asks only for what's missing.</li></ul></td></tr>
+      <tr><td class="when"><b>2. Prep</b><small>Why: a starting point instead of a blank page.</small></td>
+        <td><ul><li><span class="r">PM</span>Asks it to prepare the kick-off; checks and edits the drafts.<span class="ok">Approve</span></li><li><span class="r">PM</span>Sets the meeting and sends the invite from Outlook.</li></ul></td>
+        <td class="ag"><ul><li>Hands the job to the Kick-off agent.</li><li>Suggests who to invite, from the template's roles and the guide's project leads.</li><li>Fills in HGA's kick-off template, with the guide's questions on holistic goals.</li><li>Drafts the invite text. Never sets meetings.</li></ul></td></tr>
+      <tr><td class="when"><b>3. The meeting</b><small>Why: one document on screen; nothing extra to prepare.</small></td>
+        <td><ul><li><span class="r">PM</span>Leads it, in the room and on Zoom, typing into the kick-off doc.</li><li><span class="r">Team</span>Names the leads; agrees goals across the AIA Framework; shares growth opportunities.</li></ul></td>
+        <td class="ag"><ul><li class="none">Not in the meeting. The kick-off doc it filled in is on screen.</li></ul></td></tr>
+      <tr><td class="when"><b>4. After the meeting</b><small>Why: decisions are written down the same day.</small></td>
+        <td><ul><li><span class="r">PM</span>Puts the filled-in kick-off doc back in the project folder. Approves the summary.<span class="ok">Approve</span></li></ul></td>
+        <td class="ag"><ul><li>Writes the kick-off summary; shares it once the PM approves.</li><li>Drafts the PM's private Team growth notes. Growth goals never go in the summary.</li></ul></td></tr>
+      <tr><td class="when"><b>5. Through the project</b><small>Why: the guide is easy to use on every project.</small></td>
+        <td><ul><li><span class="r">Project team</span>Ask the agent about the guide.</li><li><span class="r">PM</span>Checks in with each person on their growth goals, once per design phase.</li></ul></td>
+        <td class="ag"><ul><li>Answers from HGA's design guide for this project, naming the page.</li><li>Reminds the PM once per design phase.</li></ul></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="modes-h"><h2>Phases</h2></div>
+  <div class="phases" style="grid-template-columns:repeat(4,1fr)">
+    <div class="phase" style="border-top-color:#8FA3A8">
+      <h3>Phase 0.5 · See what Iris can do</h3>
+      <div class="lead">A go/no-go test before building.</div>
+      <ul>
+        <li>Can it take in the whole guide and answer from it, naming the page?</li>
+        <li>Can each project get its own copy, with its own project folder?</li>
+        <li>Can the Kick-off agent sit under the base agent?</li>
+        <li>Can it fill in HGA's kick-off template (Word) and read it back?</li>
+        <li>Can it send the PM one email per design phase?</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <h3>Phase 1 · Guide agent and Kick-off</h3>
+      <div class="lead">Only the project team uses it. No dashboard.</div>
+      <ul>
+        <li>The Holistic Design Guide Agent, fed the whole guide and relevant HGA content; one per project</li>
+        <li>The Kick-off agent nested under it: who to invite, the filled-in kick-off doc, the invite text, the kick-off summary</li>
+        <li>Private Team growth notes, with a reminder to the PM once per design phase</li>
+      </ul>
+    </div>
+    <div class="phase p2">
+      <h3>Phase 2 · Tracking and Miro</h3>
+      <div class="lead">Later.</div>
+      <ul>
+        <li>Tracking goals and next steps through the project, in the Holistic Design Guide Agent</li>
+        <li>A Miro board for the kick-off</li>
+      </ul>
+    </div>
+    <div class="phase p3">
+      <h3>Phase 3 · Data Warehouse</h3>
+      <div class="lead">Later.</div>
+      <ul>
+        <li>Starts on its own when a new project appears in HGA's Data Warehouse, and fills in project facts from it</li>
+        <li>Summary drafted from Zoom's AI meeting notes <span class="tag ok">To be decided</span></li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin:-14px 0 26px;color:var(--soft);font-size:14px">Separate from the LEED tracker; the two are not connected.</p>
+
+  <div class="modes-h"><h2>How people talk to it</h2><p>Any order, any time.</p></div>
+  <div class="modes">
+    <div class="mode">
+      <h3>1 · Ask the guide</h3>
+      <div class="when">Anyone on the project team.</div>
+      <div class="chat">
+        <div class="msg u">What does the guide say about charrettes?</div>
+        <div class="msg a">Schedule them with enough notice so every discipline can attend (HGA's design guide, p. 4). Your team agreed to book them two weeks ahead.</div>
+      </div>
+      <div class="out"><b>Result:</b> an answer naming the source; nothing changes. If the guide is silent, it says so.</div>
+    </div>
+    <div class="mode">
+      <h3>2 · Drop in what you have</h3>
+      <div class="when">The PM, to start.</div>
+      <div class="chat">
+        <div class="msg u">Here's the proposal, the RFP and the team list.<br><span class="att">📎 proposal.pdf</span></div>
+        <div class="msg a">Read them: team, schedule, what the client values. Still missing: the kick-off date, and who covers specifications.</div>
+      </div>
+      <div class="out"><b>Result:</b> it asks only what's missing.</div>
+    </div>
+    <div class="mode">
+      <h3>3 · Prepare the kick-off</h3>
+      <div class="when">Handed to the Kick-off agent.</div>
+      <div class="chat">
+        <div class="msg u">Prepare the internal kick-off.</div>
+        <div class="msg a">Here's who I'd invite, and HGA's kick-off template filled in, with the guide's questions on holistic goals. Topics 4, 6 and 7 are left for the group.</div>
+      </div>
+      <div class="out"><b>Result:</b> drafts to check, not blank forms.</div>
+    </div>
+    <div class="mode">
+      <h3>4 · After the meeting</h3>
+      <div class="when">The PM drops in the filled-in doc.</div>
+      <div class="chat">
+        <div class="msg u">Here's the kick-off doc from today.<br><span class="att">📎 Project Kick-Off.docx</span></div>
+        <div class="msg a">Summary written. Growth goals are in your private notes, not the summary. Share the summary with the team?</div>
+        <div class="msg u">Yes</div>
+      </div>
+      <div class="out"><b>Result:</b> the summary is shared after the PM says yes.</div>
+    </div>
+    <div class="mode">
+      <h3>5 · Once a phase, it comes to you</h3>
+      <div class="when">The PM only.</div>
+      <div class="chat">
+        <div class="msg a">Schematic design starts this week. Time for a growth check-in with Kelly, Priya, Hannah and Tom.</div>
+        <div class="msg u">Done. Kelly presented at the SD review.</div>
+        <div class="msg a">Noted in your private growth notes.</div>
+      </div>
+      <div class="out"><b>Result:</b> the only reminder in Phase 1.</div>
+    </div>
+  </div>
+
+  <div class="modes-h"><h2>Detail by person</h2><p>Select a card for detail and a sample exchange.</p></div>
+  <div class="intro" style="margin-bottom:10px">
+    <div class="legend" style="margin:0">
+      <span><i class="dot" style="background:var(--blue)"></i>Phase 1</span>
+      <span><i class="dot" style="background:var(--green)"></i>Phase 2</span>
+      <span><i class="dot" style="background:var(--muted)"></i>Phase 3</span>
+      <span><span class="tag auto">Auto</span> agent starts it</span>
+      <span><span class="tag ok">Approve</span> a person says yes first</span>
+    </div>
+    <div class="controls" role="group" aria-label="Show phases">
+      <button data-ph="1" aria-pressed="true">Phase 1 only</button>
+      <button data-ph="2" aria-pressed="false">Phases 1–2</button>
+      <button data-ph="3" aria-pressed="false">All phases</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="map"><div class="grid" id="grid"></div></div>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </div>
+
+  <section class="below">
+    <div class="box">
+      <h3>Runs automatically</h3>
+      <ul>
+        <li>One reminder to the PM, once per design phase</li>
+        <li>Saves the agent's files to the project folder</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>The AI agent does</h3>
+      <ul>
+        <li>Answers from HGA's design guide, naming the page</li>
+        <li>Suggests who to invite to the kick-off</li>
+        <li>Fills in HGA's kick-off template</li>
+        <li>Writes the summary and the PM's private growth notes</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>People decide</h3>
+      <ul>
+        <li>The PM checks every draft and approves the summary before it's shared.</li>
+        <li>A person always sets meetings. Nothing goes to the client.</li>
+        <li>Only the project team uses the project's agent.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Mockup for discussion; not connected to live systems.</footer>
+</main>
+
+<script>
+const COLS = [
+  { id: "start",   name: "Project start",      sub: "The PM starts it" },
+  { id: "prep",    name: "Before the meeting", sub: "Kick-off prep" },
+  { id: "meet",    name: "Kick-off meeting",   sub: "People run it" },
+  { id: "after",   name: "After",              sub: "Same day" },
+  { id: "project", name: "Through the project", sub: "Each design phase" }
+];
+const ROWS = [
+  { id: "pm",    name: "Project manager", sub: "Main user for the kick-off" },
+  { id: "team",  name: "Project team",    sub: "Everyone on the project" },
+  { id: "leads", name: "Project leads",   sub: "Own a topic" },
+  { id: "agent", name: "The agent",       sub: "Holistic Design Guide Agent + Kick-off agent", agent: true }
+];
+
+// Each item: row, col, phase, title, who starts, person does, agent does, confirm (text or null), tbd
+const ITEMS = [
+  // PM
+  { row:"pm", col:"start", ph:1, t:"Starts the project's agent",
+    start:"PM. (Phase 3: it starts on its own when a new project appears in HGA's Data Warehouse.)", person:"Opens the Holistic Design Guide Agent for the new project in Iris; drops documents into the project folder.", agent:"Reads the folder; asks only for what's missing.", confirm:null,
+    ex:[["a","New project folder for Riverside Health Pavilion (sample). Drop in the proposal, RFP, interview notes and team list, and I'll take it from there."],["u","here's the proposal and the team list"],["a","Read them. Still missing: the kick-off date, and who covers specifications."]] },
+  { row:"pm", col:"prep", ph:1, t:"Asks it to prepare the kick-off",
+    start:"PM", person:"Checks the suggested invitees and the filled-in kick-off doc; edits.", agent:"The Kick-off agent suggests invitees, fills in HGA's template with the guide's questions on holistic goals, and drafts the invite text.", confirm:"The PM checks the drafts before anything goes out.",
+    ex:[["u","Prepare the internal kick-off."],["a","Here's who I'd invite, from the team list and the template's roles. Not yet named: specifications, cost estimating, BIM coordinator. The kick-off doc is filled in; topics 4, 6 and 7 are left for the group."]] },
+  { row:"pm", col:"prep", ph:1, t:"Sets the meeting",
+    start:"PM", person:"Pastes the invite into Outlook, sets the meeting, sends it.", agent:"Gives the invite and agenda, ready to paste. Never sets meetings.", confirm:null,
+    ex:[["u","Draft the invite."],["a","Here it is, ready to paste into Outlook, with the agenda from HGA's kick-off template. I don't set meetings."]] },
+  { row:"pm", col:"meet", ph:1, t:"Leads the meeting with the kick-off doc on screen",
+    start:"PM", person:"Works through the template's topics, in the room and on Zoom; types the team's answers into the doc.", agent:"Not in the meeting.", confirm:null },
+  { row:"pm", col:"after", ph:1, t:"Puts the filled-in doc back",
+    start:"PM", person:"Drops the filled-in kick-off doc and any notes into the project folder; approves the summary.", agent:"Writes the kick-off summary; drafts the private Team growth notes.", confirm:"The PM approves the summary before it's shared.",
+    ex:[["u","Here's the kick-off doc from today."],["a","Summary written. Growth goals are in your private notes, not the summary. Share the summary with the team?"],["u","yes"]] },
+  { row:"pm", col:"project", ph:1, t:"Growth check-in, once per design phase", auto:true,
+    start:"Agent, at the start of each design phase", person:"Checks in with each person; tells the agent what changed.", agent:"Reminds the PM, with each person's goals from the private notes; updates the notes.", confirm:null,
+    ex:[["a","Schematic design starts this week. Time for a growth check-in with Kelly, Priya, Hannah and Tom."],["u","Done. Kelly presented at the SD review."],["a","Noted in your private growth notes."]] },
+  { row:"pm", col:"project", ph:2, t:"Tracking goals and next steps",
+    start:"Later", person:"—", agent:"Tracks goals and next steps through the project, in the Holistic Design Guide Agent.", confirm:null },
+
+  // Project team
+  { row:"team", col:"prep", ph:1, t:"Gets the PM's invite",
+    start:"PM", person:"Reads the proposal; brings one opportunity they see for the project.", agent:"—", confirm:null },
+  { row:"team", col:"meet", ph:1, t:"Fills in the gaps together",
+    start:"PM", person:"Names the leads, agrees goals across the AIA Framework, agrees how the team works, shares growth opportunities.", agent:"—", confirm:null },
+  { row:"team", col:"after", ph:1, t:"Gets the summary",
+    start:"PM, once approved", person:"Reads it.", agent:"Wrote it; the PM shares it.", confirm:null },
+  { row:"team", col:"project", ph:1, t:"Asks the guide",
+    start:"Anyone on the project team", person:"Asks a question in Iris.", agent:"Answers from HGA's design guide for this project, naming the page; says when the guide is silent.", confirm:null,
+    ex:[["u","What does the guide say about charrettes?"],["a","Schedule them with enough notice so every discipline can attend (HGA's design guide, p. 4). Your team agreed to book them two weeks ahead."]] },
+
+  // Project leads
+  { row:"leads", col:"meet", ph:1, t:"Named at the meeting",
+    start:"PM and team", person:"Accept the role. The guide notes the Story Champion role can suit less experienced staff.", agent:"—", confirm:null },
+  { row:"leads", col:"project", ph:1, t:"Ask about their topic",
+    start:"The lead", person:"Asks what the guide says for their topic.", agent:"Answers from the guide, naming the page.", confirm:null,
+    ex:[["u","I'm Equity lead. Where do I start?"],["a","HGA's design guide names an Equity lead at the internal kick-off and asks how the project can advance HGA's equity commitments (p. 4). Its Design for Equitable Communities questions are a good start: who should influence the design, and who might not be represented?"]] },
+
+  // Agent
+  { row:"agent", col:"start", ph:1, t:"Knows the guide; reads the project folder", auto:true,
+    start:"—", person:"—", agent:"Fed HGA's whole design guide and other relevant HGA content. Reads the documents the PM drops into the project folder.", confirm:null },
+  { row:"agent", col:"start", ph:3, t:"Starts on its own", tbd:false,
+    start:"—", person:"—", agent:"Starts when a new project appears in HGA's Data Warehouse, and fills in project facts from it.", confirm:null },
+  { row:"agent", col:"prep", ph:1, t:"The Kick-off agent prepares", auto:true,
+    start:"—", person:"—", agent:"Suggests invitees from the template's roles and the guide's project leads; fills in HGA's kick-off template with the guide's questions on holistic goals; drafts the invite text.", confirm:null },
+  { row:"agent", col:"prep", ph:2, t:"Miro board for the kick-off",
+    start:"—", person:"—", agent:"Fills in a Miro board before the meeting; the team finishes it together.", confirm:null },
+  { row:"agent", col:"after", ph:1, t:"Writes the summary and growth notes", auto:true,
+    start:"—", person:"—", agent:"From the filled-in kick-off doc: the kick-off summary for the team, and private Team growth notes for the PM. Growth goals never go in the summary.", confirm:null },
+  { row:"agent", col:"after", ph:3, t:"Summary from Zoom's AI notes", tbd:true,
+    start:"—", person:"—", agent:"Drafts the summary from Zoom's AI meeting notes. To be decided.", confirm:null },
+  { row:"agent", col:"project", ph:1, t:"One reminder, once per design phase", auto:true,
+    start:"—", person:"—", agent:"Emails the PM a growth check-in reminder at the start of each design phase. The only message it sends on its own.", confirm:null }
+];
+
+let maxPh = 1, selected = null;
+const grid = document.getElementById("grid"), detail = document.getElementById("detail");
+
+function render() {
+  grid.innerHTML = "";
+  grid.insertAdjacentHTML("beforeend", `<div class="corner"></div>`);
+  COLS.forEach(c => grid.insertAdjacentHTML("beforeend", `<div class="colhead"><b>${c.name}</b><small>${c.sub}</small></div>`));
+  ROWS.forEach(r => {
+    grid.insertAdjacentHTML("beforeend", `<div class="rowhead${r.agent ? " agent" : ""}">${r.name}<small>${r.sub}</small></div>`);
+    COLS.forEach(c => {
+      const cell = document.createElement("div");
+      cell.className = "cell" + (r.agent ? " agent" : "");
+      ITEMS.forEach((it, i) => {
+        if (it.row !== r.id || it.col !== c.id) return;
+        const b = document.createElement("button");
+        b.className = `card p${it.ph}` + (it.ph > maxPh ? " dim" : "") + (selected === i ? " sel" : "");
+        b.innerHTML = `${it.t}<span class="tags"><span class="tag${it.ph > 1 ? " p" + it.ph : ""}">Ph ${it.ph}</span>${it.auto ? '<span class="tag auto">Auto</span>' : ""}${it.confirm ? '<span class="tag ok">Approve</span>' : ""}${it.tbd ? '<span class="tag prop">To be decided</span>' : ""}</span>`;
+        b.addEventListener("click", () => { selected = i; render(); show(i); });
+        cell.appendChild(b);
+      });
+      grid.appendChild(cell);
+    });
+  });
+}
+
+function show(i) {
+  const it = ITEMS[i];
+  const row = ROWS.find(r => r.id === it.row).name, col = COLS.find(c => c.id === it.col).name;
+  detail.innerHTML = `
+    <h2>${it.t}</h2>
+    <div class="meta">${row} · ${col} · Phase ${it.ph}${it.tbd ? " · To be decided" : ""}</div>
+    <h3>Starts it</h3><p>${it.start}</p>
+    <h3>People do</h3><p>${it.person}</p>
+    <h3>Agent does</h3><p>${it.agent}</p>
+    ${it.ex ? `<h3>Sounds like</h3><div class="chat">${it.ex.map(m => `<div class="msg ${m[0]}">${m[1]}</div>`).join("")}</div>` : ""}
+    ${it.confirm ? `<div class="confirm">Approval: ${it.confirm}</div>` : `<div class="noconfirm">No approval needed.</div>`}`;
+}
+
+function intro() {
+  detail.innerHTML = `
+    <h2>How to read this</h2>
+    <div class="meta">Select a card for detail</div>
+    <ul>
+      <li>Rows are people; columns run from project start through the project.</li>
+      <li><b>Auto</b>: the agent starts it. <b>Approve</b>: a person says yes first.</li>
+    </ul>`;
+}
+
+document.querySelectorAll(".controls button").forEach(b => b.addEventListener("click", () => {
+  maxPh = +b.dataset.ph;
+  document.querySelectorAll(".controls button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+
+render(); intro();
+</script>
+</body>
+</html>

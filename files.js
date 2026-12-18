@@ -15,10 +15,24 @@ window.CX_FILES = [
   "size": "40 KB"
  },
  {
-  "href": "files/Kick-off-Tracker-sample.xlsx",
-  "name": "Kick-off Tracker (sample)",
-  "ext": "xlsx",
+  "href": "files/HGA-Project-Kick-Off-Template-blank.docx",
+  "name": "HGA Project Kick-Off Template (blank)",
+  "ext": "docx",
   "web": false,
-  "size": "10 KB"
+  "size": "68 KB"
+ },
+ {
+  "href": "files/Team-Growth-Notes-sample-private.docx",
+  "name": "Team Growth Notes (sample, private)",
+  "ext": "docx",
+  "web": false,
+  "size": "39 KB"
+ },
+ {
+  "href": "files/How-People-Use-It-open-in-browser.html",
+  "name": "How People Use It",
+  "ext": "html",
+  "web": true,
+  "size": "33 KB"
  }
 ];
