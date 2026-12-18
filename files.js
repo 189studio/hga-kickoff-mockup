@@ -27,12 +27,5 @@ window.CX_FILES = [
   "ext": "docx",
   "web": false,
   "size": "39 KB"
- },
- {
-  "href": "files/How-People-Use-It-open-in-browser.html",
-  "name": "How People Use It",
-  "ext": "html",
-  "web": true,
-  "size": "35 KB"
  }
 ];
