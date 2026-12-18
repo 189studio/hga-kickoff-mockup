@@ -325,12 +325,12 @@
   .cover td, .cover th { font-size: 13.5px; } .cover td:first-child { font-weight: 600; color: var(--deep); width: 28%; }
   @media (max-width: 1000px) { .miro { grid-template-columns: 1fr; } .mframe.wide { grid-column: auto; } .mcats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
-<link rel="stylesheet" href="collab.css?v=202612180946">
+<link rel="stylesheet" href="collab.css?v=202612180952">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=202612180946"></script>
-<script src="files.js?v=202612180946"></script>
-<script src="collab.js?v=202612180946"></script>
-<script src="edit.js?v=202612180946"></script>
+<script src="config.js?v=202612180952"></script>
+<script src="files.js?v=202612180952"></script>
+<script src="collab.js?v=202612180952"></script>
+<script src="edit.js?v=202612180952"></script>
 </head>
 <body>
 <div id="site"></div>
@@ -377,8 +377,8 @@
       who: ["keeps versions; saves to the project site", "drafts it and adds the recap", "the PM approves each version"]},
     {id: "tracker", n: 3, name: "Kick-off tracker", sub: "Action items and decisions in one list, each with an owner.", to: "Team; each owner gets their own items", when: "After, kept current", status: "shared", upd: "Live on the project site · updated Jan 13, 8:00 am", live: true,
       who: ["reminds owners; follows up on overdue items", "pulls items and decisions from the notes", "owners mark items done"]},
-    {id: "notes", n: 4, name: "PM and Principal notes", sub: "Team members' growth goals and mentoring. Private.", to: "PM and Principal only", when: "After", status: "drafted", upd: "Drafted Jan 12, 3:15 pm", lock: true,
-      who: ["nothing; stays private", "drafts from the meeting notes", "the PM and Principal review"]}
+    {id: "notes", n: 4, name: "Team growth notes", sub: "Team members' growth goals and mentoring. Private.", to: "PM only", when: "After", status: "drafted", upd: "Drafted Jan 12, 3:15 pm", lock: true,
+      who: ["nothing; stays private", "drafts from the meeting notes", "the PM reviews"]}
   ];
   const D = id => DELIV.find(o => o.id === id);
 
@@ -485,17 +485,17 @@
     if (S.page === "about") m.innerHTML = how();
     else if (S.page === "iris") { m.innerHTML = iris(); renderChat(); }
     else if (S.page === "outcomes" && window.Collab) m.innerHTML = Collab.outcomesView(INTRO);
-    else if (S.page === "files" && window.Collab) m.innerHTML = Collab.filesView();
+    else if (S.page === "files" && window.Collab) m.innerHTML = Collab.filesView("Rough draft meeting files");
     else m.innerHTML = outputs();
     if (window.Collab) Collab.after(S.page === "outputs" ? "out/" + S.view : S.page);
   }
 
   // ---------- What the agent makes ----------
-  const OUTS = [["miro", "Miro board"], ["summary", "Kick-off summary"], ["tracker", "Kick-off tracker"], ["emails", "Emails"], ["notes", "PM and Principal notes 🔒"]];
+  const OUTS = [["miro", "Miro board"], ["summary", "Kick-off summary"], ["tracker", "Kick-off tracker"], ["emails", "Emails"], ["notes", "Team growth notes 🔒"]];
   const paper = html => `<div class="paperzone"><div class="paper">${html}</div></div>`;
   function outputs() {
     const v = OUTS.some(o => o[0] === S.view) ? S.view : "miro"; S.view = v;
-    const bar = {miro: "Miro · Riverside Health Pavilion: internal kick-off board", summary: "Word · Kick-off summary.docx · project site", tracker: "Excel · Kick-off tracker.xlsx · project site", emails: "Outlook · emails", notes: "Word · PM and Principal notes.docx · private"}[v];
+    const bar = {miro: "Miro · Riverside Health Pavilion: internal kick-off board", summary: "Word · Kick-off summary.docx · project site", tracker: "Excel · Kick-off tracker.xlsx · project site", emails: "Outlook · emails", notes: "Word · Team growth notes.docx · private, PM only"}[v];
     const body = {miro: miroBoard, summary: () => paper(DOCS.brief()), tracker: () => `<div class="pad">${tracker()}</div>`, emails: () => `<div class="pad">${emails()}</div>`, notes: () => paper(DOCS.notes())}[v]();
     return `${mockLabel("What the agent makes", "No dashboard: people work with the agent in Iris, and these are the files it fills in and keeps current. Sample project; mockup date Wed, Jan 13, 2027, the day after the kick-off. All names and data are fictional.")}
       <div class="outtabs">${OUTS.map(([k, l]) => `<button data-view="${k}" aria-current="${k === v}">${l}</button>`).join("")}</div>
@@ -542,9 +542,9 @@
       <h3>Lead check-in at a phase start</h3>
       ${em("Outlook · from the Kick-off agent", `<b>Start of schematic design: quick check-in on sustainability</b><br>To: Marcus Lee · Mon Feb 1`,
         `Hi Marcus,<br><br>Schematic design starts this week. As Sustainability lead:<br><b>Task:</b> give the agent an update on your goals: LEED v5 Gold, AIA 2030 reporting, the SE 2050 check. Are they still on track? Anything to change?${irisLink("your sustainability goals")}`)}
-      <h3>Weekly email to the PM</h3>
-      ${em("Outlook · from the Kick-off agent", `<b>Riverside kick-off this week: ${overdue().length} overdue</b><br>To: Sam Patel · Mon Jan 18`,
-        `Hi Sam,<br><br><b>Overdue</b><ul>${overdue().map(a => `<li>${a.text} · ${P(a.who)} · due ${fmt(a.due)}</li>`).join("")}</ul><b>Waiting on a reply</b><ul><li>Kelly Moran: who coordinates specifications</li></ul><b>Only you can answer</b><ul><li>Is there a budget contingency for the all-electric option?</li></ul>${irisLink("this week's kick-off items")}${trk}`)}`;
+      <h3>Reminder email to the PM (at a cadence they set)</h3>
+      ${em("Outlook · from the Kick-off agent", `<b>Riverside kick-off update: ${overdue().length} overdue</b><br>To: Sam Patel · Mon Jan 18 · every Monday (Sam's choice)`,
+        `Hi Sam,<br><br><b>Overdue</b><ul>${overdue().map(a => `<li>${a.text} · ${P(a.who)} · due ${fmt(a.due)}</li>`).join("")}</ul><b>Waiting on a reply</b><ul><li>Kelly Moran: who coordinates specifications</li></ul><b>Only you can answer</b><ul><li>Is there a budget contingency for the all-electric option?</li></ul>${irisLink("the open kick-off items")}${trk}`)}`;
   }
 
   // ---------- How it works ----------
@@ -554,7 +554,7 @@
     {n: "1a", name: "The kick-off", col: "var(--green-d)", where: "The PM works with the agent in Iris. No dashboard.",
       items: ["The PM starts it and drops documents into the project folder", "Fills in the Miro board, a draft summary and a prep tracker", "Drafts the invite; the PM sets the meeting", "After the meeting: updates the summary and the tracker", "The PM approves once at each step"]},
     {n: "1b", name: "Follow-through", col: "var(--green)", where: "Once Phase 0.5 shows email and scheduling work.",
-      items: ["Reminder emails to every task owner, only when a task is due or overdue, with a link to the tracker", "HGA staff update the agent from a link in the email; consultants reply to the email, and the reply goes to the PM to pass on", "A short check-in for each lead at each phase start", "A weekly email to the PM: what's due, what's overdue, who hasn't replied"]},
+      items: ["Reminder emails to every task owner, only when a task is due or overdue, with a link to the tracker", "HGA staff update the agent from a link in the email; consultants reply to the email, and the reply goes to the PM to pass on", "A short check-in for each lead at each phase start", "A reminder email to the PM, at a cadence they set: what's due, what's overdue, who hasn't replied"]},
     {n: 2, name: "Email straight to the agent", col: "var(--blue)", where: "For people who don't have Iris.",
       items: ["Consultants' email replies and documents go straight to the agent, with no PM in the middle", "The agent files their documents and updates the tracker"]},
     {n: 3, name: "Connect it", col: "#7A68A0", where: "Later.",
@@ -566,7 +566,7 @@
     ["The PM sets the meeting.", "The agent gives the PM the invite and agenda, ready to paste into Outlook. The PM sends it.", "People control calendars; the agent saves the typing."],
     ["The meeting.", "The PM leads it in the room and on Zoom. The team fills in the gaps together on the Miro board: leads, goals, sustainability targets, the project story, how they'll work.", "Decisions are made together."],
     ["The recap.", "The PM drops in the meeting notes, plus a PDF of the board if the agent can't read it. The agent updates the summary with what was decided, and turns every follow-up into a tracker row with an owner and a due date. The PM approves and posts both to the project site.", "Everything is written down the same day."],
-    ["Follow-through (Phase 1b).", "Only when a task is due or overdue, its owner gets an email: \"Task: give the PM an update on …\", with a link to the tracker. HGA staff answer from a link that opens the project's agent in Iris; consultants reply to the email, which goes to the PM to pass on (in Phase 2 it goes straight to the agent). Each lead gets a short check-in at each phase start. The PM gets one weekly email.", "Nobody has to remember, and nobody gets too many emails."]
+    ["Follow-through (Phase 1b).", "Only when a task is due or overdue, its owner gets an email: \"Task: give the PM an update on …\", with a link to the tracker. HGA staff answer from a link that opens the project's agent in Iris; consultants reply to the email, which goes to the PM to pass on (in Phase 2 it goes straight to the agent). Each lead gets a short check-in at each phase start. The PM gets a reminder email at a cadence they set.", "Nobody has to remember, and nobody gets too many emails."]
   ];
   const GLOSS = [
     ["Iris", "HGA's internal AI platform."],
@@ -587,13 +587,12 @@
   ];
   function how() {
     const split = [
-      ["Runs automatically", "Ordinary software rules", "var(--teal)", ["Sends task reminders only when something is due or overdue (Phase 1b)", "Sends the PM a weekly email (Phase 1b)", "One email per person per day at most; stops when answered", "Saves files to the project site; keeps the summary's versions"]],
+      ["Runs automatically", "Ordinary software rules", "var(--teal)", ["Sends task reminders only when something is due or overdue (Phase 1b)", "Sends the PM a reminder email, at a cadence they set (Phase 1b)", "One email per person per day at most; stops when answered", "Saves files to the project site; keeps the summary's versions"]],
       ["The AI agent does", "Reading and writing", "var(--deep)", ["Reads the project folder; asks only for what's missing", "Fills in the team's Miro board", "Drafts the summary, the tracker and the invite with agenda", "Turns meeting notes into summary updates and tracker rows", "Reads people's updates and keeps the tracker current", "Answers questions, naming its source; says when it doesn't know"]],
-      ["People decide", "One click each", "var(--green-d)", ["The PM starts it and approves once at each step", "The PM sets each meeting in Outlook", "The Principal reviews the agenda", "The team names the leads and agrees goals at the meeting", "Task owners give their updates: HGA staff in Iris, consultants by replying to the email"]]
+      ["People decide", "One click each", "var(--green-d)", ["The PM starts it and approves once at each step", "The PM sets each meeting in Outlook", "The team names the leads and agrees goals at the meeting", "Task owners give their updates: HGA staff in Iris, consultants by replying to the email"]]
     ];
     const roles = [
-      ["Project manager (PM)", "Starts it, drops in documents, approves, sets meetings.", "Fills in the board, summary and tracker; drafts invites; sends a weekly email."],
-      ["Principal", "Shares client values; reviews the agenda; co-leads the meeting.", "Asks for client values once."],
+      ["Project manager (PM)", "Starts it, drops in documents, approves, sets meetings.", "Fills in the board, summary and tracker; drafts invites; sends a reminder email at a cadence they set."],
       ["Discipline leads", "Do their items; give the agent updates in Iris.", "Reminds them only when something is due."],
       ["Project leads (the six)", "Look after one topic; answer a short check-in at each phase start.", "Sends each lead their role and first steps."],
       ["Marketing coordinator", "Plans check-ins with the Story Champion.", "Suggests dates; reminds them to set the meeting."],
@@ -610,13 +609,14 @@
       ["Pursuit hand-over: strategy, RFP, proposal", "Linked", "—", "File it in Presentations/Marketing"],
       ["Start the AIA COTE SuperSpreadsheet", "—", "—", "Action with an owner"],
       ["Decisions and open questions", "Raised", "Decisions; Open questions", "Action items"],
-      ["Fees; personal growth goals and mentoring", "—", "—", "Private PM and Principal notes only"]
+      ["Personal growth goals and mentoring", "—", "—", "Team growth notes (private, PM only)"],
+      ["Fees", "Discussed at the meeting", "Not written down", "—"]
     ];
     const card = (h, sub, col, items) => `<div class="card" style="border-top:4px solid ${col}"><h3 style="margin-bottom:2px">${h}</h3><div class="muted" style="margin-bottom:8px">${sub}</div><ul style="margin:0;padding-left:18px;font-size:14px">${items.map(i => `<li style="margin:4px 0">${i.replace("(to be decided)", tbd)}</li>`).join("")}</ul></div>`;
     return `
       <h2>Overview</h2>
       <div class="card" style="margin-bottom:20px;font-size:16px;border-left:4px solid var(--green-d)">An AI agent in Iris that helps plan, manage, and track the <b>internal kick-off meeting and planning</b>. It fills in a Miro board for the meeting, then writes up the kick-off summary and a tracker, and reminds people when something is due.<div class="muted" style="margin-top:8px;font-size:14px"><b style="color:var(--deep)">One per project:</b> each project gets its own copy of the agent, with its own project folder (documents, summary, tracker), team and Miro board. Starting a kick-off for a new project starts a new one.</div></div>
-      <h3>What IT builds in Phase 1</h3>
+      <h3>Build in Phase 1</h3>
       <div class="gos">
         <button class="go" data-page="iris"><b>The agent in Iris</b><span>The PM talks to it and drops in documents; everyone else gives it updates.</span><em>Open mockup 2 →</em></button>
         <button class="go" data-view="miro"><b>The Miro board</b><span>Filled in before the meeting; finished by the team at it.</span><em>See it →</em></button>
@@ -624,7 +624,7 @@
         <button class="go" data-view="tracker"><b>The tracker and reminders</b><span>Who does what by when; reminders only when something is due.</span><em>See it →</em></button>
       </div>
       <div class="grid g2" style="margin-bottom:20px;grid-template-columns:1.3fr 1fr">
-        <div class="card"><h3>The kick-off, step by step</h3>
+        <div class="card"><h3>Steps for a project in phase 1</h3>
           <ol style="margin:0;padding-left:20px;font-size:14px">${STEPS.map(([h, t]) => `<li style="margin-bottom:9px"><b>${h}</b> ${t}</li>`).join("")}</ol></div>
         <div><h3>Phases</h3>${PHASES.map(p => `<div class="card" style="border-left:4px solid ${p.col};margin-bottom:10px;padding:12px 14px">
           <div class="row">${ph(p.n)}<b style="color:var(--deep)">${p.name}</b></div>
@@ -653,7 +653,7 @@
     if (!inDoc) b.push(o.id === "tracker" ? `<button class="btn small ghost" data-view="tracker">Open the tracker</button>` : `<button class="btn small ghost" data-doc="${o.id}">Preview</button>`);
     if (o.id === "brief" && !inDoc) b.push(`<button class="btn small ghost" data-view="versions">Version history</button>`);
     if (o.status === "drafted" || o.status === "review") b.push(`<button class="btn small ghost" data-sendback="${o.id}">Send back</button>`, `<button class="btn small green" data-approve="${o.id}">Approve</button>`);
-    if (o.status === "approved") b.push(`<button class="btn small" data-share="${o.id}">${o.id === "invite" ? "Copy for Outlook" : o.lock ? "Share with PM + Principal" : "Share"}</button>`);
+    if (o.status === "approved") b.push(`<button class="btn small" data-share="${o.id}">${o.id === "invite" ? "Copy for Outlook" : o.lock ? "Keep private" : "Share"}</button>`);
     return b.join("");
   }
   function lifecycle() {
@@ -741,7 +741,7 @@
         <div class="box2"><table><thead><tr><th>Project team</th><th>Person</th></tr></thead><tbody>${["dana", "sam", "hannah", "marcus", "priya", "tom", "kelly", "aisha"].map(k => `<tr><td>${TEAM[k].role}</td><td>${P(k)}</td></tr>`).join("")}</tbody></table>
         <table><thead><tr><th>Lead</th><th>Person</th></tr></thead><tbody>${LEADS.map(l => `<tr><td>${l.role}</td><td><b>${leadName(l, 2)}</b></td></tr>`).join("")}</tbody></table></div>
         ${sh("work", 2)}
-        <table><tbody><tr><td style="width:30%">Team meeting</td><td>Weekly, Tuesdays 9:00 on Zoom</td></tr><tr><td>Decisions recorded in</td><td>The project Teams channel</td></tr><tr><td>Design workshops</td><td>Booked two weeks ahead, so every discipline can attend</td></tr><tr><td>Client contact</td><td>Sam Patel; Dana Ortiz copied</td></tr><tr><td>Consultants</td><td>Sam Patel sends drawings and notes; leads copied</td></tr><tr><td>Fees</td><td>Not in this summary; kept in the PM and Principal notes</td></tr></tbody></table>
+        <table><tbody><tr><td style="width:30%">Team meeting</td><td>Weekly, Tuesdays 9:00 on Zoom</td></tr><tr><td>Decisions recorded in</td><td>The project Teams channel</td></tr><tr><td>Design workshops</td><td>Booked two weeks ahead, so every discipline can attend</td></tr><tr><td>Client contact</td><td>Sam Patel; Dana Ortiz copied</td></tr><tr><td>Consultants</td><td>Sam Patel sends drawings and notes; leads copied</td></tr><tr><td>Fees</td><td>Discussed at the meeting; not written in this summary</td></tr></tbody></table>
         ${sh("goals", 3)}
         <h6>What the client told us</h6><ul>${CLIENT_GOALS.map(g => `<li>${g}</li>`).join("")}</ul>
         <h6>Our goals by theme (internal draft, not confirmed with the client)</h6>
@@ -763,8 +763,8 @@
         <table><thead><tr><th>Version</th><th>When</th><th>What changed</th><th>Approved by</th></tr></thead><tbody>${versRows()}</tbody></table>
         ${whoBox("version history; saved to the project site", "drafted v1; added the recap from Sam Patel's notes", "the team named the leads; Sam Patel approves each version")}${foot("Kick-off summary · " + verLabel())}`;
     },
-    notes: () => `${head("PM and Principal notes", PROJECT + " · Team growth and mentoring")}
-      <div class="priv">PM and Principal only. Not shared with the team.</div>
+    notes: () => `${head("Team growth notes", PROJECT + " · Growth goals and mentoring")}
+      <div class="priv">PM only. Not shared with the team.</div>
       <table><thead><tr><th>Person</th><th>Wants to grow in</th><th>Chance on this project</th></tr></thead><tbody>
       <tr><td>Kelly Moran</td><td>Presenting to clients</td><td>Present the technical approach at a client meeting</td></tr>
       <tr><td>Priya Shah</td><td>Healthcare planning; marketing</td><td>Pair with Hannah on exam rooms; Story Champion</td></tr>
@@ -808,7 +808,7 @@
     return `<div class="noprez"><div class="row" style="margin-bottom:6px"><h2>At the meeting</h2><span class="spacer"></span>
         <div class="vswitch" style="background:var(--mist)">${vs.map(([n, l]) => `<button data-mver="${n}" style="${v === n ? "background:var(--deep);color:#fff" : "color:var(--deep)"}">${l}</button>`).join("")}</div>
         <button class="btn ghost" data-doc="brief">Open as Word</button><button class="btn" data-act="present">Present full screen</button></div>
-      ${intro("For the PM and Principal: the same summary, laid out for the screen in the room and on Zoom.")}</div>
+      ${intro("For the PM: the same summary, laid out for the screen in the room and on Zoom.")}</div>
       ${S.present ? `<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn small ghost" data-act="present">Exit full screen</button></div>` : ""}
       <div class="stage">
         <div class="hero"><small>Kick-off summary · ${v === 1 ? "v1 · internal kick-off, Tuesday, January 12, 2027" : "v2 · " + verLabel().replace(/^v2( draft)? · /, "")} · Sample project – fictional</small><h1>Riverside Health Pavilion</h1><p>3-story, 85,000 sf outpatient clinic with a community wellness room · Minneapolis · Riverside Health System</p></div>
@@ -835,7 +835,7 @@
       : `<tr class="${late(a) ? "late" : ""}"><td><span class="tag">Action</span></td><td><b style="font-weight:500">${a.text}</b><div class="muted">${a.from}${a.note ? " · " + a.note : ""}</div></td><td>${P(a.who)}</td><td style="white-space:nowrap">${fmt(a.due)}</td><td>${aStatus(a)}${a.sent && a.st !== "done" ? `<div class="muted">${a.sent} reminder${a.sent > 1 ? "s" : ""} sent</div>` : ""}</td><td style="font-size:13.5px">${nextFollow(a)}</td><td>${a.st !== "done" ? `<button class="btn small ghost" data-doneitem="${a.id}">Mark done</button>` : ""}</td></tr>`;
     return `<h2>Kick-off tracker</h2>
       ${intro("A list on the project site. The agent keeps it current from the meeting notes and people's updates; task owners get a link to it in their reminders.")}
-      <div class="banner ${S.paused ? "warn" : "ok"}"><div class="row"><span>${S.paused ? "<b>Paused.</b> No reminders are going out for this project." : "<b>Reminders (Phase 1b):</b> only when a task is due or overdue, at most one email per person per day. The PM sees the rest in a weekly email."}</span><span class="spacer"></span><button class="btn small ${S.paused ? "" : "ghost"}" data-act="pause">${S.paused ? "Resume" : "Pause for this project"}</button></div></div>
+      <div class="banner ${S.paused ? "warn" : "ok"}"><div class="row"><span>${S.paused ? "<b>Paused.</b> No reminders are going out for this project." : "<b>Reminders (Phase 1b):</b> only when a task is due or overdue, at most one email per person per day. The PM sees the rest in their reminder email."}</span><span class="spacer"></span><button class="btn small ${S.paused ? "" : "ghost"}" data-act="pause">${S.paused ? "Resume" : "Pause for this project"}</button></div></div>
       <div class="row" style="margin-bottom:10px"><div class="vswitch" style="background:var(--mist)">${[["all", "All"], ["action", "Actions"], ["decision", "Decisions"], ["open", "Open actions"], ["late", "Overdue"]].map(([k, l]) => `<button data-filter="${k}" style="${f === k ? "background:var(--deep);color:#fff" : "color:var(--deep)"}">${l}</button>`).join("")}</div></div>
       <div class="card" style="padding:0 16px"><table><thead><tr><th>Type</th><th style="width:36%">Item</th><th>Owner</th><th>Due</th><th>Status</th><th>Next reminder</th><th></th></tr></thead><tbody>
       ${list.map(row).join("") || `<tr><td colspan="7" class="muted">Nothing here.</td></tr>`}
@@ -966,7 +966,7 @@
     if (ds.share) {
       const o = D(ds.share); if (o.status !== "approved") setStatus(ds.share, "approved", "Sam Patel");
       setStatus(ds.share, "shared", "Sam Patel");
-      toast(ds.share === "invite" ? "Invite copied, ready to paste into Outlook (simulated)" : `${o.name} shared ${o.lock ? "with the PM and Principal" : "with the team"} (simulated)`);
+      toast(ds.share === "invite" ? "Invite copied, ready to paste into Outlook (simulated)" : `${o.name} shared ${o.lock ? "kept private for the PM" : "with the team"} (simulated)`);
       if (ds.fromchat) S.chat.push({ai: true, html: `<div class="done-note">Shared with the team at ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}. Recorded in the version history.</div>`});
       render(); return;
     }
