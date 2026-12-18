@@ -325,12 +325,12 @@
   .cover td, .cover th { font-size: 13.5px; } .cover td:first-child { font-weight: 600; color: var(--deep); width: 28%; }
   @media (max-width: 1000px) { .miro { grid-template-columns: 1fr; } .mframe.wide { grid-column: auto; } .mcats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
-<link rel="stylesheet" href="collab.css?v=202612180943">
+<link rel="stylesheet" href="collab.css?v=202612180946">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=202612180943"></script>
-<script src="files.js?v=202612180943"></script>
-<script src="collab.js?v=202612180943"></script>
-<script src="edit.js?v=202612180943"></script>
+<script src="config.js?v=202612180946"></script>
+<script src="files.js?v=202612180946"></script>
+<script src="collab.js?v=202612180946"></script>
+<script src="edit.js?v=202612180946"></script>
 </head>
 <body>
 <div id="site"></div>
@@ -562,11 +562,11 @@
   ];
   const STEPS = [
     ["The PM starts it by talking to the agent.", "In Iris, the PM tells the agent about the new project and drops documents into the project folder: the proposal, RFP, interview notes, team list. Each project gets its own agent, which reads that folder every time. It pulls what it can from HGA's Data Warehouse and asks only for what's missing.", "One conversation to start; nobody fills in forms."],
-    ["The agent prepares the kick-off.", "It fills in the team's Miro board, drafts the kick-off summary and a short tracker of prep tasks, and drafts the invite with agenda from HGA's kick-off template. The PM approves once; the Principal reviews the agenda.", "The team arrives to a board that's mostly filled in."],
+    ["The agent prepares the kick-off.", "It fills in the team's Miro board, drafts the kick-off summary and a short tracker of prep tasks, and drafts the invite with agenda from HGA's kick-off template. The PM approves once.", "The team arrives to a board that's mostly filled in."],
     ["The PM sets the meeting.", "The agent gives the PM the invite and agenda, ready to paste into Outlook. The PM sends it.", "People control calendars; the agent saves the typing."],
-    ["The meeting.", "The PM and Principal lead it, in the room and on Zoom. The team fills in the gaps together on the Miro board: leads, goals, sustainability targets, the project story, how they'll work.", "Decisions are made together."],
+    ["The meeting.", "The PM leads it in the room and on Zoom. The team fills in the gaps together on the Miro board: leads, goals, sustainability targets, the project story, how they'll work.", "Decisions are made together."],
     ["The recap.", "The PM drops in the meeting notes, plus a PDF of the board if the agent can't read it. The agent updates the summary with what was decided, and turns every follow-up into a tracker row with an owner and a due date. The PM approves and posts both to the project site.", "Everything is written down the same day."],
-    ["Follow-through (Phase 1b).", "Only when a task is due or overdue, its owner gets an email: \"Task: give the agent an update on …\", with a link to the tracker. HGA staff answer from a link that opens the project's agent in Iris; consultants reply to the email, which goes to the PM to pass on (in Phase 2 it goes straight to the agent). Each lead gets a short check-in at each phase start. The PM gets one weekly email.", "Nobody has to remember, and nobody gets too many emails."]
+    ["Follow-through (Phase 1b).", "Only when a task is due or overdue, its owner gets an email: \"Task: give the PM an update on …\", with a link to the tracker. HGA staff answer from a link that opens the project's agent in Iris; consultants reply to the email, which goes to the PM to pass on (in Phase 2 it goes straight to the agent). Each lead gets a short check-in at each phase start. The PM gets one weekly email.", "Nobody has to remember, and nobody gets too many emails."]
   ];
   const GLOSS = [
     ["Iris", "HGA's internal AI platform."],
@@ -615,7 +615,7 @@
     const card = (h, sub, col, items) => `<div class="card" style="border-top:4px solid ${col}"><h3 style="margin-bottom:2px">${h}</h3><div class="muted" style="margin-bottom:8px">${sub}</div><ul style="margin:0;padding-left:18px;font-size:14px">${items.map(i => `<li style="margin:4px 0">${i.replace("(to be decided)", tbd)}</li>`).join("")}</ul></div>`;
     return `
       <h2>Overview</h2>
-      <div class="card" style="margin-bottom:20px;font-size:16px;border-left:4px solid var(--green-d)">An AI agent in Iris that helps plan, manage, and track the <b>internal kick-off meeting and planning</b>. It fills in a Miro board for the meeting, then writes up the kick-off summary and a tracker, and reminds people when something is due. People decide. It is not connected to the LEED tracker.<div class="muted" style="margin-top:8px;font-size:14px"><b style="color:var(--deep)">One per project:</b> each project gets its own copy of the agent, with its own project folder (documents, summary, tracker), team and Miro board. Starting a kick-off for a new project starts a new one.</div></div>
+      <div class="card" style="margin-bottom:20px;font-size:16px;border-left:4px solid var(--green-d)">An AI agent in Iris that helps plan, manage, and track the <b>internal kick-off meeting and planning</b>. It fills in a Miro board for the meeting, then writes up the kick-off summary and a tracker, and reminds people when something is due.<div class="muted" style="margin-top:8px;font-size:14px"><b style="color:var(--deep)">One per project:</b> each project gets its own copy of the agent, with its own project folder (documents, summary, tracker), team and Miro board. Starting a kick-off for a new project starts a new one.</div></div>
       <h3>What IT builds in Phase 1</h3>
       <div class="gos">
         <button class="go" data-page="iris"><b>The agent in Iris</b><span>The PM talks to it and drops in documents; everyone else gives it updates.</span><em>Open mockup 2 →</em></button>
@@ -625,7 +625,7 @@
       </div>
       <div class="grid g2" style="margin-bottom:20px;grid-template-columns:1.3fr 1fr">
         <div class="card"><h3>The kick-off, step by step</h3>
-          <ol style="margin:0;padding-left:20px;font-size:14px">${STEPS.map(([h, t, why]) => `<li style="margin-bottom:9px"><b>${h}</b> ${t}<div class="muted"><b style="color:var(--green-d)">Why:</b> ${why}</div></li>`).join("")}</ol></div>
+          <ol style="margin:0;padding-left:20px;font-size:14px">${STEPS.map(([h, t]) => `<li style="margin-bottom:9px"><b>${h}</b> ${t}</li>`).join("")}</ol></div>
         <div><h3>Phases</h3>${PHASES.map(p => `<div class="card" style="border-left:4px solid ${p.col};margin-bottom:10px;padding:12px 14px">
           <div class="row">${ph(p.n)}<b style="color:var(--deep)">${p.name}</b></div>
           <div class="muted" style="margin:4px 0">${p.where}</div>
