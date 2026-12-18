@@ -252,16 +252,56 @@
     nav.side .grp, nav.side .today { display: none; }
     nav.side button { width: auto; white-space: nowrap; }
   }
+
+  /* ---------- Site: explainer pages vs. framed mockups ---------- */
+  header.site { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+  header.site .in { max-width: 1400px; margin: 0 auto; padding: 10px 24px 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 28px; }
+  .site-title { padding-bottom: 10px; }
+  .site-title small { display: block; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .site-title b { font-size: 19px; color: var(--deep); font-weight: 600; }
+  .site-tabs { display: flex; flex-wrap: wrap; align-items: stretch; gap: 2px; }
+  .site-tabs button { border: none; background: none; padding: 10px 14px 12px; font-weight: 600; color: var(--soft); border-bottom: 3px solid transparent; font-size: 14.5px; }
+  .site-tabs button:hover { color: var(--deep); }
+  .site-tabs button[aria-current="true"] { color: var(--deep); border-bottom-color: var(--green); }
+  .site-tabs .num { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: var(--mist); color: var(--deep); font-size: 12px; align-items: center; justify-content: center; margin-right: 7px; }
+  .site-tabs button[aria-current="true"] .num { background: var(--green); color: #fff; }
+  .site-tabs .gap { width: 1px; background: var(--line); margin: 8px 10px 12px; }
+  .page { max-width: 1400px; margin: 0 auto; padding: 24px 24px 70px; }
+  .page.doc { max-width: 1060px; }
+  .mocklabel { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 12px; color: var(--soft); font-size: 14px; }
+  .mocklabel .badge { align-self: center; background: #2B3437; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; padding: 4px 9px; border-radius: 4px; }
+  .mocklabel b { color: var(--deep); font-size: 18px; font-weight: 600; }
+  .frame { border: 1px solid #B9C9CD; border-radius: 12px; overflow: hidden; background: var(--bg); box-shadow: 0 12px 40px rgba(0, 60, 75, .14); }
+  .frame-bar { display: flex; align-items: center; gap: 7px; padding: 9px 14px; background: #E4EAEC; border-bottom: 1px solid #C9D6D9; font-size: 12.5px; color: var(--muted); }
+  .frame-bar i { width: 11px; height: 11px; border-radius: 50%; background: #C5D0D3; display: inline-block; }
+  .frame-bar span { margin-left: 10px; background: #fff; border-radius: 6px; padding: 3px 12px; flex: 0 1 440px; }
+  .frame .app { height: calc(100vh - 200px); min-height: 560px; position: relative; overflow: hidden; }
+  .frame p.lede { background: #FFF8DC; border: 1px dashed #E0C060; color: #5A4300; border-radius: 8px; padding: 8px 12px; font-size: 13.5px; max-width: none; }
+  .frame p.lede::before { content: "Note about this screen · "; font-weight: 700; }
+  .frame .scrim, .frame .drawer { position: absolute; }
+  .frame .irisapp { border-radius: 0; height: calc(100vh - 300px); min-height: 480px; }
+  .annot { background: #FFF8DC; border: 1px dashed #E0C060; color: #5A4300; border-radius: 8px; padding: 10px 14px; font-size: 14px; margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .annot .vswitch { background: #fff; }
+  .gos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 4px 0 26px; }
+  .go { display: block; text-align: left; width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 14px 16px; }
+  .go:hover { border-color: var(--blue); box-shadow: 0 0 0 3px var(--sky); }
+  .go b { display: block; color: var(--deep); font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .go span { display: block; color: var(--soft); font-size: 14px; }
+  .go em { display: inline-block; margin-top: 10px; font-style: normal; color: var(--teal); font-weight: 600; font-size: 13.5px; }
+  body.presenting header.site, body.presenting .mocklabel, body.presenting .frame-bar { display: none; }
+  body.presenting .page { max-width: none; padding: 0; }
+  body.presenting .frame { border: 0; border-radius: 0; box-shadow: none; }
+  body.presenting .frame .app { height: 100vh; }
 </style>
-<link rel="stylesheet" href="collab.css?v=202612172149">
+<link rel="stylesheet" href="collab.css?v=202612172155">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=202612172149"></script>
-<script src="files.js?v=202612172149"></script>
-<script src="collab.js?v=202612172149"></script>
-<script src="edit.js?v=202612172149"></script>
+<script src="config.js?v=202612172155"></script>
+<script src="files.js?v=202612172155"></script>
+<script src="collab.js?v=202612172155"></script>
+<script src="edit.js?v=202612172155"></script>
 </head>
 <body>
-<div class="app" id="app"></div>
+<div id="site"></div>
 <script>
 (function () {
   "use strict";
@@ -353,7 +393,7 @@
     {v: "v2", when: "Jan 12, 3:10 pm", what: "Recap added from Sam Patel's notes.", appr: ""}
   ];
 
-  const S = {view: "how", doc: "brief", phase: 1, chat: [], paused: false, filter: "all", present: false, mver: 1};
+  const S = {page: "about", view: "deliverables", doc: "brief", phase: 1, chat: [], paused: false, filter: "all", present: false, mver: 1};
 
   // ---------- Helpers ----------
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
@@ -380,48 +420,66 @@
   function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2800); }
 
   // ---------- Shell ----------
-  const INTRO = "Discuss the top 3 outcomes of a project kick-off: what each outcome is, how we will know we achieved it, and how we will track and document it. Anyone with the link can write here. Text saves as you type, and everyone sees the same page.";
   const NAV = [
-    {grp: "Start here"},
-    {id: "how", label: "How it works"},
-    {grp: "Discuss"},
-    {id: "outcomes", label: "Top 3 outcomes"},
-    {id: "files", label: "Meeting files"},
     {grp: "Kick-off"},
     {id: "deliverables", label: "Deliverables", count: () => DELIV.filter(o => o.status === "review" || o.status === "drafted").length},
     {id: "doc", label: "Document preview"},
     {id: "meeting", label: "At the meeting"},
     {grp: "Follow up"},
     {id: "tracker", label: "Kick-off tracker", count: () => overdue().length, red: true},
-    {id: "versions", label: "Version history", count: pending},
-    {grp: "Talk to it"},
-    {id: "iris", label: "In Iris"}
+    {id: "versions", label: "Version history", count: pending}
   ];
-  function shell() {
-    document.getElementById("app").innerHTML = `
-      <header class="top"><div class="in">
-        <div class="crumbs"><b>HGA · Project Kick-off</b><span class="sep">·</span><span>dashboard</span><span class="sep">·</span><span class="agent"><i></i>agent lives in Iris</span></div>
-        <div class="projbox">
-          <div class="p">Sample project, fictional<b>${PROJECT}</b></div>
-          <button class="chatbtn" data-view="iris">Ask in Iris</button>
-        </div>
+
+  const PAGES = [["about", "Overview", 1], ["dashboard", "Dashboard mockup", 2], ["iris", "Iris mockup", 3]];
+  function siteShell(title) {
+    document.getElementById("site").innerHTML = `
+      <header class="site"><div class="in">
+        <div class="site-title"><small>HGA · MVP for IT to build</small><b>${title}</b></div>
+        <nav class="site-tabs" aria-label="Sections">${PAGES.map(([id, l, n]) => `<button data-page="${id}"><span class="num">${n}</span>${l}</button>`).join("")}${window.Collab ? `<span class="gap"></span><button data-page="outcomes">Top 3 outcomes</button><button data-page="files">Meeting files</button>` : ""}</nav>
       </div></header>
-      <div class="strip"><i></i><i></i></div>
-      <nav class="side" id="nav"></nav>
-      <main id="main"></main>`;
+      <div id="main" class="page"></div>`;
+  }
+  const mockLabel = (title, text) => `<div class="mocklabel"><span class="badge">MOCKUP</span><b>${title}</b><span>${text}</span></div>`;
+  const frameBar = text => `<div class="frame-bar"><i></i><i></i><i></i><span>${text}</span></div>`;
+
+  const INTRO = "Discuss the top 3 outcomes of a project kick-off: what each outcome is, how we will know we achieved it, and how we will track and document it. Anyone with the link can write here. Text saves as you type, and everyone sees the same page.";
+  function shell() { siteShell("Project Kick-off Agent"); }
+
+  function dashboard() {
+    return `${mockLabel("The dashboard", "Where the PM sees, approves and follows up the kick-off. Sample project; mockup date Wed, Jan 13, 2027, the day after the kick-off. All names and data are fictional; clicks are simulated.")}
+      <div class="frame">${frameBar("Project Kick-off · dashboard")}
+      <div class="app" id="tool">
+        <header class="top"><div class="in">
+          <div class="crumbs"><b>HGA · Project Kick-off</b></div>
+          <div class="projbox">
+            <div class="p">Project<b>${PROJECT}</b></div>
+            <button class="chatbtn" data-page="iris">Ask in Iris</button>
+          </div>
+        </div></header>
+        <div class="strip"><i></i><i></i></div>
+        <nav class="side" id="nav"></nav>
+        <main id="tmain"></main>
+      </div></div>`;
   }
   function renderNav() {
     document.getElementById("nav").innerHTML = NAV.map(n => n.grp ? `<div class="grp">${n.grp}</div>` :
-      `<button data-view="${n.id}" aria-current="${S.view === n.id}"><span>${n.label}</span>${n.count && n.count() ? `<span class="count ${n.red ? "red" : ""}">${n.count()}</span>` : ""}</button>`).join("") +
-      `<div class="today">Mockup date: <b>Wed, Jan 13, 2027</b>, the day after the kick-off. All names and data are fictional.</div>`;
+      `<button data-view="${n.id}" aria-current="${S.view === n.id}"><span>${n.label}</span>${n.count && n.count() ? `<span class="count ${n.red ? "red" : ""}">${n.count()}</span>` : ""}</button>`).join("");
   }
   function render() {
-    renderNav();
-    document.body.classList.toggle("presenting", S.present && S.view === "meeting");
+    document.querySelectorAll(".site-tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.page === S.page));
+    document.body.classList.toggle("presenting", S.present && S.page === "dashboard" && S.view === "meeting");
     const m = document.getElementById("main");
-    m.innerHTML = ({how, deliverables, doc, meeting, tracker, versions, iris, outcomes: () => Collab.outcomesView(INTRO), files: () => Collab.filesView()})[S.view]();
-    if (S.view === "iris") renderChat();
-    Collab.after(S.view === "doc" ? "doc/" + S.doc : S.view);
+    m.classList.toggle("doc", S.page === "about");
+    if (S.page === "about") m.innerHTML = how();
+    else if (S.page === "iris") { m.innerHTML = iris(); renderChat(); }
+    else if (S.page === "outcomes" && window.Collab) m.innerHTML = Collab.outcomesView(INTRO);
+    else if (S.page === "files" && window.Collab) m.innerHTML = Collab.filesView();
+    else {
+      if (!document.getElementById("tool")) m.innerHTML = dashboard();
+      renderNav();
+      document.getElementById("tmain").innerHTML = ({deliverables, doc, meeting, tracker, versions})[S.view]();
+    }
+    if (window.Collab) Collab.after(S.page === "dashboard" ? "dash/" + (S.view === "doc" ? "doc/" + S.doc : S.view) : S.page);
   }
 
   // ---------- How it works ----------
@@ -479,9 +537,15 @@
     ];
     const card = (h, sub, col, items) => `<div class="card" style="border-top:4px solid ${col}"><h3 style="margin-bottom:2px">${h}</h3><div class="muted" style="margin-bottom:8px">${sub}</div><ul style="margin:0;padding-left:18px;font-size:14px">${items.map(i => `<li style="margin:4px 0">${i.replace("(to be decided)", tbd)}</li>`).join("")}</ul></div>`;
     return `
-      <h2>How it works</h2>
+      <h2>What we're building</h2>
       ${intro("For the IT team building the tool: what it is, who uses it, and the steps.")}
       <div class="card" style="margin-bottom:20px;font-size:16px;border-left:4px solid var(--green-d)">An AI agent in Iris that runs a project team's first meeting, the <b>internal kick-off</b>. It drafts the invite, a shared Brief and a follow-up list, then reminds and chases; people decide. It is not connected to the LEED tracker.</div>
+      <h3>What IT builds in Phase 1</h3>
+      <div class="gos">
+        <button class="go" data-page="dashboard"><b>The dashboard</b><span>Where the PM sees the four kick-off deliverables, approves them and follows up.</span><em>Open mockup 2 →</em></button>
+        <button class="go" data-page="iris"><b>The Project Kick-off agent in Iris</b><span>Drafts, answers questions and takes updates in chat.</span><em>Open mockup 3 →</em></button>
+        <button class="go" data-view="doc"><b>The four deliverables</b><span>Invite with agenda, Project Kick-off Brief, kick-off tracker, PM and Principal notes.</span><em>See them in the dashboard →</em></button>
+      </div>
       <div class="grid g2" style="margin-bottom:20px;grid-template-columns:1.3fr 1fr">
         <div class="card"><h3>The kick-off, step by step</h3>
           <ol style="margin:0;padding-left:20px;font-size:14px">${STEPS.map(([h, t, why]) => `<li style="margin-bottom:9px"><b>${h}</b> ${t}<div class="muted"><b style="color:var(--green-d)">Why:</b> ${why}</div></li>`).join("")}</ol></div>
@@ -726,10 +790,9 @@
   const AGENT = {1: "Project Kick-off", 2: "Holistic Design Guide Agent"};
   const SUGG = ["Draft the invite with agenda", "Set up the weekly team meeting", "Add the recap to the Brief", "Share the Brief", "What did we decide about all-electric?", "Who hasn't done their action items?", "Tom's pricing moves to Feb 3", "Who is the Story Champion?", "What's HGA's required LEED level for healthcare?"];
   function iris() {
-    return `<h2>In Iris</h2>
-      ${intro("For the PM and the team: talking to the agent in Iris. Try the suggestions; switch phases to see the Phase 2 front door.")}
-      <div class="row" style="margin-bottom:12px"><div class="vswitch" style="background:var(--mist)">${[1, 2].map(n => `<button data-phase="${n}" style="${S.phase === n ? "background:var(--deep);color:#fff" : "color:var(--deep)"}">Phase ${n}: ${n === 1 ? "own agent" : "through the Holistic Design Guide Agent"}</button>`).join("")}</div></div>
-      <div class="irisapp"><div class="irishead"><b>Iris</b><span class="agentpick">${AGENT[S.phase]} ▾</span><span>Project: ${PROJECT}</span><span class="spacer"></span><span>Signed in: Sam Patel (PM)</span></div><div id="chat" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>`;
+    return `${mockLabel("The agent in Iris", "Talking to the Project Kick-off agent in Iris, HGA's AI tool. The chat is scripted: try the suggestions.")}
+      <div class="annot"><b>Where the chat lives</b><div class="vswitch">${[1, 2].map(n => `<button data-phase="${n}" style="${S.phase === n ? "background:var(--deep);color:#fff" : "color:var(--deep)"}">Phase ${n}: ${n === 1 ? "own agent" : "through the Holistic Design Guide Agent"}</button>`).join("")}</div><span>Switch phases to see the Phase 2 front door.</span></div>
+      <div class="frame">${frameBar("Iris")}<div class="irisapp"><div class="irishead"><b>Iris</b><span class="agentpick">${AGENT[S.phase]} ▾</span><span>Project: ${PROJECT}</span><span class="spacer"></span><span>Signed in: Sam Patel (PM)</span></div><div id="chat" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div></div>`;
   }
   const route = () => S.phase === 2 ? "Holistic Design Guide Agent → <b>Project Kick-off</b> · " : "";
   function renderChat() {
@@ -782,7 +845,7 @@
     if (/open|still|left|status/.test(ql)) return t("get_kickoff_status") + `Waiting on you: ${DELIV.filter(o => o.status === "review" || o.status === "drafted").map(o => o.name).join(", ") || "nothing"}. Open questions: ${openQs(2).map(q => q[0].toLowerCase()).join("; ")}.<div class="acts"><button class="btn small ghost" data-view="deliverables">Open deliverables</button></div>`;
     return t("search_kickoff_record") + `I can draft an invite, update the Brief, look up a decision, list who owes what, or answer from HGA's design guide. Try a suggestion below.`;
   }
-  function ask(q) { S.view = "iris"; S.chat.push({ai: false, html: esc(q)}); S.chat.push({ai: true, html: answer(q)}); render(); }
+  function ask(q) { S.page = "iris"; S.chat.push({ai: false, html: esc(q)}); S.chat.push({ai: true, html: answer(q)}); render(); }
 
   // ---------- Actions ----------
   function setStatus(id, st, who) {
@@ -812,8 +875,9 @@
     const el = e.target.closest("button, a, [data-doc]"); if (!el) return;
     const ds = el.dataset;
     if (el.tagName === "A") e.preventDefault();
-    if (ds.view) { S.view = ds.view; S.present = false; render(); document.getElementById("main").scrollTop = 0; return; }
-    if (ds.doc && !ds.approve) { if (ds.doc === "tracker") S.view = "tracker"; else { S.doc = ds.doc; S.view = "doc"; } render(); document.getElementById("main").scrollTop = 0; return; }
+    if (ds.page) { S.page = ds.page; S.present = false; render(); window.scrollTo(0, 0); return; }
+    if (ds.view) { const away = S.page !== "dashboard"; S.page = "dashboard"; S.view = ds.view; S.present = false; render(); const t = document.getElementById("tmain"); if (t) t.scrollTop = 0; if (away) window.scrollTo(0, 0); return; }
+    if (ds.doc && !ds.approve) { const away = S.page !== "dashboard"; S.page = "dashboard"; if (ds.doc === "tracker") S.view = "tracker"; else { S.doc = ds.doc; S.view = "doc"; } render(); const t = document.getElementById("tmain"); if (t) t.scrollTop = 0; if (away) window.scrollTo(0, 0); return; }
     if (ds.sec) { const s = document.getElementById("s-" + ds.sec); if (s) s.scrollIntoView({block: "start", behavior: "smooth"}); return; }
     if (ds.mver) { S.mver = +ds.mver; render(); return; }
     if (ds.phase) { S.phase = +ds.phase; S.chat = []; render(); return; }
