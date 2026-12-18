@@ -282,7 +282,8 @@
   .frame .irisapp { border-radius: 0; height: calc(100vh - 300px); min-height: 480px; }
   .annot { background: #FFF8DC; border: 1px dashed #E0C060; color: #5A4300; border-radius: 8px; padding: 10px 14px; font-size: 14px; margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
   .annot .vswitch { background: #fff; }
-  .gos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 4px 0 26px; }
+  .gos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; margin: 4px 0 26px; }
+  @media (max-width: 900px) { .gos { grid-auto-flow: row; } }
   .go { display: block; text-align: left; width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 14px 16px; }
   .go:hover { border-color: var(--blue); box-shadow: 0 0 0 3px var(--sky); }
   .go b { display: block; color: var(--deep); font-size: 16px; font-weight: 600; margin-bottom: 4px; }
@@ -293,12 +294,12 @@
   body.presenting .frame { border: 0; border-radius: 0; box-shadow: none; }
   body.presenting .frame .app { height: 100vh; }
 </style>
-<link rel="stylesheet" href="collab.css?v=202612172241">
+<link rel="stylesheet" href="collab.css?v=202612172246">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=202612172241"></script>
-<script src="files.js?v=202612172241"></script>
-<script src="collab.js?v=202612172241"></script>
-<script src="edit.js?v=202612172241"></script>
+<script src="config.js?v=202612172246"></script>
+<script src="files.js?v=202612172246"></script>
+<script src="collab.js?v=202612172246"></script>
+<script src="edit.js?v=202612172246"></script>
 </head>
 <body>
 <div id="site"></div>
