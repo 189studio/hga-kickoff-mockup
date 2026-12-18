@@ -56,6 +56,7 @@
   .ph1 { background: var(--leaf); color: var(--green-d); }
   .ph2 { background: #E1F0F4; color: #1E6E82; }
   .ph3 { background: #EEE8F5; color: #5B4A7A; }
+  .ph05 { background: #EEF1F2; color: #46565B; }
   .tbd { background: var(--amber-bg); color: var(--amber); }
 
   h2 { font-size: 24px; font-weight: 600; color: var(--deep); margin: 0 0 4px; }
@@ -294,12 +295,12 @@
   body.presenting .frame { border: 0; border-radius: 0; box-shadow: none; }
   body.presenting .frame .app { height: 100vh; }
 </style>
-<link rel="stylesheet" href="collab.css?v=202612172306">
+<link rel="stylesheet" href="collab.css?v=202612172310">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=202612172306"></script>
-<script src="files.js?v=202612172306"></script>
-<script src="collab.js?v=202612172306"></script>
-<script src="edit.js?v=202612172306"></script>
+<script src="config.js?v=202612172310"></script>
+<script src="files.js?v=202612172310"></script>
+<script src="collab.js?v=202612172310"></script>
+<script src="edit.js?v=202612172310"></script>
 </head>
 <body>
 <div id="site"></div>
@@ -402,7 +403,7 @@
   const days = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
   const addDays = (d, n) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
   const nowT = () => new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"}).toLowerCase();
-  const ph = n => `<span class="ph ph${n}">Phase ${n}</span>`;
+  const ph = n => `<span class="ph ph${String(n).replace(".", "")}">Phase ${n}</span>`;
   const tbd = `<span class="ph tbd">To be decided</span>`;
   const pill = st => `<span class="pill st-${st}">${STATUS[st]}</span>`;
   const late = a => a.type === "Action" && a.st !== "done" && a.due < TODAY;
@@ -485,6 +486,8 @@
 
   // ---------- How it works ----------
   const PHASES = [
+    {n: 0.5, name: "See what Iris can do", col: "#8FA3A8", where: "Before building anything custom.",
+      items: ["See how much we can build on Iris on our own"]},
     {n: 1, name: "First version", col: "var(--green-d)", where: "Its own agent in Iris, called Project Kick-off.",
       items: ["Starts on its own for each new project", "Drafts the invite, Brief and private notes", "Adds the recap; keeps the tracker", "Reminds and chases", "Dashboard, Iris, or both"]},
     {n: 2, name: "Behind a front door", col: "var(--blue)", where: "Reached through the Holistic Design Guide Agent.",
