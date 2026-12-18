@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Holistic Design Guide Agent: MVP Mockup</title>
+<title>Holistic Design Guide Agent: Step 1, Internal Kick-off</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
   :root {
@@ -329,12 +329,12 @@
   .cover td, .cover th { font-size: 13.5px; } .cover td:first-child { font-weight: 600; color: var(--deep); width: 28%; }
   @media (max-width: 1000px) { .miro { grid-template-columns: 1fr; } .mframe.wide { grid-column: auto; } .mcats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
-<link rel="stylesheet" href="collab.css?v=202612181310">
+<link rel="stylesheet" href="collab.css?v=202612181314">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=202612181310"></script>
-<script src="files.js?v=202612181310"></script>
-<script src="collab.js?v=202612181310"></script>
-<script src="edit.js?v=202612181310"></script>
+<script src="config.js?v=202612181314"></script>
+<script src="files.js?v=202612181314"></script>
+<script src="collab.js?v=202612181314"></script>
+<script src="edit.js?v=202612181314"></script>
 </head>
 <body>
 <div id="site"></div>
@@ -414,7 +414,7 @@
   function shell() {
     document.getElementById("site").innerHTML = `
       <header class="site"><div class="in">
-        <div class="site-title"><small>HGA · MVP</small><b>Holistic Design Guide Agent</b></div>
+        <div class="site-title"><small>HGA · MVP</small><b>Holistic Design Guide Agent: Step 1, Internal Kick-off</b></div>
         <nav class="site-tabs" aria-label="Sections">${PAGES.map(([id, l, n]) => `<button data-page="${id}"><span class="num">${n}</span>${l}</button>`).join("")}${window.Collab ? `<span class="gap"></span><button data-page="files">Meeting files</button>` : ""}</nav>
       </div></header>
       <div id="main" class="page"></div>`;
