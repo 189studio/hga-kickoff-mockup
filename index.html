@@ -295,12 +295,12 @@
   body.presenting .frame { border: 0; border-radius: 0; box-shadow: none; }
   body.presenting .frame .app { height: 100vh; }
 </style>
-<link rel="stylesheet" href="collab.css?v=202612180919">
+<link rel="stylesheet" href="collab.css?v=202612180923">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=202612180919"></script>
-<script src="files.js?v=202612180919"></script>
-<script src="collab.js?v=202612180919"></script>
-<script src="edit.js?v=202612180919"></script>
+<script src="config.js?v=202612180923"></script>
+<script src="files.js?v=202612180923"></script>
+<script src="collab.js?v=202612180923"></script>
+<script src="edit.js?v=202612180923"></script>
 </head>
 <body>
 <div id="site"></div>
@@ -343,7 +343,7 @@
   const DELIV = [
     {id: "invite", n: 1, name: "Invite with agenda", sub: "Drafted by the agent from HGA's kick-off template. Once the PM approves it, the agent finds a time in Outlook and sends it.", to: "All attendees", when: "Before the meeting", status: "shared", upd: "Sent by the agent from Outlook, Jan 4 · approved by Sam Patel",
       who: ["finds a time in Outlook, sends the invite, reminds 2 days and 1 hour before", "drafts the agenda from HGA's kick-off template", "the PM approves the invite"]},
-    {id: "brief", n: 2, name: "Project Kick-off Brief", sub: "One living document: drafted before the meeting, shown at it, recap added after.", to: "Team", when: "Before, at, after, later", status: "review", upd: "v2 draft · Jan 12, 3:10 pm · recap added",
+    {id: "brief", n: 2, name: "Kick-off summary", sub: "One living document: drafted before the meeting, shown at it, recap added after.", to: "Team", when: "Before, at, after, later", status: "review", upd: "v2 draft · Jan 12, 3:10 pm · recap added",
       who: ["keeps versions; saves to the project site", "drafts it and adds the recap", "the PM approves each version"]},
     {id: "tracker", n: 3, name: "Kick-off tracker", sub: "Action items and decisions in one list, each with an owner.", to: "Team; each owner gets their own items", when: "After, kept current", status: "shared", upd: "Live on the project site · updated Jan 13, 8:00 am", live: true,
       who: ["reminds owners; follows up on overdue items", "pulls items and decisions from the notes", "owners mark items done"]},
@@ -362,7 +362,7 @@
     {id: "d3", type: "Decision", topic: "Energy reporting", text: "The project qualifies for AIA 2030 reporting.", by: "Team", dst: "Agreed", from: "Kick-off"},
     {id: "d4", type: "Decision", topic: "Daylight and views", text: "Daylight and views in every exam room; Hannah Kim leads the study.", by: "Team", dst: "Internal draft", from: "Kick-off"},
     {id: "d5", type: "Decision", topic: "Ways of working", text: "Weekly team meeting Tuesdays 9:00 on Zoom; workshops booked two weeks ahead.", by: "Team", dst: "Agreed", from: "Kick-off"},
-    {id: "d6", type: "Decision", topic: "Leads", text: "Leads named; see the Brief, section 2.", by: "Team", dst: "Agreed", from: "Kick-off"},
+    {id: "d6", type: "Decision", topic: "Leads", text: "Leads named; see the summary, section 2.", by: "Team", dst: "Agreed", from: "Kick-off"},
     {id: "a4", type: "Action", text: "Check structural-carbon reporting (SE 2050) with the structural consultant", who: "marcus", due: "2027-01-19", st: "progress", from: "Kick-off"},
     {id: "a5", type: "Action", text: "Post the agreed ways of working in the project Teams channel", who: "sam", due: "2027-01-15", st: "done", from: "Kick-off"},
     {id: "a6", type: "Action", text: "Outline how stakeholders will be involved, for the client kick-off", who: "hannah", due: "2027-01-27", st: "open", from: "Kick-off"},
@@ -375,7 +375,7 @@
   const ACTS = () => ITEMS.filter(i => i.type === "Action");
   const DECS = () => ITEMS.filter(i => i.type === "Decision");
 
-  // Changes to the Brief (shown as before/after, approved by the PM)
+  // Changes to the summary (shown as before/after, approved by the PM)
   const CHANGES = [
     {id: "c1", title: "Team and leads", sec: "Team and leads", from: "Sam Patel's notes, Jan 12, 2:40 pm", st: "pending", brief: true,
       lines: [["del", "Five leads: to name at the meeting"], ["add", "Equity: Priya Shah · Stakeholder Engagement: Hannah Kim · Quality: Kelly Moran · Research: Tom Becker · Story Champion: Priya Shah"]]},
@@ -389,7 +389,7 @@
       lines: [["ctx", "5. Project team"], ["add", "5b. Project story: who is the Story Champion; when marketing checks in"], ["ctx", "6. How the team communicates"]]}
   ];
 
-  // The Brief's version history
+  // The summary's version history
   const VERS = [
     {v: "v1", when: "Jan 11, 4:00 pm", what: "Draft from Sam Patel's answers and the proposal. Shown at the kick-off, Jan 12.", appr: "Sam Patel, Jan 11"},
     {v: "v2", when: "Jan 12, 3:10 pm", what: "Recap added from Sam Patel's notes.", appr: ""}
@@ -489,7 +489,7 @@
     {n: 0.5, name: "See what Iris can do", col: "#8FA3A8", where: "Before building anything custom.",
       items: ["See how much we can build on Iris on our own"]},
     {n: 1, name: "First version", col: "var(--green-d)", where: "Its own agent in Iris, called Project Kick-off.",
-      items: ["The PM starts it by talking to the agent", "Fills in the Miro board, the Brief and the tracker", "Sets the kick-off meeting in Outlook", "Adds the recap; keeps the tracker", "Emails the PM to check in on progress", "Reminds and chases", "Dashboard, Iris, or both"]},
+      items: ["The PM starts it by talking to the agent", "Fills in the Miro board, the summary and the tracker", "Sets the kick-off meeting in Outlook", "Adds the recap; keeps the tracker", "Emails the PM to check in on progress", "Reminds and chases", "Dashboard, Iris, or both"]},
     {n: 2, name: "Behind a front door", col: "var(--blue)", where: "Reached through the Holistic Design Guide Agent.",
       items: ["Hand-offs to the design-workshop and client-goals agents (to be decided)"]},
     {n: 3, name: "Later", col: "#7A68A0", where: "To be decided.",
@@ -497,11 +497,11 @@
   ];
   const STEPS = [
     ["The PM starts it by talking to the agent.", "In Iris, the PM tells the agent about the new project and drops in what they have: the proposal, RFP, interview notes, team list. This starts the project's own copy of the agent. It pulls what it can from HGA's Data Warehouse and asks only for what's missing. In Phase 3 it starts on its own when a new project appears there.", "One conversation to start; nobody fills in forms."],
-    ["The agent prepares the kick-off.", "From what the PM gave it, the agent fills in the team's Miro board, the Brief and the kick-off tracker, and drafts the invite with agenda. The PM and Principal check it and approve once.", "The team arrives to a board that's mostly filled in."],
+    ["The agent prepares the kick-off.", "From what the PM gave it, the agent fills in the team's Miro board, the summary and the kick-off tracker, and drafts the invite with agenda. The PM and Principal check it and approve once.", "The team arrives to a board that's mostly filled in."],
     ["The agent sets the meeting.", "Once the PM approves the invite, the agent finds a time in Outlook, sends it with the agenda and reminds attendees.", "Nobody has to chase calendars."],
     ["The meeting.", "The PM and Principal lead it, in the room and on Zoom. The team fills in the gaps together on the Miro board: leads, goals and how they'll work.", "Decisions are made together."],
-    ["The recap.", "The agent reads the board and the meeting notes (Zoom's AI notes if connected, or notes the PM pastes in), then updates the Brief and the tracker with leads, goals, decisions and action items. The PM approves and shares.", "Everything is written down the same day."],
-    ["Check-ins over time.", "The agent emails the PM on a set schedule with a few short questions about progress. The PM replies by email, or drops in updates and documents in Iris any time. The agent updates the Brief and the tracker from the answers.", "Progress stays current without anyone opening the tool."],
+    ["The recap.", "The agent reads the board and the meeting notes (Zoom's AI notes if connected, or notes the PM pastes in), then updates the summary and the tracker with leads, goals, decisions and action items. The PM approves and shares.", "Everything is written down the same day."],
+    ["Check-ins over time.", "The agent emails the PM on a set schedule with a few short questions about progress. The PM replies by email, or drops in updates and documents in Iris any time. The agent updates the summary and the tracker from the answers.", "Progress stays current without anyone opening the tool."],
     ["Follow-up.", "The agent reminds owners and chases overdue items. Anyone can drop in with an update or question.", "Action items don't get lost."]
   ];
   const GLOSS = [
@@ -521,12 +521,12 @@
   ];
   function how() {
     const split = [
-      ["Runs automatically", "Ordinary software rules", "var(--teal)", ["Finds a time and sends meeting invites in Outlook", "Sends the PM's check-in email on a set schedule", "Reminds attendees 2 days and 1 hour before the meeting", "Chases overdue items twice, then copies the PM", "One message per person per day at most; stops when answered; pause per project", "Saves files to SharePoint; keeps the Brief's versions"]],
-      ["The AI agent does", "Reading and writing", "var(--deep)", ["Asks questions, or reads notes and files dropped in", "Fills in the team's Miro board", "Drafts the invite, the Brief and the private notes", "Emails the PM short check-in questions and reads the replies", "Drafts each meeting invite and agenda for the PM to approve", "Turns notes and updates into changes to the Brief and tracker", "Answers questions, naming its source; says when it doesn't know"]],
-      ["People decide", "One click each", "var(--green-d)", ["The PM starts the kick-off", "The PM approves the plan once", "The PM approves each meeting invite", "The PM approves each change to the Brief", "The team names leads and agrees goals"]]
+      ["Runs automatically", "Ordinary software rules", "var(--teal)", ["Finds a time and sends meeting invites in Outlook", "Sends the PM's check-in email on a set schedule", "Reminds attendees 2 days and 1 hour before the meeting", "Chases overdue items twice, then copies the PM", "One message per person per day at most; stops when answered; pause per project", "Saves files to SharePoint; keeps the summary's versions"]],
+      ["The AI agent does", "Reading and writing", "var(--deep)", ["Asks questions, or reads notes and files dropped in", "Fills in the team's Miro board", "Drafts the invite, the summary and the private notes", "Emails the PM short check-in questions and reads the replies", "Drafts each meeting invite and agenda for the PM to approve", "Turns notes and updates into changes to the summary and tracker", "Answers questions, naming its source; says when it doesn't know"]],
+      ["People decide", "One click each", "var(--green-d)", ["The PM starts the kick-off", "The PM approves the plan once", "The PM approves each meeting invite", "The PM approves each change to the summary", "The team names leads and agrees goals"]]
     ];
     const roles = [
-      ["Project manager (PM)", "Starts it, gives it documents, approves, answers check-ins.", "Fills in the board and Brief, sets meetings, adds the recap, checks in, chases."],
+      ["Project manager (PM)", "Starts it, gives it documents, approves, answers check-ins.", "Fills in the board and summary, sets meetings, adds the recap, checks in, chases."],
       ["Principal", "Shares client values; co-leads the meeting.", "Asks for client values once."],
       ["Discipline leads", "Answer a 5-minute ask; do their items.", "Sends each their own items and reminders."],
       ["Project leads", "Read the guidance for their role.", "Sends each lead their role text."],
@@ -534,20 +534,20 @@
     ];
     const both = [
       ["See what's open", "Deliverables", "“What's still open?”"],
-      ["Approve the Brief", "Document preview", "“Approve the Brief”"],
-      ["Share with the team", "Share button", "“Share the Brief”"],
+      ["Approve the summary", "Document preview", "“Approve the summary”"],
+      ["Share with the team", "Share button", "“Share the summary”"],
       ["Check follow-up", "Kick-off tracker", "“Who hasn't done their action items?”"],
       ["Change something", "Version history", "“Tom's pricing moves to Feb 3”"]
     ];
     const card = (h, sub, col, items) => `<div class="card" style="border-top:4px solid ${col}"><h3 style="margin-bottom:2px">${h}</h3><div class="muted" style="margin-bottom:8px">${sub}</div><ul style="margin:0;padding-left:18px;font-size:14px">${items.map(i => `<li style="margin:4px 0">${i.replace("(to be decided)", tbd)}</li>`).join("")}</ul></div>`;
     return `
       <h2>Overview</h2>
-      <div class="card" style="margin-bottom:20px;font-size:16px;border-left:4px solid var(--green-d)">An AI agent in Iris that helps plan, manage, and track the <b>internal kick-off meeting and planning</b>. It drafts the invite, a shared Brief and a follow-up list, then reminds and chases; people decide. It is not connected to the LEED tracker.<div class="muted" style="margin-top:8px;font-size:14px"><b style="color:var(--deep)">One per project:</b> each project gets its own copy of the agent, with its own documents, team, board and history. Starting a kick-off for a new project starts a new one.</div></div>
+      <div class="card" style="margin-bottom:20px;font-size:16px;border-left:4px solid var(--green-d)">An AI agent in Iris that helps plan, manage, and track the <b>internal kick-off meeting and planning</b>. It drafts the invite, a shared kick-off summary and a follow-up list, then reminds and chases; people decide. It is not connected to the LEED tracker.<div class="muted" style="margin-top:8px;font-size:14px"><b style="color:var(--deep)">One per project:</b> each project gets its own copy of the agent, with its own documents, team, board and history. Starting a kick-off for a new project starts a new one.</div></div>
       <h3>What IT builds in Phase 1</h3>
       <div class="gos">
         <button class="go" data-page="dashboard"><b>The dashboard</b><span>Where the PM sees the four kick-off deliverables, approves them and follows up.</span><em>Open mockup 2 →</em></button>
         <button class="go" data-page="iris"><b>The Project Kick-off agent in Iris</b><span>Drafts, answers questions and takes updates in chat.</span><em>Open mockup 3 →</em></button>
-        <button class="go" data-view="doc"><b>The four deliverables</b><span>Invite with agenda, Project Kick-off Brief, kick-off tracker, PM and Principal notes.</span><em>See them in the dashboard →</em></button>
+        <button class="go" data-view="doc"><b>The four deliverables</b><span>Invite with agenda, Kick-off summary, kick-off tracker, PM and Principal notes.</span><em>See them in the dashboard →</em></button>
       </div>
       <div class="grid g2" style="margin-bottom:20px;grid-template-columns:1.3fr 1fr">
         <div class="card"><h3>The kick-off, step by step</h3>
@@ -641,7 +641,7 @@
     ["Is the community wellness room used after hours?", "Dana Ortiz asks the client by Jan 22"],
     ["The client's own sustainability commitments", "client kick-off, Feb 2"]
   ]).concat(v === 1 ? [] : [["Structural-carbon reporting (SE 2050)", "Marcus Lee checks by Jan 19"]]);
-  const NEXT = [["Weekly team meeting", "Tuesdays 9:00 on Zoom, from Jan 19", "Sam Patel"], ["Client kick-off", "Tuesday, February 2, 2027", "Dana Ortiz, Sam Patel"], ["Brief update", "Start of schematic design: the agent updates the Brief; the PM approves", "Agent; Sam Patel"]];
+  const NEXT = [["Weekly team meeting", "Tuesdays 9:00 on Zoom, from Jan 19", "Sam Patel"], ["Client kick-off", "Tuesday, February 2, 2027", "Dana Ortiz, Sam Patel"], ["Summary update", "Start of schematic design: the agent updates the summary; the PM approves", "Agent; Sam Patel"]];
   const SECS = [["glance", "Project at a glance"], ["team", "Team and leads"], ["goals", "Goals"], ["targets", "Sustainability targets"], ["story", "Project story"], ["decisions", "Decisions"], ["open", "Open questions"], ["next", "Next meetings"], ["versions", "Version history"]];
   const sh = (k, i) => `<h5 id="s-${k}">${i + 1}. ${SECS[i][1]}</h5>`;
 
@@ -651,12 +651,12 @@
   }
   function versRows() {
     return VERS.map(x => `<tr><td><b>${x.v}</b></td><td style="white-space:nowrap">${x.when}</td><td>${x.what}${x.shared ? `<br><i style="color:#777">${x.shared}</i>` : ""}</td><td>${x.appr || "<b style='color:#9A6A00'>Waiting for Sam Patel</b>"}</td></tr>`).join("") +
-      `<tr><td style="color:#888">next</td><td style="color:#888">Feb 2027</td><td style="color:#888">Start of schematic design: the agent updates the Brief</td><td style="color:#888">PM approves</td></tr>`;
+      `<tr><td style="color:#888">next</td><td style="color:#888">Feb 2027</td><td style="color:#888">Start of schematic design: the agent updates the summary</td><td style="color:#888">PM approves</td></tr>`;
   }
   const DOCS = {
     brief: () => {
       const acts = ACTS(), open = acts.filter(a => a.st !== "done");
-      return `${head("Project Kick-off Brief", PROJECT + " · " + verLabel())}
+      return `${head("Kick-off summary", PROJECT + " · " + verLabel())}
         <div class="toc">${SECS.map((s, i) => `${i + 1} ${s[1]}`).join(" · ")}</div>
         ${sh("glance", 0)}
         <dl class="kv"><dt>Project</dt><dd>3-story, 85,000 sf outpatient clinic with a community wellness room</dd><dt>Client</dt><dd>Riverside Health System (fictional)</dd><dt>Location, market</dt><dd>Minneapolis, MN · Healthcare</dd><dt>Project number</dt><dd>0000-000-00 (sample)</dd>
@@ -684,7 +684,7 @@
         <table><thead><tr><th>Meeting</th><th>When</th><th>Leads it</th></tr></thead><tbody>${NEXT.map(n => `<tr><td>${n[0]}</td><td>${n[1]}</td><td>${n[2]}</td></tr>`).join("")}</tbody></table>
         ${sh("versions", 8)}
         <table><thead><tr><th>Version</th><th>When</th><th>What changed</th><th>Approved by</th></tr></thead><tbody>${versRows()}</tbody></table>
-        ${whoBox("version history; saved to the project site", "drafted v1; added the recap from Sam Patel's notes", "the team named the leads; Sam Patel approves each version")}${foot("Project Kick-off Brief · " + verLabel())}`;
+        ${whoBox("version history; saved to the project site", "drafted v1; added the recap from Sam Patel's notes", "the team named the leads; Sam Patel approves each version")}${foot("Kick-off summary · " + verLabel())}`;
     },
     notes: () => `${head("PM and Principal notes", PROJECT + " · Team growth and mentoring")}
       <div class="priv">PM and Principal only. Not shared with the team.</div>
@@ -703,7 +703,7 @@
       <ul><li>Read the proposal before the meeting</li><li>Bring one opportunity you see for this project</li><li>Can't make it? Send someone from your discipline</li></ul>
       <b>Agenda (90 minutes, from HGA's kick-off template)</b>
       <table style="font-size:13px;margin:6px 0 12px"><tbody>${TOPICS.map(([t, h, n, g]) => `<tr><td style="width:48px;color:#6B7B80">${t}</td><td style="width:42%"><b style="font-weight:600">${h}</b>${g ? ` <span class="tag" style="font-size:10.5px">Group discussion</span>` : ""}</td><td style="color:#4B5563">${n}</td></tr>`).join("")}</tbody></table>
-      <span class="attach" style="cursor:pointer" data-doc="brief"><i>W</i>Project Kick-off Brief (draft) · project site</span> <span class="muted">What we'll have on screen.</span><br><br><span class="teams" style="background:#E8EFFF;color:#0B5CFF">Join Zoom meeting</span>
+      <span class="attach" style="cursor:pointer" data-doc="brief"><i>W</i>Kick-off summary (draft) · project site</span> <span class="muted">What we'll have on screen.</span><br><br><span class="teams" style="background:#E8EFFF;color:#0B5CFF">Join Zoom meeting</span>
       <p class="muted" style="margin:12px 0 0">Sample – fictional. The agent drafted this and, once Sam Patel approved it, sent it from Outlook, Jan 4. The agent sends reminders 2 days and 1 hour before.</p></div></div>`;
   }
   function doc() {
@@ -711,7 +711,7 @@
     const body = S.doc === "invite" ? `<div class="paperzone"><div style="max-width:720px;margin:0 auto">${inviteHtml()}</div></div>` : `<div class="paperzone" id="paperzone"><div class="paper">${DOCS[S.doc]()}</div></div>`;
     const file = S.doc === "invite" ? "Outlook" : o.name + ".docx";
     return `<h2>Document preview</h2>
-      ${intro("For the team: the invite in Outlook, and the Brief and private notes in Word, filled in for the sample project.")}
+      ${intro("For the team: the invite in Outlook, and the summary and private notes in Word, filled in for the sample project.")}
       <div class="docwrap">
         <div class="card doclist" style="padding:8px">${DELIV.map(x => `<button class="${x.id === S.doc ? "on" : ""}" data-doc="${x.id}"><span>${x.n}. ${x.name}${x.lock ? " 🔒" : ""}</span><span class="dot" style="background:${x.live ? "#7FB8C6" : SDOT[x.status]}" title="${x.live ? "Live" : STATUS[x.status]}"></span></button>
           ${x.id === "brief" && S.doc === "brief" ? `<div class="secs">${SECS.map((s, i) => `<button data-sec="${s[0]}">${i + 1}. ${s[1]}</button>`).join("")}</div>` : ""}`).join("")}</div>
@@ -724,17 +724,17 @@
       </div>`;
   }
 
-  // ---------- At the meeting: the Brief on screen ----------
+  // ---------- At the meeting: the summary on screen ----------
   function meeting() {
     const v = S.mver;
     const vs = [[1, "v1 · as shown Jan 12"], [2, "v2 · after the meeting"]];
     return `<div class="noprez"><div class="row" style="margin-bottom:6px"><h2>At the meeting</h2><span class="spacer"></span>
         <div class="vswitch" style="background:var(--mist)">${vs.map(([n, l]) => `<button data-mver="${n}" style="${v === n ? "background:var(--deep);color:#fff" : "color:var(--deep)"}">${l}</button>`).join("")}</div>
         <button class="btn ghost" data-doc="brief">Open as Word</button><button class="btn" data-act="present">Present full screen</button></div>
-      ${intro("For the PM and Principal: the same Brief, laid out for the screen in the room and on Zoom.")}</div>
+      ${intro("For the PM and Principal: the same summary, laid out for the screen in the room and on Zoom.")}</div>
       ${S.present ? `<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn small ghost" data-act="present">Exit full screen</button></div>` : ""}
       <div class="stage">
-        <div class="hero"><small>Project Kick-off Brief · ${v === 1 ? "v1 · internal kick-off, Tuesday, January 12, 2027" : "v2 · " + verLabel().replace(/^v2( draft)? · /, "")} · Sample project – fictional</small><h1>Riverside Health Pavilion</h1><p>3-story, 85,000 sf outpatient clinic with a community wellness room · Minneapolis · Riverside Health System</p></div>
+        <div class="hero"><small>Kick-off summary · ${v === 1 ? "v1 · internal kick-off, Tuesday, January 12, 2027" : "v2 · " + verLabel().replace(/^v2( draft)? · /, "")} · Sample project – fictional</small><h1>Riverside Health Pavilion</h1><p>3-story, 85,000 sf outpatient clinic with a community wellness room · Minneapolis · Riverside Health System</p></div>
         <div class="sbody">
           <div><h4>What the client told us</h4><div class="values">${CLIENT_GOALS.map(g => `<div>${g}</div>`).join("")}</div></div>
           <div><h4>Sustainability targets · to confirm with the client</h4><div class="targets">${targets(v).map(t => `<div>${t[0]}<span>${t[1]}</span></div>`).join("")}</div></div>
@@ -771,7 +771,7 @@
       </tbody></table></div>`;
   }
 
-  // ---------- Version history (the Brief's) ----------
+  // ---------- Version history (the summary's) ----------
   function versions() {
     const card = c => `<div class="card chg ${c.st !== "pending" ? "done" : ""}">
       <div class="row"><b style="color:var(--deep);font-size:16px">${c.title}</b>${c.held ? `<span class="tag lock">Waiting for the PM</span>` : ""}${c.tmpl ? `<span class="ph tbd">Suggestion</span>` : ""}<span class="spacer"></span>${c.st === "pending" ? `<button class="btn small ghost" data-rejectc="${c.id}">Send back</button><button class="btn small green" data-approvec="${c.id}">${c.tmpl ? "Send to HGA Sustainability" : "Approve"}</button>` : `<span class="pill ${c.st === "approved" ? "st-approved" : "st-none"}">${c.st === "approved" ? (c.tmpl ? "Sent for decision" : "Approved") : "Sent back"}</span>`}</div>
@@ -780,18 +780,18 @@
     const v2 = CHANGES.filter(c => c.brief), other = CHANGES.filter(c => !c.brief && !c.tmpl), tm = CHANGES.filter(c => c.tmpl);
     const pv2 = v2.filter(c => c.st === "pending").length;
     return `<h2>Version history</h2>
-      ${intro("For the PM: each change to the Brief as a before and after. The PM approves it; changes from others wait for the PM.")}
+      ${intro("For the PM: each change to the summary as a before and after. The PM approves it; changes from others wait for the PM.")}
       ${pending() ? "" : `<div class="banner ok">All changes handled.</div>`}
       ${v2.length ? `<div class="row" style="margin-top:6px"><h3 style="margin:0">v2: recap from the kick-off</h3><span class="spacer"></span>${pv2 ? `<button class="btn small green" data-act="approveallc">Approve all ${pv2}</button>` : ""}</div>${v2.map(card).join("")}` : ""}
       ${other.length ? `<h3 style="margin-top:18px">Updates since</h3>${other.map(card).join("")}` : ""}
       ${tm.length ? `<h3 style="margin-top:18px">Template suggestion</h3><p class="muted" style="margin-top:-6px">For HGA's shared kick-off template. HGA Sustainability decides.</p>${tm.map(card).join("")}` : ""}
-      <h3 style="margin-top:22px">All versions of the Brief</h3>
+      <h3 style="margin-top:22px">All versions of the summary</h3>
       <div class="card" style="padding:0 16px"><table><thead><tr><th>Version</th><th>When</th><th>What changed</th><th>Approved by</th></tr></thead><tbody>${versRows()}</tbody></table></div>`;
   }
 
   // ---------- Iris ----------
   const AGENT = {1: "Project Kick-off", 2: "Holistic Design Guide Agent"};
-  const SUGG = ["Draft the invite with agenda", "Set up the weekly team meeting", "Add the recap to the Brief", "Share the Brief", "What did we decide about all-electric?", "Who hasn't done their action items?", "Tom's pricing moves to Feb 3", "Who is the Story Champion?", "What's HGA's required LEED level for healthcare?"];
+  const SUGG = ["Draft the invite with agenda", "Set up the weekly team meeting", "Add the recap to the summary", "Share the summary", "What did we decide about all-electric?", "Who hasn't done their action items?", "Tom's pricing moves to Feb 3", "Who is the Story Champion?", "What's HGA's required LEED level for healthcare?"];
   function iris() {
     return `${mockLabel("The agent in Iris", "Talking to the Project Kick-off agent in Iris, HGA's AI tool. The chat is scripted: try the suggestions.")}
       <div class="annot"><b>Where the chat lives</b><div class="vswitch">${[1, 2].map(n => `<button data-phase="${n}" style="${S.phase === n ? "background:var(--deep);color:#fff" : "color:var(--deep)"}">Phase ${n}: ${n === 1 ? "own agent" : "through the Holistic Design Guide Agent"}</button>`).join("")}</div><span>Switch phases to see the Phase 2 front door.</span></div>
@@ -800,7 +800,7 @@
   const route = () => S.phase === 2 ? "Holistic Design Guide Agent → <b>Project Kick-off</b> · " : "";
   function renderChat() {
     const c = document.getElementById("chat"); if (!c) return;
-    if (!S.chat.length) S.chat.push({ai: true, html: `${S.phase === 2 ? `<div class="tool">Holistic Design Guide Agent handed this to <b>Project Kick-off</b></div>` : ""}Morning, Sam. I added the recap from yesterday's kick-off to the <b>Brief</b> (v2 draft); it's waiting for you. ${overdue().length} tracker items are overdue; reminders are going out on the plan you approved.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the Brief</button><button class="btn small ghost" data-view="versions">See what changed</button></div>`});
+    if (!S.chat.length) S.chat.push({ai: true, html: `${S.phase === 2 ? `<div class="tool">Holistic Design Guide Agent handed this to <b>Project Kick-off</b></div>` : ""}Morning, Sam. I added the recap from yesterday's kick-off to the <b>kick-off summary</b> (v2 draft); it's waiting for you. ${overdue().length} tracker items are overdue; reminders are going out on the plan you approved.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the summary</button><button class="btn small ghost" data-view="versions">See what changed</button></div>`});
     c.innerHTML = `<div class="msgs" id="msgs">${S.chat.map(m => `<div class="bub ${m.ai ? "ai" : "me"}">${m.html}</div>`).join("")}</div>
       <div class="sugg">${SUGG.map(s => `<button data-ask="${esc(s)}">${esc(s)}</button>`).join("")}</div>
       <form class="chatin" id="chatform"><input id="chatq" placeholder="Message ${AGENT[S.phase]}…" aria-label="Message Iris"><button class="btn">Send</button></form>`;
@@ -809,29 +809,29 @@
   function answer(q) {
     const ql = q.toLowerCase(), t = n => `<div class="tool">${route()}Ran <b>${n}</b></div>`;
     const b = D("brief");
-    if (/weekly|set up.*meeting|book|schedule/.test(ql)) return t("draft_invite") + `Here's the invite. I found a time that works for everyone; say send and I'll send it from Outlook:<div class="olmail"><div class="bar">Draft · Outlook invite</div><div class="hd"><b>Riverside Health Pavilion (sample): weekly team meeting</b><br>Tuesdays 9:00–9:45 from Jan 19 · Zoom · To: the project team</div><div class="bd">Standing agenda: open tracker items, decisions needed, next deadlines.</div></div>Once it's sent, I'll add it to the Brief's Next meetings.<div class="acts"><button class="btn small ghost" data-act="copyinvite">Send invite</button></div>`;
+    if (/weekly|set up.*meeting|book|schedule/.test(ql)) return t("draft_invite") + `Here's the invite. I found a time that works for everyone; say send and I'll send it from Outlook:<div class="olmail"><div class="bar">Draft · Outlook invite</div><div class="hd"><b>Riverside Health Pavilion (sample): weekly team meeting</b><br>Tuesdays 9:00–9:45 from Jan 19 · Zoom · To: the project team</div><div class="bd">Standing agenda: open tracker items, decisions needed, next deadlines.</div></div>Once it's sent, I'll add it to the summary's Next meetings.<div class="acts"><button class="btn small ghost" data-act="copyinvite">Send invite</button></div>`;
     if (/invite|agenda/.test(ql)) {
       const o = D("invite");
-      return t("draft_invite_with_agenda") + `${o.status === "shared" ? "I sent the kick-off invite from Outlook on Jan 4, after you approved it." : "The invite is ready for you to approve; then I'll send it from Outlook."} It has the agenda from HGA's kick-off template, filled in from the proposal and your answers.<ul><li>Budget and fee topics are marked internal only</li><li>It links to the Brief draft, which goes on screen</li><li>I suggested a short <b>Project story</b> topic; it isn't in the template</li></ul><div class="acts"><button class="btn small ghost" data-doc="invite">Open the invite</button></div><div class="src">Source: HGA kick-off template; HGA's design guide, p. 4</div>`;
+      return t("draft_invite_with_agenda") + `${o.status === "shared" ? "I sent the kick-off invite from Outlook on Jan 4, after you approved it." : "The invite is ready for you to approve; then I'll send it from Outlook."} It has the agenda from HGA's kick-off template, filled in from the proposal and your answers.<ul><li>Budget and fee topics are marked internal only</li><li>It links to the summary draft, which goes on screen</li><li>I suggested a short <b>Project story</b> topic; it isn't in the template</li></ul><div class="acts"><button class="btn small ghost" data-doc="invite">Open the invite</button></div><div class="src">Source: HGA kick-off template; HGA's design guide, p. 4</div>`;
     }
     if (/share|send/.test(ql)) {
-      if (b.status === "shared") return t("get_brief_status") + `The Brief (v2) is already shared with the team.<div class="acts"><button class="btn small ghost" data-view="versions">Open version history</button></div>`;
+      if (b.status === "shared") return t("get_brief_status") + `The summary (v2) is already shared with the team.<div class="acts"><button class="btn small ghost" data-view="versions">Open version history</button></div>`;
       return t("prepare_share") + `This goes out when you click. ${b.status !== "approved" ? "v2 still needs your review, so this button approves and shares in one step." : ""}
-        <div class="olmail"><div class="bar">Outlook · New message</div><div class="hd"><b>Riverside Health Pavilion (sample): Kick-off Brief, updated</b><br>To: the project team · From: Sam Patel</div>
-        <div class="bd">Thanks for yesterday. The Brief now has the recap. Your action items are in the Kick-off tracker, and you'll get a reminder before anything is due.<br><br><span class="attach"><i>W</i>Project Kick-off Brief (v2) · project site</span></div></div>
+        <div class="olmail"><div class="bar">Outlook · New message</div><div class="hd"><b>Riverside Health Pavilion (sample): kick-off summary, updated</b><br>To: the project team · From: Sam Patel</div>
+        <div class="bd">Thanks for yesterday. The summary now has the recap. Your action items are in the Kick-off tracker, and you'll get a reminder before anything is due.<br><br><span class="attach"><i>W</i>Kick-off summary (v2) · project site</span></div></div>
         <div class="acts"><button class="btn small green" data-share="brief" data-fromchat="1">${b.status === "approved" ? "Share" : "Approve and share"}</button><button class="btn small ghost" data-doc="brief">Read it first</button></div>`;
     }
     if (/approve/.test(ql) && /brief|recap/.test(ql)) {
       if (briefWaiting()) setStatus("brief", "approved", "Sam Patel");
-      return t("approve_brief") + `v2 is approved. Say “Share the Brief” when you're ready.`;
+      return t("approve_brief") + `v2 is approved. Say “Share the summary” when you're ready.`;
     }
     if (/recap/.test(ql)) {
-      if (!briefWaiting()) return t("get_brief_status") + `The recap is already in the Brief (v2), ${b.status === "shared" ? "approved and shared" : "approved, not yet shared"}.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the Brief</button></div>`;
-      return t("add_recap_to_brief") + `Done from your notes; it's v2 of the Brief, waiting for you. (If Zoom's AI meeting notes are connected, I'd draft it from those instead.)<ul><li><b>Leads:</b> five named</li><li><b>Goals:</b> all-electric as the base concept; daylight in every exam room</li><li><b>Decisions:</b> 6; client kick-off Feb 2</li></ul>New action items are in the tracker.<div class="acts"><button class="btn small green" data-approve="brief" data-fromchat="1">Approve v2</button><button class="btn small ghost" data-view="versions">See the before and after</button></div>`;
+      if (!briefWaiting()) return t("get_brief_status") + `The recap is already in the summary (v2), ${b.status === "shared" ? "approved and shared" : "approved, not yet shared"}.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the summary</button></div>`;
+      return t("add_recap_to_brief") + `Done from your notes; it's v2 of the summary, waiting for you. (If Zoom's AI meeting notes are connected, I'd draft it from those instead.)<ul><li><b>Leads:</b> five named</li><li><b>Goals:</b> all-electric as the base concept; daylight in every exam room</li><li><b>Decisions:</b> 6; client kick-off Feb 2</li></ul>New action items are in the tracker.<div class="acts"><button class="btn small green" data-approve="brief" data-fromchat="1">Approve v2</button><button class="btn small ghost" data-view="versions">See the before and after</button></div>`;
     }
     if (/electric/.test(ql)) {
       const a = ITEMS.find(x => x.id === "a8"), d = ITEMS.find(x => x.id === "d1");
-      return t("search_kickoff_tracker") + `On Jan 12 the team agreed to <b>carry all-electric into schematic design as the base concept</b>, to confirm after. Tom Becker is pricing it, due ${fmt(a.due)}. Status: ${d.dst.toLowerCase()}.<div class="acts"><button class="btn small ghost" data-view="tracker">Open the tracker</button></div><div class="src">Kick-off tracker; the Brief, section 6</div>`;
+      return t("search_kickoff_tracker") + `On Jan 12 the team agreed to <b>carry all-electric into schematic design as the base concept</b>, to confirm after. Tom Becker is pricing it, due ${fmt(a.due)}. Status: ${d.dst.toLowerCase()}.<div class="acts"><button class="btn small ghost" data-view="tracker">Open the tracker</button></div><div class="src">Kick-off tracker; the summary, section 6</div>`;
     }
     if (/action item|hasn.t|behind|overdue|who.*done/.test(ql)) {
       const od = overdue();
@@ -839,14 +839,14 @@
     }
     if (/tom|feb 3|moves|slip|push/.test(ql)) {
       const c = CHANGES.find(x => x.id === "c4");
-      return t("draft_brief_change") + (c.st === "pending" ? `Tom sent this in Teams this morning; I held it for you.<div class="diff" style="color:#1F2A30"><div class="del">Pricing for all-electric option: Jan 29</div><div class="add">Pricing for all-electric option: Feb 3 (needs utility rate data)</div></div>Approving updates the Brief and the tracker; reminders move with it.<div class="acts"><button class="btn small green" data-approvec="c4" data-fromchat="1">Approve</button></div>` : `That change is already ${c.st === "approved" ? "applied" : "sent back"}.`);
+      return t("draft_brief_change") + (c.st === "pending" ? `Tom sent this in Teams this morning; I held it for you.<div class="diff" style="color:#1F2A30"><div class="del">Pricing for all-electric option: Jan 29</div><div class="add">Pricing for all-electric option: Feb 3 (needs utility rate data)</div></div>Approving updates the summary and the tracker; reminders move with it.<div class="acts"><button class="btn small green" data-approvec="c4" data-fromchat="1">Approve</button></div>` : `That change is already ${c.st === "approved" ? "applied" : "sent back"}.`);
     }
-    if (/story champion/.test(ql)) return t("get_guide_step") + `<b>Priya Shah</b>. HGA's design guide (p. 4) says the Story Champion pushes for recording the project's story as it goes, works with marketing at regular points, and captures project metrics. Aisha Brown sets their check-in schedule by Jan 29.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the Brief</button></div><div class="src">Source: Field Guide to Holistic Design, p. 4</div>`;
+    if (/story champion/.test(ql)) return t("get_guide_step") + `<b>Priya Shah</b>. HGA's design guide (p. 4) says the Story Champion pushes for recording the project's story as it goes, works with marketing at regular points, and captures project metrics. Aisha Brown sets their check-in schedule by Jan 29.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the summary</button></div><div class="src">Source: Field Guide to Holistic Design, p. 4</div>`;
     if (/leed level|required leed|policy|required/.test(ql)) return t("get_guide_step") + `HGA's design guide doesn't set a required LEED level. It asks for <b>at least one sustainability goal on every project</b>, and AIA 2030 and SE 2050 reporting for projects that qualify. For anything more, check with HGA Sustainability.<div class="src">Source: Field Guide to Holistic Design, p. 4</div>`;
-    if (/screen|meeting|present/.test(ql)) return t("open_brief") + `The Brief is what goes on screen; there's nothing separate to prepare.<div class="acts"><button class="btn small ghost" data-view="meeting">Open the meeting screen</button></div>`;
-    if (/brief/.test(ql)) return t("open_brief") + `Here's the Brief, ${verLabel()}.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the Brief</button></div>`;
+    if (/screen|meeting|present/.test(ql)) return t("open_brief") + `The summary is what goes on screen; there's nothing separate to prepare.<div class="acts"><button class="btn small ghost" data-view="meeting">Open the meeting screen</button></div>`;
+    if (/brief/.test(ql)) return t("open_brief") + `Here's the summary, ${verLabel()}.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the summary</button></div>`;
     if (/open|still|left|status/.test(ql)) return t("get_kickoff_status") + `Waiting on you: ${DELIV.filter(o => o.status === "review" || o.status === "drafted").map(o => o.name).join(", ") || "nothing"}. Open questions: ${openQs(2).map(q => q[0].toLowerCase()).join("; ")}.<div class="acts"><button class="btn small ghost" data-view="deliverables">Open deliverables</button></div>`;
-    return t("search_kickoff_record") + `I can draft an invite, update the Brief, look up a decision, list who owes what, or answer from HGA's design guide. Try a suggestion below.`;
+    return t("search_kickoff_record") + `I can draft an invite, update the summary, look up a decision, list who owes what, or answer from HGA's design guide. Try a suggestion below.`;
   }
   function ask(q) { S.page = "iris"; S.chat.push({ai: false, html: esc(q)}); S.chat.push({ai: true, html: answer(q)}); render(); }
 
@@ -888,7 +888,7 @@
     if (ds.filter) { S.filter = ds.filter; render(); return; }
     if (ds.approve) {
       setStatus(ds.approve, "approved", "Sam Patel"); toast(`${D(ds.approve).name} approved`);
-      if (ds.fromchat) S.chat.push({ai: true, html: `<div class="done-note">Approved. Say “Share the Brief” when you're ready.</div>`});
+      if (ds.fromchat) S.chat.push({ai: true, html: `<div class="done-note">Approved. Say “Share the summary” when you're ready.</div>`});
       render(); return;
     }
     if (ds.sendback) { setStatus(ds.sendback, "drafted", "Sam Patel"); toast(`Sent back to the agent with your note; it redrafts`); render(); return; }
@@ -899,13 +899,13 @@
       if (ds.fromchat) S.chat.push({ai: true, html: `<div class="done-note">Shared with the team at ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}. Recorded in the version history.</div>`});
       render(); return;
     }
-    if (ds.approvec) { applyChange(ds.approvec, true); toast(ds.approvec === "c5" ? "Sent to HGA Sustainability for a decision" : "Change approved; the Brief is updated"); if (ds.fromchat) S.chat.push({ai: true, html: `<div class="done-note">Applied. Tom's item is now due Feb 3 in the Brief and the tracker.</div>`}); render(); return; }
+    if (ds.approvec) { applyChange(ds.approvec, true); toast(ds.approvec === "c5" ? "Sent to HGA Sustainability for a decision" : "Change approved; the summary is updated"); if (ds.fromchat) S.chat.push({ai: true, html: `<div class="done-note">Applied. Tom's item is now due Feb 3 in the summary and the tracker.</div>`}); render(); return; }
     if (ds.rejectc) { applyChange(ds.rejectc, false); toast("Sent back; the agent asks for the correction"); render(); return; }
     if (ds.doneitem) { const a = ITEMS.find(x => x.id === ds.doneitem); a.st = "done"; toast("Marked done; reminders stop for this item"); render(); return; }
     switch (ds.act) {
       case "present": S.present = !S.present; render(); break;
       case "pause": S.paused = !S.paused; toast(S.paused ? "Reminders paused for this project" : "Reminders resumed"); render(); break;
-      case "approveallc": CHANGES.filter(c => c.st === "pending" && c.brief).forEach(c => applyChange(c.id, true)); toast("Changes approved; the Brief's v2 is approved"); render(); break;
+      case "approveallc": CHANGES.filter(c => c.st === "pending" && c.brief).forEach(c => applyChange(c.id, true)); toast("Changes approved; the summary's v2 is approved"); render(); break;
       case "copyinvite": toast("Meeting invite sent from Outlook (simulated)"); break;
     }
   });
