@@ -295,12 +295,12 @@
   body.presenting .frame { border: 0; border-radius: 0; box-shadow: none; }
   body.presenting .frame .app { height: 100vh; }
 </style>
-<link rel="stylesheet" href="collab.css?v=202612172336">
+<link rel="stylesheet" href="collab.css?v=202612180919">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=202612172336"></script>
-<script src="files.js?v=202612172336"></script>
-<script src="collab.js?v=202612172336"></script>
-<script src="edit.js?v=202612172336"></script>
+<script src="config.js?v=202612180919"></script>
+<script src="files.js?v=202612180919"></script>
+<script src="collab.js?v=202612180919"></script>
+<script src="edit.js?v=202612180919"></script>
 </head>
 <body>
 <div id="site"></div>
@@ -341,8 +341,8 @@
 
   // The four deliverables
   const DELIV = [
-    {id: "invite", n: 1, name: "Invite with agenda", sub: "Drafted by the agent, ready to paste into Outlook. The PM sets the meeting and sends it.", to: "All attendees", when: "Before the meeting", status: "shared", upd: "Sent by Sam Patel from Outlook, Jan 4",
-      who: ["reminders 2 days and 1 hour before", "drafts the agenda from HGA's kick-off template", "the PM sets the meeting and sends it"]},
+    {id: "invite", n: 1, name: "Invite with agenda", sub: "Drafted by the agent from HGA's kick-off template. Once the PM approves it, the agent finds a time in Outlook and sends it.", to: "All attendees", when: "Before the meeting", status: "shared", upd: "Sent by the agent from Outlook, Jan 4 · approved by Sam Patel",
+      who: ["finds a time in Outlook, sends the invite, reminds 2 days and 1 hour before", "drafts the agenda from HGA's kick-off template", "the PM approves the invite"]},
     {id: "brief", n: 2, name: "Project Kick-off Brief", sub: "One living document: drafted before the meeting, shown at it, recap added after.", to: "Team", when: "Before, at, after, later", status: "review", upd: "v2 draft · Jan 12, 3:10 pm · recap added",
       who: ["keeps versions; saves to the project site", "drafts it and adds the recap", "the PM approves each version"]},
     {id: "tracker", n: 3, name: "Kick-off tracker", sub: "Action items and decisions in one list, each with an owner.", to: "Team; each owner gets their own items", when: "After, kept current", status: "shared", upd: "Live on the project site · updated Jan 13, 8:00 am", live: true,
@@ -489,19 +489,19 @@
     {n: 0.5, name: "See what Iris can do", col: "#8FA3A8", where: "Before building anything custom.",
       items: ["See how much we can build on Iris on our own"]},
     {n: 1, name: "First version", col: "var(--green-d)", where: "Its own agent in Iris, called Project Kick-off.",
-      items: ["Starts on its own for each new project", "Drafts the invite, Brief and private notes", "Adds the recap; keeps the tracker", "Reminds and chases", "Dashboard, Iris, or both"]},
+      items: ["The PM starts it by talking to the agent", "Fills in the Miro board, the Brief and the tracker", "Sets the kick-off meeting in Outlook", "Adds the recap; keeps the tracker", "Emails the PM to check in on progress", "Reminds and chases", "Dashboard, Iris, or both"]},
     {n: 2, name: "Behind a front door", col: "var(--blue)", where: "Reached through the Holistic Design Guide Agent.",
-      items: ["Hand-offs to the design-workshop and client-goals agents (to be decided)", "Team whiteboard in Miro (to be decided)"]},
+      items: ["Hand-offs to the design-workshop and client-goals agents (to be decided)"]},
     {n: 3, name: "Later", col: "#7A68A0", where: "To be decided.",
-      items: ["Capturing decisions live", "Other design-guide steps"]}
+      items: ["Starts on its own when a new project appears in HGA's Data Warehouse", "Capturing decisions live", "Other design-guide steps"]}
   ];
   const STEPS = [
-    ["It starts on its own.", "When a new project appears in HGA's Data Warehouse, the agent pulls the facts it can and pings the PM. A PM can also start it by hand.", "No one has to remember to start it."],
-    ["The PM approves the plan once.", "Agenda, attendees, reminders and follow-up rules.", "Routine reminders then run without more clicks."],
-    ["Prep.", "The PM answers questions or drops in notes and files; the Principal and disciplines answer short asks. The agent drafts the invite and the Brief.", "Nobody writes from scratch."],
-    ["The PM sets the meeting.", "The agent pings the PM with the invite ready to paste into Outlook. The PM sends it; the agent reminds attendees.", "People control calendars; the agent saves the typing."],
-    ["The meeting.", "The PM and Principal lead it, in the room and on Zoom, with the Brief on screen.", "One document; nothing extra to prepare."],
-    ["The recap.", "If Zoom's AI meeting notes are connected, the agent drafts the recap from them; otherwise the PM pastes or uploads the notes. The PM approves and shares.", "Decisions are written down the same day."],
+    ["The PM starts it by talking to the agent.", "In Iris, the PM tells the agent about the new project and drops in what they have: the proposal, RFP, interview notes, team list. This starts the project's own copy of the agent. It pulls what it can from HGA's Data Warehouse and asks only for what's missing. In Phase 3 it starts on its own when a new project appears there.", "One conversation to start; nobody fills in forms."],
+    ["The agent prepares the kick-off.", "From what the PM gave it, the agent fills in the team's Miro board, the Brief and the kick-off tracker, and drafts the invite with agenda. The PM and Principal check it and approve once.", "The team arrives to a board that's mostly filled in."],
+    ["The agent sets the meeting.", "Once the PM approves the invite, the agent finds a time in Outlook, sends it with the agenda and reminds attendees.", "Nobody has to chase calendars."],
+    ["The meeting.", "The PM and Principal lead it, in the room and on Zoom. The team fills in the gaps together on the Miro board: leads, goals and how they'll work.", "Decisions are made together."],
+    ["The recap.", "The agent reads the board and the meeting notes (Zoom's AI notes if connected, or notes the PM pastes in), then updates the Brief and the tracker with leads, goals, decisions and action items. The PM approves and shares.", "Everything is written down the same day."],
+    ["Check-ins over time.", "The agent emails the PM on a set schedule with a few short questions about progress. The PM replies by email, or drops in updates and documents in Iris any time. The agent updates the Brief and the tracker from the answers.", "Progress stays current without anyone opening the tool."],
     ["Follow-up.", "The agent reminds owners and chases overdue items. Anyone can drop in with an update or question.", "Action items don't get lost."]
   ];
   const GLOSS = [
@@ -521,16 +521,16 @@
   ];
   function how() {
     const split = [
-      ["Runs automatically", "Ordinary software rules", "var(--teal)", ["Starts a kick-off for each new project", "Reminds attendees 2 days and 1 hour before the meeting", "Chases overdue items twice, then copies the PM", "One message per person per day at most; stops when answered; pause per project", "Saves files to SharePoint; keeps the Brief's versions"]],
-      ["The AI agent does", "Reading and writing", "var(--deep)", ["Asks questions, or reads notes and files dropped in", "Drafts the invite, the Brief and the private notes", "Pings the PM when a meeting needs setting, invite ready to paste into Outlook", "Turns notes and updates into changes to the Brief and tracker", "Answers questions, naming its source; says when it doesn't know"]],
-      ["People decide", "One click each", "var(--green-d)", ["The PM approves the plan once", "The PM sets each meeting in Outlook", "The PM approves each change to the Brief", "The team names leads and agrees goals"]]
+      ["Runs automatically", "Ordinary software rules", "var(--teal)", ["Finds a time and sends meeting invites in Outlook", "Sends the PM's check-in email on a set schedule", "Reminds attendees 2 days and 1 hour before the meeting", "Chases overdue items twice, then copies the PM", "One message per person per day at most; stops when answered; pause per project", "Saves files to SharePoint; keeps the Brief's versions"]],
+      ["The AI agent does", "Reading and writing", "var(--deep)", ["Asks questions, or reads notes and files dropped in", "Fills in the team's Miro board", "Drafts the invite, the Brief and the private notes", "Emails the PM short check-in questions and reads the replies", "Drafts each meeting invite and agenda for the PM to approve", "Turns notes and updates into changes to the Brief and tracker", "Answers questions, naming its source; says when it doesn't know"]],
+      ["People decide", "One click each", "var(--green-d)", ["The PM starts the kick-off", "The PM approves the plan once", "The PM approves each meeting invite", "The PM approves each change to the Brief", "The team names leads and agrees goals"]]
     ];
     const roles = [
-      ["Project manager (PM)", "Approves, adds notes, sets meetings.", "Drafts, pings, adds the recap, chases."],
+      ["Project manager (PM)", "Starts it, gives it documents, approves, answers check-ins.", "Fills in the board and Brief, sets meetings, adds the recap, checks in, chases."],
       ["Principal", "Shares client values; co-leads the meeting.", "Asks for client values once."],
       ["Discipline leads", "Answer a 5-minute ask; do their items.", "Sends each their own items and reminders."],
       ["Project leads", "Read the guidance for their role.", "Sends each lead their role text."],
-      ["Marketing coordinator", "Plans check-ins with the Story Champion.", "Suggests dates; reminds them to set the meeting."]
+      ["Marketing coordinator", "Plans check-ins with the Story Champion.", "Sets the check-in meetings in Outlook."]
     ];
     const both = [
       ["See what's open", "Deliverables", "“What's still open?”"],
@@ -541,9 +541,8 @@
     ];
     const card = (h, sub, col, items) => `<div class="card" style="border-top:4px solid ${col}"><h3 style="margin-bottom:2px">${h}</h3><div class="muted" style="margin-bottom:8px">${sub}</div><ul style="margin:0;padding-left:18px;font-size:14px">${items.map(i => `<li style="margin:4px 0">${i.replace("(to be decided)", tbd)}</li>`).join("")}</ul></div>`;
     return `
-      <h2>What we're building</h2>
-      ${intro("For the IT team building the tool: what it is, who uses it, and the steps.")}
-      <div class="card" style="margin-bottom:20px;font-size:16px;border-left:4px solid var(--green-d)">An AI agent in Iris that runs a project team's first meeting, the <b>internal kick-off</b>. It drafts the invite, a shared Brief and a follow-up list, then reminds and chases; people decide. It is not connected to the LEED tracker.</div>
+      <h2>Overview</h2>
+      <div class="card" style="margin-bottom:20px;font-size:16px;border-left:4px solid var(--green-d)">An AI agent in Iris that helps plan, manage, and track the <b>internal kick-off meeting and planning</b>. It drafts the invite, a shared Brief and a follow-up list, then reminds and chases; people decide. It is not connected to the LEED tracker.<div class="muted" style="margin-top:8px;font-size:14px"><b style="color:var(--deep)">One per project:</b> each project gets its own copy of the agent, with its own documents, team, board and history. Starting a kick-off for a new project starts a new one.</div></div>
       <h3>What IT builds in Phase 1</h3>
       <div class="gos">
         <button class="go" data-page="dashboard"><b>The dashboard</b><span>Where the PM sees the four kick-off deliverables, approves them and follows up.</span><em>Open mockup 2 →</em></button>
@@ -579,7 +578,7 @@
     if (!inDoc) b.push(o.id === "tracker" ? `<button class="btn small ghost" data-view="tracker">Open the tracker</button>` : `<button class="btn small ghost" data-doc="${o.id}">Preview</button>`);
     if (o.id === "brief" && !inDoc) b.push(`<button class="btn small ghost" data-view="versions">Version history</button>`);
     if (o.status === "drafted" || o.status === "review") b.push(`<button class="btn small ghost" data-sendback="${o.id}">Send back</button>`, `<button class="btn small green" data-approve="${o.id}">Approve</button>`);
-    if (o.status === "approved") b.push(`<button class="btn small" data-share="${o.id}">${o.id === "invite" ? "Copy for Outlook" : o.lock ? "Share with PM + Principal" : "Share"}</button>`);
+    if (o.status === "approved") b.push(`<button class="btn small" data-share="${o.id}">${o.id === "invite" ? "Send invite" : o.lock ? "Share with PM + Principal" : "Share"}</button>`);
     return b.join("");
   }
   function lifecycle() {
@@ -705,7 +704,7 @@
       <b>Agenda (90 minutes, from HGA's kick-off template)</b>
       <table style="font-size:13px;margin:6px 0 12px"><tbody>${TOPICS.map(([t, h, n, g]) => `<tr><td style="width:48px;color:#6B7B80">${t}</td><td style="width:42%"><b style="font-weight:600">${h}</b>${g ? ` <span class="tag" style="font-size:10.5px">Group discussion</span>` : ""}</td><td style="color:#4B5563">${n}</td></tr>`).join("")}</tbody></table>
       <span class="attach" style="cursor:pointer" data-doc="brief"><i>W</i>Project Kick-off Brief (draft) · project site</span> <span class="muted">What we'll have on screen.</span><br><br><span class="teams" style="background:#E8EFFF;color:#0B5CFF">Join Zoom meeting</span>
-      <p class="muted" style="margin:12px 0 0">Sample – fictional. The agent drafted this; Sam Patel set the meeting and sent it from Outlook, Jan 4. The agent sends reminders 2 days and 1 hour before.</p></div></div>`;
+      <p class="muted" style="margin:12px 0 0">Sample – fictional. The agent drafted this and, once Sam Patel approved it, sent it from Outlook, Jan 4. The agent sends reminders 2 days and 1 hour before.</p></div></div>`;
   }
   function doc() {
     const o = D(S.doc);
@@ -810,10 +809,10 @@
   function answer(q) {
     const ql = q.toLowerCase(), t = n => `<div class="tool">${route()}Ran <b>${n}</b></div>`;
     const b = D("brief");
-    if (/weekly|set up.*meeting|book|schedule/.test(ql)) return t("draft_invite") + `I can't set meetings, but here's the invite, ready to paste into Outlook:<div class="olmail"><div class="bar">Draft · copy into Outlook</div><div class="hd"><b>Riverside Health Pavilion (sample): weekly team meeting</b><br>Tuesdays 9:00–9:45 from Jan 19 · Zoom · To: the project team</div><div class="bd">Standing agenda: open tracker items, decisions needed, next deadlines.</div></div>Once you send it, I'll add it to the Brief's Next meetings.<div class="acts"><button class="btn small ghost" data-act="copyinvite">Copy for Outlook</button></div>`;
+    if (/weekly|set up.*meeting|book|schedule/.test(ql)) return t("draft_invite") + `Here's the invite. I found a time that works for everyone; say send and I'll send it from Outlook:<div class="olmail"><div class="bar">Draft · Outlook invite</div><div class="hd"><b>Riverside Health Pavilion (sample): weekly team meeting</b><br>Tuesdays 9:00–9:45 from Jan 19 · Zoom · To: the project team</div><div class="bd">Standing agenda: open tracker items, decisions needed, next deadlines.</div></div>Once it's sent, I'll add it to the Brief's Next meetings.<div class="acts"><button class="btn small ghost" data-act="copyinvite">Send invite</button></div>`;
     if (/invite|agenda/.test(ql)) {
       const o = D("invite");
-      return t("draft_invite_with_agenda") + `${o.status === "shared" ? "You sent the kick-off invite from Outlook on Jan 4." : "The invite is ready to paste into Outlook."} It has the agenda from HGA's kick-off template, filled in from the proposal and your answers.<ul><li>Budget and fee topics are marked internal only</li><li>It links to the Brief draft, which goes on screen</li><li>I suggested a short <b>Project story</b> topic; it isn't in the template</li></ul><div class="acts"><button class="btn small ghost" data-doc="invite">Open the invite</button></div><div class="src">Source: HGA kick-off template; HGA's design guide, p. 4</div>`;
+      return t("draft_invite_with_agenda") + `${o.status === "shared" ? "I sent the kick-off invite from Outlook on Jan 4, after you approved it." : "The invite is ready for you to approve; then I'll send it from Outlook."} It has the agenda from HGA's kick-off template, filled in from the proposal and your answers.<ul><li>Budget and fee topics are marked internal only</li><li>It links to the Brief draft, which goes on screen</li><li>I suggested a short <b>Project story</b> topic; it isn't in the template</li></ul><div class="acts"><button class="btn small ghost" data-doc="invite">Open the invite</button></div><div class="src">Source: HGA kick-off template; HGA's design guide, p. 4</div>`;
     }
     if (/share|send/.test(ql)) {
       if (b.status === "shared") return t("get_brief_status") + `The Brief (v2) is already shared with the team.<div class="acts"><button class="btn small ghost" data-view="versions">Open version history</button></div>`;
@@ -896,7 +895,7 @@
     if (ds.share) {
       const o = D(ds.share); if (o.status !== "approved") setStatus(ds.share, "approved", "Sam Patel");
       setStatus(ds.share, "shared", "Sam Patel");
-      toast(ds.share === "invite" ? "Invite copied, ready to paste into Outlook (simulated)" : `${o.name} shared ${o.lock ? "with the PM and Principal" : "with the team"} (simulated)`);
+      toast(ds.share === "invite" ? "Invite sent from Outlook (simulated)" : `${o.name} shared ${o.lock ? "with the PM and Principal" : "with the team"} (simulated)`);
       if (ds.fromchat) S.chat.push({ai: true, html: `<div class="done-note">Shared with the team at ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}. Recorded in the version history.</div>`});
       render(); return;
     }
@@ -907,7 +906,7 @@
       case "present": S.present = !S.present; render(); break;
       case "pause": S.paused = !S.paused; toast(S.paused ? "Reminders paused for this project" : "Reminders resumed"); render(); break;
       case "approveallc": CHANGES.filter(c => c.st === "pending" && c.brief).forEach(c => applyChange(c.id, true)); toast("Changes approved; the Brief's v2 is approved"); render(); break;
-      case "copyinvite": toast("Invite copied, ready to paste into Outlook (simulated)"); break;
+      case "copyinvite": toast("Meeting invite sent from Outlook (simulated)"); break;
     }
   });
   document.addEventListener("submit", e => { if (e.target.id === "chatform") { e.preventDefault(); const q = document.getElementById("chatq").value.trim(); if (q) ask(q); } });

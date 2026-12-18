@@ -166,7 +166,7 @@
   <div class="who"><table>
     <thead><tr><th>Who</th><th>Finds it</th><th>Uses it</th><th>Comes back</th></tr></thead>
     <tbody>
-      <tr><td class="when"><b>Project manager (PM)</b><small>Main user</small></td><td>Pinged when a new project appears in HGA's Data Warehouse. Or opens Project Kick-off in Iris and starts one by hand.</td><td>Answers questions, drops in notes, approves the plan once, sets the meetings, approves the recap.</td><td>Weekly status message; any time with an update or question.</td></tr>
+      <tr><td class="when"><b>Project manager (PM)</b><small>Main user</small></td><td>Opens Project Kick-off in Iris or the dashboard and starts one. (Phase 3: pinged when a new project appears in HGA's Data Warehouse.)</td><td>Answers questions, drops in notes, approves the plan once, approves meeting invites, approves the recap.</td><td>Weekly status message; any time with an update or question.</td></tr>
       <tr><td class="when"><b>Principal</b><small>Senior leader on the project</small></td><td>A message asking what the client values.</td><td>Replies; reviews the draft Brief; co-leads the meeting.</td><td>When asked to name an open lead.</td></tr>
       <tr><td class="when"><b>Discipline leads</b><small>Architecture, interiors, engineering…</small></td><td>A 5-minute question, then the PM's invite.</td><td>Replies; attends or sends someone.</td><td>Reminders for their action items; drops in changes.</td></tr>
       <tr><td class="when"><b>Project leads</b><small>Sustainability, equity, research…</small></td><td>A welcome note for their role, after the meeting.</td><td>Reads their steps; asks questions.</td><td>Reminders for their items.</td></tr>
@@ -179,12 +179,12 @@
   <div class="who"><table>
     <thead><tr><th>Step</th><th>People do</th><th class="ag">Agent does</th></tr></thead>
     <tbody>
-      <tr><td class="when"><b>1. It starts on its own</b><small>Why: no one has to remember to start it.</small></td>
-        <td><ul><li><span class="r">PM</span>Says "yes, start." Can also start it by hand.</li><li><span class="r">Principal</span>Shares what the client values.</li></ul></td>
-        <td class="ag"><ul><li>Told by the Data Warehouse about a new project. Pulls the facts it can and pings the PM.</li><li>Asks the Principal for client values.</li></ul></td></tr>
+      <tr><td class="when"><b>1. The PM starts it</b><small>Why: everything for the kick-off starts in one place.</small></td>
+        <td><ul><li><span class="r">PM</span>Starts the kick-off for a new project.</li><li><span class="r">Principal</span>Shares what the client values.</li></ul></td>
+        <td class="ag"><ul><li>Pulls the facts it can from HGA's Data Warehouse. (Phase 3: starts on its own when a new project appears there.)</li><li>Asks the Principal for client values.</li></ul></td></tr>
       <tr><td class="when"><b>2. Prep</b><small>Why: nobody writes from scratch.</small></td>
-        <td><ul><li><span class="r">PM</span>Answers or drops in notes. Approves the plan once.<span class="ok">Approve</span></li><li><span class="r">PM</span>Sets the meeting and sends the invite from Outlook.</li><li><span class="r">Disciplines</span>Answer a 5-minute ask.</li></ul></td>
-        <td class="ag"><ul><li>Drafts the invite with agenda and the Brief.</li><li>Pings the PM to set the meeting, with the invite ready to paste into Outlook.</li><li>Asks each discipline; chases once. Reminds attendees 2 days and 1 hour before.</li></ul></td></tr>
+        <td><ul><li><span class="r">PM</span>Answers or drops in notes. Approves the plan once.<span class="ok">Approve</span></li><li><span class="r">PM</span>Approves the invite.<span class="ok">Approve</span></li><li><span class="r">Disciplines</span>Answer a 5-minute ask.</li></ul></td>
+        <td class="ag"><ul><li>Drafts the invite with agenda and the Brief.</li><li>Finds a time in Outlook and sends the invite once the PM approves it.</li><li>Asks each discipline; chases once. Reminds attendees 2 days and 1 hour before.</li></ul></td></tr>
       <tr><td class="when"><b>3. The meeting</b><small>Why: one document on screen; nothing extra to prepare.</small></td>
         <td><ul><li><span class="r">PM + Principal</span>Lead it, in the room and on Zoom.</li><li><span class="r">Team</span>Names the leads; agrees goals.</li></ul></td>
         <td class="ag"><ul><li class="none">Not in the meeting. The Brief it drafted is on screen.</li></ul></td></tr>
@@ -203,7 +203,8 @@
       <h3>Phase 1 · First version</h3>
       <div class="lead">Its own agent in Iris, called Project Kick-off.</div>
       <ul>
-        <li>Starts on its own for each new project</li>
+        <li>The PM starts it for each new project</li>
+        <li>Sets the kick-off meeting in Outlook</li>
         <li>Produces the invite with agenda, the Project Kick-off Brief, the kick-off tracker and private PM and Principal notes</li>
         <li>Reminds and chases</li>
         <li>Works in the dashboard, in Iris, or both</li>
@@ -221,6 +222,7 @@
       <h3>Phase 3 · Later</h3>
       <div class="lead">To be decided.</div>
       <ul>
+        <li>Starts on its own when a new project appears in HGA's Data Warehouse</li>
         <li>Capturing decisions live during the meeting</li>
         <li>Other design-guide steps</li>
       </ul>
@@ -335,7 +337,7 @@
 
 <script>
 const COLS = [
-  { id: "win",   name: "Project created",  sub: "Starts on its own" },
+  { id: "win",   name: "Project created",  sub: "The PM starts it" },
   { id: "prep",  name: "Prep",             sub: "Before the meeting" },
   { id: "meet",  name: "Kick-off meeting", sub: "People run it" },
   { id: "after", name: "After",            sub: "Same day" },
@@ -353,8 +355,8 @@ const ROWS = [
 // Each item: row, col, phase, title, who starts, person does, agent does, confirm (text or null), tbd
 const ITEMS = [
   // PM
-  { row:"pm", col:"win", ph:1, t:"Pinged: \"New project. Start the kick-off?\"", auto:true,
-    start:"Agent, when the Data Warehouse reports a new project. The PM can also start it by hand.", person:"Says yes, or snoozes.", agent:"Pulls the project number, client and market; opens the kick-off with those filled in.", confirm:null,
+  { row:"pm", col:"win", ph:1, t:"Starts the kick-off", auto:false,
+    start:"PM. (Phase 3: the agent, when the Data Warehouse reports a new project.)", person:"Starts a kick-off for the new project.", agent:"Pulls the project number, client and market; opens the kick-off with those filled in.", confirm:null,
     ex:[["a","New project: Riverside Health Pavilion (sample). You're the PM. Start the internal kick-off? About 10 minutes of your time."],["u","yes"]] },
   { row:"pm", col:"prep", ph:1, t:"Answers, drops in notes, or asks back",
     start:"PM, any order", person:"Answers questions, drops in the proposal, or asks a question.", agent:"Sorts it into the Brief and asks only what's missing.", confirm:null,
@@ -362,9 +364,9 @@ const ITEMS = [
   { row:"pm", col:"prep", ph:1, t:"Approves the plan once", auto:true,
     start:"Agent", person:"Checks one screen: agenda, draft Brief, attendees, reminders. Says yes.", agent:"Bundles it into one plan.", confirm:"One yes. Reminders and chasing then run on their own.",
     ex:[["a","The plan:<br>• Agenda and draft Brief ready<br>• I'll ask Mechanical, Civil and Interiors for input<br>• Reminders 2 days and 1 hour before the meeting<br>OK?"],["u","yes"]] },
-  { row:"pm", col:"prep", ph:1, t:"Pinged to set the meeting", auto:true,
-    start:"Agent, once the plan is approved", person:"Sets the meeting in Outlook, pastes the drafted invite, sends it.", agent:"Gives the PM the invite text and agenda, ready to paste.", confirm:null,
-    ex:[["a","Time to set the kick-off. The invite and agenda are ready to paste into Outlook; add the Zoom link and send it."],["u","sent, Tue Jan 12 at 10"],["a","Got it. I'll remind everyone 2 days and 1 hour before."]] },
+  { row:"pm", col:"prep", ph:1, t:"Approves the meeting invite", auto:true,
+    start:"Agent, once the plan is approved", person:"Checks the time and invite, then approves.", agent:"Finds a time in Outlook, drafts the invite and agenda, and sends it once approved.", confirm:null,
+    ex:[["a","I found a time for the kick-off: Tue Jan 12 at 10, on Zoom. The invite and agenda are ready. Send it?"],["u","yes, send"],["a","Got it. I'll remind everyone 2 days and 1 hour before."]] },
   { row:"pm", col:"meet", ph:1, t:"Runs the meeting with the Brief on screen",
     start:"PM and Principal", person:"Works through the agenda, in the room and on Zoom.", agent:"Not in the meeting.", confirm:null },
   { row:"pm", col:"after", ph:1, t:"Pinged: \"What changed?\"", auto:true,
@@ -407,18 +409,18 @@ const ITEMS = [
   // Story + marketing
   { row:"story", col:"meet", ph:1, t:"Story Champion named",
     start:"PM and Principal", person:"The guide notes it can suit less experienced staff.", agent:"Reminds the team if no one is named.", confirm:null },
-  { row:"story", col:"after", ph:1, t:"Reminded to set their check-in", auto:true,
-    start:"Agent", person:"The marketing coordinator sets the meeting in Outlook.", agent:"Pings them with suggested dates and a draft invite.", confirm:null },
+  { row:"story", col:"after", ph:1, t:"Check-in meeting set for them", auto:true,
+    start:"Agent", person:"The marketing coordinator approves the invite.", agent:"Finds dates and sends the check-in invite from Outlook once approved.", confirm:null },
   { row:"story", col:"weeks", ph:1, t:"Reminders before each design phase", auto:true,
     start:"Agent, before each phase", person:"Records the story and metrics.", agent:"Reminds the Story Champion.", confirm:null },
 
   // Agent
-  { row:"agent", col:"win", ph:1, t:"Told about the project; starts the kick-off", auto:true,
-    start:"—", person:"—", agent:"The Data Warehouse tips it off. Pulls the project number and client, and schedule, budget and fees where available.", confirm:null },
+  { row:"agent", col:"win", ph:1, t:"Opens the kick-off; pulls project facts", auto:true,
+    start:"—", person:"—", agent:"Once the PM starts it, pulls the project number and client from the Data Warehouse, and schedule, budget and fees where available. (Phase 3: the Data Warehouse starts it.)", confirm:null },
   { row:"agent", col:"prep", ph:1, t:"Drafts the invite and the Brief", auto:true,
     start:"—", person:"—", agent:"Invite with the agenda from HGA's kick-off template; Brief with team, leads, goals and targets. Ready to use, not blank forms.", confirm:null },
-  { row:"agent", col:"prep", ph:1, t:"Pings the PM to set the meeting", auto:true,
-    start:"—", person:"—", agent:"Gives the PM the invite and agenda, ready to paste into Outlook. A person always sets the meeting.", confirm:null },
+  { row:"agent", col:"prep", ph:1, t:"Sets the meeting", auto:true,
+    start:"—", person:"—", agent:"Finds a time in Outlook and sends the invite with the agenda, once the PM approves it.", confirm:null },
   { row:"agent", col:"prep", ph:2, t:"Team whiteboard in Miro", tbd:true,
     start:"—", person:"—", agent:"Copies HGA's visioning template in Miro for the team. To be decided.", confirm:null },
   { row:"agent", col:"meet", ph:3, t:"Helps during the meeting", tbd:true,
