@@ -33,6 +33,6 @@ window.CX_FILES = [
   "name": "How People Use It",
   "ext": "html",
   "web": true,
-  "size": "33 KB"
+  "size": "35 KB"
  }
 ];

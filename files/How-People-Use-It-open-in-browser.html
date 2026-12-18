@@ -166,12 +166,12 @@
   <div class="who"><table>
     <thead><tr><th>Who</th><th>Finds it</th><th>Uses it</th><th>Comes back</th></tr></thead>
     <tbody>
-      <tr><td class="when"><b>Project manager (PM)</b><small>Main user for the kick-off</small></td><td>Opens the project's Holistic Design Guide Agent in Iris and starts it. (Phase 3: it starts on its own when a new project appears in HGA's Data Warehouse.)</td><td>Drops in documents, asks it to prepare the kick-off, checks the drafts, sets the meeting, approves the summary.</td><td>Asks the guide any time; a growth check-in reminder once per design phase.</td></tr>
-      <tr><td class="when"><b>Project team</b><small>Designers, disciplines, technical staff</small></td><td>The PM's invite, and the kick-off doc on screen at the meeting.</td><td>Fill in the gaps together at the meeting; share growth goals.</td><td>Ask the agent what the guide says, for their project.</td></tr>
+      <tr><td class="when"><b>Project manager (PM)</b><small>Main user for the kick-off</small></td><td>Opens the project's Holistic Design Guide Agent in Iris and starts it. (Phase 3: it starts on its own when a new project appears in HGA's Data Warehouse.)</td><td>Drops in documents, asks it to prepare the kick-off, checks the drafts, sets the meeting, approves the summary.</td><td>Approves growth notes; a reminder once per design phase to check in with the people they manage.</td></tr>
+      <tr><td class="when"><b>Project team</b><small>Designers, disciplines, technical staff</small></td><td>The PM's invite, and the kick-off doc on screen at the meeting.</td><td>Fill in the gaps together at the meeting. People the PM manages get one growth question by email after it and answer privately.</td><td>Ask the agent what the guide says, for their project.</td></tr>
       <tr><td class="when"><b>Project leads</b><small>Sustainability, equity, stakeholder engagement, quality, research, project story</small></td><td>Named at the kick-off.</td><td>Ask what the guide says about their topic.</td><td>Whenever their topic comes up.</td></tr>
     </tbody>
   </table></div>
-  <p style="margin:-14px 0 26px;color:var(--soft);font-size:14px">The only message the agent sends on its own is the PM's growth check-in reminder, once per design phase.</p>
+  <p style="margin:-14px 0 26px;color:var(--soft);font-size:14px">The agent sends two emails on its own: the growth question to the internal team the PM manages, once after the kick-off, and the PM's check-in reminder once per design phase.</p>
 
   <div class="modes-h"><h2>The kick-off, step by step</h2></div>
   <div class="who"><table>
@@ -184,13 +184,13 @@
         <td><ul><li><span class="r">PM</span>Asks it to prepare the kick-off; checks and edits the drafts.<span class="ok">Approve</span></li><li><span class="r">PM</span>Sets the meeting and sends the invite from Outlook.</li></ul></td>
         <td class="ag"><ul><li>Hands the job to the Kick-off agent.</li><li>Suggests who to invite, from the template's roles and the guide's project leads.</li><li>Fills in HGA's kick-off template, with the guide's questions on holistic goals.</li><li>Drafts the invite text. Never sets meetings.</li></ul></td></tr>
       <tr><td class="when"><b>3. The meeting</b><small>Why: one document on screen; nothing extra to prepare.</small></td>
-        <td><ul><li><span class="r">PM</span>Leads it, in the room and on Zoom, typing into the kick-off doc.</li><li><span class="r">Team</span>Names the leads; agrees goals across the AIA Framework; shares growth opportunities.</li></ul></td>
+        <td><ul><li><span class="r">PM</span>Leads it, in the room and on Zoom, typing into the kick-off doc.</li><li><span class="r">Team</span>Names the leads; agrees goals across the AIA Framework. Growth goals stay out of the meeting.</li></ul></td>
         <td class="ag"><ul><li class="none">Not in the meeting. The kick-off doc it filled in is on screen.</li></ul></td></tr>
       <tr><td class="when"><b>4. After the meeting</b><small>Why: decisions are written down the same day.</small></td>
-        <td><ul><li><span class="r">PM</span>Puts the filled-in kick-off doc back in the project folder. Approves the summary.<span class="ok">Approve</span></li></ul></td>
-        <td class="ag"><ul><li>Writes the kick-off summary; shares it once the PM approves.</li><li>Drafts the PM's private Team growth notes. Growth goals never go in the summary.</li></ul></td></tr>
+        <td><ul><li><span class="r">PM</span>Puts the filled-in kick-off doc back in the project folder. Approves the summary.<span class="ok">Approve</span></li><li><span class="r">People the PM manages</span>Answer the growth question however they like.</li><li><span class="r">PM</span>Approves each growth note.<span class="ok">Approve</span></li></ul></td>
+        <td class="ag"><ul><li>Writes the kick-off summary; shares it once the PM approves.</li><li>Emails the growth question to each person on the internal team the PM manages; drafts a note from each reply for the PM to approve. Growth goals never go in the summary.</li></ul></td></tr>
       <tr><td class="when"><b>5. Through the project</b><small>Why: the guide is easy to use on every project.</small></td>
-        <td><ul><li><span class="r">Project team</span>Ask the agent about the guide.</li><li><span class="r">PM</span>Checks in with each person on their growth goals, once per design phase.</li></ul></td>
+        <td><ul><li><span class="r">Project team</span>Ask the agent about the guide.</li><li><span class="r">PM</span>Checks in with the people they manage on their growth goals, once per design phase.</li></ul></td>
         <td class="ag"><ul><li>Answers from HGA's design guide for this project, naming the page.</li><li>Reminds the PM once per design phase.</li></ul></td></tr>
     </tbody>
   </table></div>
@@ -205,7 +205,7 @@
         <li>Can each project get its own copy, with its own project folder?</li>
         <li>Can the Kick-off agent sit under the base agent?</li>
         <li>Can it fill in HGA's kick-off template (Word) and read it back?</li>
-        <li>Can it send the PM one email per design phase?</li>
+        <li>Can it send email on its own, and read the replies?</li>
       </ul>
     </div>
     <div class="phase">
@@ -214,7 +214,7 @@
       <ul>
         <li>The Holistic Design Guide Agent, fed the whole guide and relevant HGA content; one per project</li>
         <li>The Kick-off agent nested under it: who to invite, the filled-in kick-off doc, the invite text, the kick-off summary</li>
-        <li>Private Team growth notes, with a reminder to the PM once per design phase</li>
+        <li>Team growth notes for the internal team the PM manages: a growth question by email, notes the PM approves, a reminder once per design phase</li>
       </ul>
     </div>
     <div class="phase p2">
@@ -270,20 +270,20 @@
       <div class="when">The PM drops in the filled-in doc.</div>
       <div class="chat">
         <div class="msg u">Here's the kick-off doc from today.<br><span class="att">📎 Project Kick-Off.docx</span></div>
-        <div class="msg a">Summary written. Growth goals are in your private notes, not the summary. Share the summary with the team?</div>
+        <div class="msg a">Summary written. I've also emailed the growth question to the people you manage. Share the summary with the team?</div>
         <div class="msg u">Yes</div>
       </div>
       <div class="out"><b>Result:</b> the summary is shared after the PM says yes.</div>
     </div>
     <div class="mode">
-      <h3>5 · Once a phase, it comes to you</h3>
-      <div class="when">The PM only.</div>
+      <h3>5 · Growth, private to the PM</h3>
+      <div class="when">The PM and the people they manage.</div>
       <div class="chat">
-        <div class="msg a">Schematic design starts this week. Time for a growth check-in with Kelly, Priya, Hannah and Tom.</div>
-        <div class="msg u">Done. Kelly presented at the SD review.</div>
-        <div class="msg a">Noted in your private growth notes.</div>
+        <div class="msg a">Kelly replied to the growth question: wants to present to clients. Draft note: present the technical approach at a client meeting. Approve?</div>
+        <div class="msg u">Approve</div>
+        <div class="msg a">Added to your private notes. I'll remind you to check in when schematic design starts.</div>
       </div>
-      <div class="out"><b>Result:</b> the only reminder in Phase 1.</div>
+      <div class="out"><b>Result:</b> nothing goes in the notes until the PM approves it.</div>
     </div>
   </div>
 
@@ -312,6 +312,7 @@
     <div class="box">
       <h3>Runs automatically</h3>
       <ul>
+        <li>The growth question to the internal team the PM manages, once after the kick-off</li>
         <li>One reminder to the PM, once per design phase</li>
         <li>Saves the agent's files to the project folder</li>
       </ul>
@@ -322,13 +323,13 @@
         <li>Answers from HGA's design guide, naming the page</li>
         <li>Suggests who to invite to the kick-off</li>
         <li>Fills in HGA's kick-off template</li>
-        <li>Writes the summary and the PM's private growth notes</li>
+        <li>Writes the summary; drafts growth notes from people's replies</li>
       </ul>
     </div>
     <div class="box">
-      <h3>People decide</h3>
+      <h3>The team does</h3>
       <ul>
-        <li>The PM checks every draft and approves the summary before it's shared.</li>
+        <li>The PM checks every draft, approves the summary before it's shared, and approves each growth note.</li>
         <li>A person always sets meetings. Nothing goes to the client.</li>
         <li>Only the project team uses the project's agent.</li>
       </ul>
@@ -368,10 +369,13 @@ const ITEMS = [
   { row:"pm", col:"meet", ph:1, t:"Leads the meeting with the kick-off doc on screen",
     start:"PM", person:"Works through the template's topics, in the room and on Zoom; types the team's answers into the doc.", agent:"Not in the meeting.", confirm:null },
   { row:"pm", col:"after", ph:1, t:"Puts the filled-in doc back",
-    start:"PM", person:"Drops the filled-in kick-off doc and any notes into the project folder; approves the summary.", agent:"Writes the kick-off summary; drafts the private Team growth notes.", confirm:"The PM approves the summary before it's shared.",
-    ex:[["u","Here's the kick-off doc from today."],["a","Summary written. Growth goals are in your private notes, not the summary. Share the summary with the team?"],["u","yes"]] },
+    start:"PM", person:"Drops the filled-in kick-off doc and any notes into the project folder; approves the summary.", agent:"Writes the kick-off summary; emails the growth question to the internal team the PM manages.", confirm:"The PM approves the summary before it's shared.",
+    ex:[["u","Here's the kick-off doc from today."],["a","Summary written. I've also emailed the growth question to the people you manage. Share the summary with the team?"],["u","yes"]] },
+  { row:"pm", col:"after", ph:1, t:"Approves growth notes", auto:true,
+    start:"Agent, as replies come in", person:"Reads each draft note; edits if needed; approves.", agent:"Drafts a note from each reply to the growth question.", confirm:"Nothing goes into the private notes until the PM approves it.",
+    ex:[["a","Kelly replied to the growth question: wants to present to clients. Draft note: present the technical approach at a client meeting. Approve?"],["u","Approve"],["a","Added to your private Team growth notes."]] },
   { row:"pm", col:"project", ph:1, t:"Growth check-in, once per design phase", auto:true,
-    start:"Agent, at the start of each design phase", person:"Checks in with each person; tells the agent what changed.", agent:"Reminds the PM, with each person's goals from the private notes; updates the notes.", confirm:null,
+    start:"Agent, at the start of each design phase", person:"Checks in with the people they manage on this project; tells the agent what changed.", agent:"Reminds the PM, with each person's goals from the private notes; updates the notes.", confirm:null,
     ex:[["a","Schematic design starts this week. Time for a growth check-in with Kelly, Priya, Hannah and Tom."],["u","Done. Kelly presented at the SD review."],["a","Noted in your private growth notes."]] },
   { row:"pm", col:"project", ph:2, t:"Tracking goals and next steps",
     start:"Later", person:"—", agent:"Tracks goals and next steps through the project, in the Holistic Design Guide Agent.", confirm:null },
@@ -380,7 +384,10 @@ const ITEMS = [
   { row:"team", col:"prep", ph:1, t:"Gets the PM's invite",
     start:"PM", person:"Reads the proposal; brings one opportunity they see for the project.", agent:"—", confirm:null },
   { row:"team", col:"meet", ph:1, t:"Fills in the gaps together",
-    start:"PM", person:"Names the leads, agrees goals across the AIA Framework, agrees how the team works, shares growth opportunities.", agent:"—", confirm:null },
+    start:"PM", person:"Names the leads, agrees goals across the AIA Framework, agrees how the team works. Growth goals stay out of the meeting.", agent:"—", confirm:null },
+  { row:"team", col:"after", ph:1, t:"Gets the growth question", auto:true,
+    start:"Agent, the day after the kick-off", person:"People the PM manages answer however they like: reply to the email or tell the agent in Iris. Only the PM sees it.", agent:"Drafts a note from each reply for the PM to approve. Consultants don't get it.", confirm:null,
+    ex:[["a","Thanks for yesterday's kick-off. One question, answered however you like: how do you want to grow on this project?"],["u","I'd like to get better at presenting to clients."]] },
   { row:"team", col:"after", ph:1, t:"Gets the summary",
     start:"PM, once approved", person:"Reads it.", agent:"Wrote it; the PM shares it.", confirm:null },
   { row:"team", col:"project", ph:1, t:"Asks the guide",
@@ -403,12 +410,12 @@ const ITEMS = [
     start:"—", person:"—", agent:"Suggests invitees from the template's roles and the guide's project leads; fills in HGA's kick-off template with the guide's questions on holistic goals; drafts the invite text.", confirm:null },
   { row:"agent", col:"prep", ph:2, t:"Miro board for the kick-off",
     start:"—", person:"—", agent:"Fills in a Miro board before the meeting; the team finishes it together.", confirm:null },
-  { row:"agent", col:"after", ph:1, t:"Writes the summary and growth notes", auto:true,
-    start:"—", person:"—", agent:"From the filled-in kick-off doc: the kick-off summary for the team, and private Team growth notes for the PM. Growth goals never go in the summary.", confirm:null },
+  { row:"agent", col:"after", ph:1, t:"Writes the summary; sends the growth question", auto:true,
+    start:"—", person:"—", agent:"Writes the kick-off summary from the filled-in kick-off doc. Emails the growth question to the internal team the PM manages and drafts a note from each reply for the PM to approve. Growth goals never go in the summary.", confirm:null },
   { row:"agent", col:"after", ph:3, t:"Summary from Zoom's AI notes", tbd:true,
     start:"—", person:"—", agent:"Drafts the summary from Zoom's AI meeting notes. To be decided.", confirm:null },
   { row:"agent", col:"project", ph:1, t:"One reminder, once per design phase", auto:true,
-    start:"—", person:"—", agent:"Emails the PM a growth check-in reminder at the start of each design phase. The only message it sends on its own.", confirm:null }
+    start:"—", person:"—", agent:"Emails the PM a reminder at the start of each design phase to check in with the people they manage.", confirm:null }
 ];
 
 let maxPh = 1, selected = null;

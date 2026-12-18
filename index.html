@@ -329,12 +329,12 @@
   .cover td, .cover th { font-size: 13.5px; } .cover td:first-child { font-weight: 600; color: var(--deep); width: 28%; }
   @media (max-width: 1000px) { .miro { grid-template-columns: 1fr; } .mframe.wide { grid-column: auto; } .mcats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
-<link rel="stylesheet" href="collab.css?v=202612181314">
+<link rel="stylesheet" href="collab.css?v=202612181325">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=202612181314"></script>
-<script src="files.js?v=202612181314"></script>
-<script src="collab.js?v=202612181314"></script>
-<script src="edit.js?v=202612181314"></script>
+<script src="config.js?v=202612181325"></script>
+<script src="files.js?v=202612181325"></script>
+<script src="collab.js?v=202612181325"></script>
+<script src="edit.js?v=202612181325"></script>
 </head>
 <body>
 <div id="site"></div>
@@ -510,17 +510,17 @@
         <table><thead><tr><th>Meeting</th><th>When</th><th>Leads it</th></tr></thead><tbody>${MEETINGS.map(n => `<tr><td>${n[0]}</td><td>${n[1]}</td><td>${n[2]}</td></tr>`).join("")}</tbody></table>
         ${whoBox("saved to the project folder", "wrote it from the filled-in kick-off doc and Sam Patel's notes", "the team named the leads and agreed the goals at the meeting; Sam Patel approves it before it's shared")}${foot("Kick-off summary · " + verLabel())}`,
     notes: () => `${head("Team growth notes", PROJECT + " · Growth goals and mentoring")}
-      <div class="priv">PM only. Not shared with the team.</div>
+      <div class="priv">PM only. The internal HGA team Sam Patel manages on this project. Not shared with the team.</div>
       <table><thead><tr><th>Person</th><th>Wants to grow in</th><th>Chance on this project</th></tr></thead><tbody>
       ${GROWTH.map(g => `<tr><td>${P(g[0])}</td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join("")}</tbody></table>
       <h5>What success looks like for the team</h5><ul><li>Every discipline at every design charrette</li><li>No late-night crunch before the final drawing deadline</li></ul>
       <h5>Check-ins, once per design phase</h5>
       <table><thead><tr><th>Check-in</th><th>When</th><th>Notes</th></tr></thead><tbody>
-      <tr><td>Internal kick-off</td><td>Jan 12, 2027</td><td>Goals shared at the meeting (topics 8 and 10)</td></tr>
+      <tr><td>Growth question</td><td>Jan 13, 2027</td><td>Emailed to each person Sam manages after the kick-off; each note drafted from their reply and approved by Sam</td></tr>
       <tr><td style="color:#888">Schematic design</td><td style="color:#888">Feb 1, 2027</td><td style="color:#888">Next: the agent reminds Sam Patel</td></tr>
       <tr><td style="color:#888">Design development</td><td style="color:#888">Apr 2027</td><td style="color:#888"></td></tr>
       <tr><td style="color:#888">Construction documents</td><td style="color:#888">Jul 2027</td><td style="color:#888"></td></tr></tbody></table>
-      ${whoBox("a reminder to Sam Patel once per design phase", "drafted from the kick-off doc and Sam Patel's notes", "Sam Patel reviews it and does the check-ins")}${foot("Private")}`
+      ${whoBox("the growth question after the kick-off; a reminder to Sam Patel once per design phase", "drafted each note from the person's reply", "each person answers in their own words; Sam Patel approves each note and does the check-ins")}${foot("Private")}`
   };
   function inviteHtml() {
     return `<div class="olmail"><div class="bar">Outlook · Meeting</div>
@@ -532,14 +532,26 @@
       <span class="attach" style="cursor:pointer" data-view="kickdoc"><i>W</i>Kick-off doc (HGA template, filled in) · project folder</span> <span class="muted">On screen at the meeting; we fill in the rest together.</span><br><br><span class="teams" style="background:#E8EFFF;color:#0B5CFF">Join Zoom meeting</span>
       <p class="muted" style="margin:12px 0 0">Sample – fictional. The agent drafted this; Sam Patel set the meeting and sent it from Outlook, Jan 4.</p></div></div>`;
   }
+  function growthAsk() {
+    return `<div class="olmail" style="max-width:760px;margin-bottom:22px"><div class="bar">Outlook · from the Holistic Design Guide Agent · replies go to the PM only</div>
+      <div class="hd"><b>Riverside Health Pavilion: how do you want to grow on this project?</b><br>To: Kelly Moran (one email to each person on the internal team Sam Patel manages) · Wed Jan 13, 2027</div>
+      <div class="bd">Hi Kelly,<br><br>Thanks for yesterday's kick-off. One question, answered however you like: <b>how do you want to grow on this project?</b> A skill to build, a role to try, someone to learn from. A sentence is plenty.<br><br>Reply to this email, or tell the agent in Iris. Only Sam Patel, your project manager, sees your answer.
+      <p style="margin:12px 0 4px"><span class="btn small" style="display:inline-block">Answer in Iris instead</span></p>
+      <p class="muted" style="margin-top:12px">Sent once, the day after the kick-off, to the internal HGA team the PM manages. Consultants don't get it.</p></div></div>
+      <div class="olmail" style="max-width:760px;margin-bottom:22px;margin-left:40px"><div class="bar">Kelly's reply</div><div class="bd">I'd like to get better at presenting to clients. Could I take the technical part at a client meeting?</div></div>
+      <div class="card" style="max-width:720px;margin:0 0 22px 40px;border-left:4px solid var(--amber,#9A6A00)"><div class="row"><b style="color:var(--deep)">For Sam Patel to approve</b><span class="tag lock">Private</span></div>
+      <div class="muted" style="margin:4px 0 8px">The agent drafted a note from Kelly's reply. Nothing goes into the Team growth notes until Sam approves it.</div>
+      <table><tbody><tr><td style="width:30%"><b>Wants to grow in</b></td><td>Presenting to clients</td></tr><tr><td><b>Chance on this project</b></td><td>Present the technical approach at a client meeting</td></tr></tbody></table>
+      <div class="row" style="margin-top:10px"><button class="btn small ghost" data-act="editgrowth">Edit</button><button class="btn small green" data-act="approvegrowth">Approve</button></div></div>`;
+  }
   function growthEmail() {
     return `<div class="olmail" style="max-width:760px"><div class="bar">Outlook · from the Holistic Design Guide Agent · to the PM only</div>
       <div class="hd"><b>Start of schematic design: team growth check-in</b><br>To: Sam Patel · Mon Feb 1, 2027</div>
-      <div class="bd">Hi Sam,<br><br>Schematic design starts this week, so it's time for a quick growth check-in with your team. From your private Team growth notes:
+      <div class="bd">Hi Sam,<br><br>Schematic design starts this week, so it's time for a quick growth check-in with the people you manage on this project. From your private Team growth notes:
       <ul>${GROWTH.map(g => `<li><b>${P(g[0])}</b>: ${g[1].toLowerCase()}. Chance on this project: ${g[2].toLowerCase()}.</li>`).join("")}</ul>
       Ask each person how it's going and whether anything should change. Tell me what you learn and I'll update your notes.
       <p style="margin:12px 0 4px"><span class="btn small" style="display:inline-block">Open the Holistic Design Guide Agent in Iris</span></p>
-      <p class="muted" style="margin-top:12px">The only reminder the agent sends: once per design phase, to the PM.</p></div></div>`;
+      <p class="muted" style="margin-top:12px">Once per design phase, to the PM only.</p></div></div>`;
   }
 
   // ---------- The kick-off doc: HGA's existing template, filled in ----------
@@ -557,9 +569,9 @@
       ["5b. Project story", `<div class="gd" style="color:#1F6F82">Suggested by the agent; not in the template</div>`, lines(Q("Who is the Story Champion? (The guide notes it can be a chance for less experienced staff.)"), T("Priya Shah is Story Champion; marketing check-in at each phase change"))],
       ["6. Internal communication protocols", GD, lines(Q("Meeting rhythm? Where do decisions get recorded? Core hours?"), T("Weekly team meeting, Tuesdays 9:00 on Zoom, from Jan 19"), T("Decisions in the project Teams channel"), T("Design charrettes booked 2 weeks ahead, so every discipline can attend"))],
       ["7. External communication protocols", GD, lines(Q("Who talks to the client? Who sends to consultants?"), T("Sam Patel is the client contact; Dana Ortiz copied"), T("Sam Patel sends drawings and notes to consultants; leads copied"))],
-      ["8. Development opportunity", "", lines(Q("Who wants client exposure or presentation practice?"), T("Discussed; Sam Patel keeps it in the private Team growth notes"))],
+      ["8. Development opportunity", `<div class="gd" style="color:#666">HGA team only</div>`, lines(A("Personal growth goals come by email after the meeting, privately"), Q("Any project chances to offer, like presenting to the client?"), T("Client presentations: offered to the team; answers come in the growth email"))],
       ["9. Scope of services", "", lines(A("Full design services through construction (from the proposal)"), Q("Contract type?"), T("Contract type to confirm before schematic design ends"))],
-      ["10. Development opportunity", "", lines(Q("Who has outpatient healthcare experience? Who wants to learn?"), T("Discussed; Sam Patel keeps it in the private Team growth notes"))],
+      ["10. Development opportunity", `<div class="gd" style="color:#666">HGA team only</div>`, lines(Q("Who has outpatient healthcare experience?"), T("Hannah Kim and Tom Becker; pairs set up through the growth email"))],
       ["11. Project budget", `<div class="gd" style="color:#666">Internal team only</div>`, lines(A("Construction budget from the proposal (sample)"), A("A cost estimate at the end of each design phase"))],
       ["12. Construction delivery method", "", lines(A("Not set yet (from the RFP)"), T("To confirm with the client before schematic design ends"))],
       ["13. Schedule", "", lines(A("Schematic design Feb–Mar 2027 · Design development Apr–Jun · Construction documents Jul–Oct · Construction from Mar 2028 · Complete Aug 2029"), A("Client kick-off: Tuesday, February 2"))],
@@ -580,7 +592,7 @@
         <table class="kdt"><tbody>${inv.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</tbody></table>
         <h5>Agenda</h5><table class="kdt"><tbody>${topics.map(([h, tag, body]) => `<tr><td><b>${h}</b>${tag}</td><td>${body}</td></tr>`).join("")}</tbody></table>
         <h5>Next steps</h5>${after ? `<ul>${NEXT_STEPS.map(n => `<li><span class="kd-team">${n[0]} · ${P(n[1])} · by ${n[2]}</span></li>`).join("")}</ul>` : `<p style="color:#777;font-size:10pt">Added during the meeting. The agent lists them in the kick-off summary.</p>`}
-        ${after ? whoBox("saved to the project folder", "filled in the blue parts before the meeting; after it, wrote the kick-off summary and the private Team growth notes from this doc", "the team filled in the gaps at the meeting, with Sam Patel typing on screen; Sam put the doc back in the project folder")
+        ${after ? whoBox("saved to the project folder", "filled in the blue parts before the meeting; after it, wrote the kick-off summary from this doc and emailed the growth question to the internal team Sam manages", "the team filled in the gaps at the meeting, with Sam Patel typing on screen; Sam put the doc back in the project folder")
           : whoBox("saved to the project folder", "suggested the invitees and filled in the blue parts from the proposal, RFP, interview notes and team list Sam Patel dropped in, plus prompts from HGA's design guide", "Sam Patel checked it and linked it in the invite; the team fills in the rest at the meeting")}${foot("Project Kick-Off · " + (after ? "filled in at the meeting, Jan 12" : "ready for the meeting, Jan 4"))}`)}`;
   }
 
@@ -593,7 +605,7 @@
       kickdoc: kickDoc,
       invite: () => `<div class="pad"><p class="lede" style="max-width:760px">The agent drafts the invite with the agenda from HGA's kick-off template. It doesn't set meetings: the PM pastes it into Outlook, sets the meeting and sends it.</p><div style="max-width:760px">${inviteHtml()}</div></div>`,
       summary: () => paper(DOCS.brief()),
-      notes: () => paper(DOCS.notes()) + `<div class="pad"><h3>The once-a-phase reminder</h3><p class="lede" style="max-width:760px;margin-top:-4px">At the start of each design phase the agent emails the PM a reminder to check in with each person on their growth goals. It's the only reminder in Phase 1.</p>${growthEmail()}</div>`
+      notes: () => `<div class="pad"><h3>1 · The growth question, after the kick-off</h3><p class="lede" style="max-width:760px;margin-top:-4px">Growth goals stay out of the meeting. The day after, the agent emails each person on the internal team the PM manages one question. They answer however they like. The agent drafts a note from each reply, and the PM approves it before it goes into their private notes.</p>${growthAsk()}</div>` + paper(DOCS.notes()) + `<div class="pad"><h3>2 · The once-a-phase reminder</h3><p class="lede" style="max-width:760px;margin-top:-4px">At the start of each design phase the agent emails the PM a reminder to check in with the people they manage on their growth goals.</p>${growthEmail()}</div>`
     }[v]();
     return `${mockLabel("What the agent makes", "The files the Kick-off agent fills in and writes, inside the project's Holistic Design Guide Agent. Sample project; mockup date Wed, Jan 13, 2027, the day after the kick-off. All names and data are fictional.")}
       <div class="outtabs">${OUTS.map(([k, l]) => `<button data-view="${k}" aria-current="${k === v}">${l}</button>`).join("")}</div>
@@ -604,13 +616,13 @@
   const GOALS = [
     ["1", "A first step toward an intelligent Holistic Design Guide", "A base agent in Iris that's fed HGA's whole Field Guide to Holistic Design and other relevant HGA content. Each project team gets its own copy, set up with the project's documents, and uses it all through the project: ask a question, get an answer for this project, with the guide page it came from."],
     ["2", "An easier internal kick-off for the PM", "A starting point instead of a blank page. The Kick-off agent, nested under the base agent, suggests who to invite, fills in HGA's kick-off template, and adds prompts from the guide so the meeting goes beyond schedule, fee and scope to holistic goals. After the meeting it writes the kick-off summary."],
-    ["3", "Team growth goals", "Growth goals people share at the kick-off go into private notes for the PM. Once per design phase the agent reminds the PM to check in with each person. It's the only reminder in Phase 1."]
+    ["3", "Team growth goals", "Kept out of the meeting. After the kick-off, the agent emails each person on the internal team the PM manages one question: how do you want to grow on this project? They answer however they like. The agent drafts a note from each reply, and the PM approves it before it goes into their private notes. Once per design phase the agent reminds the PM to check in with the people they manage."]
   ];
   const PHASES = [
     {n: 0.5, name: "See what Iris can do", col: "#8FA3A8", where: "A go/no-go test before building.",
-      items: ["Can it take in the whole Holistic Design Guide and answer from it, naming the page?", "Can each project get its own copy, with its own project folder?", "Can the Kick-off agent sit under the base agent?", "Can it fill in HGA's kick-off template (Word) and read it back after the meeting?", "Can it send the PM one email per design phase?"]},
+      items: ["Can it take in the whole Holistic Design Guide and answer from it, naming the page?", "Can each project get its own copy, with its own project folder?", "Can the Kick-off agent sit under the base agent?", "Can it fill in HGA's kick-off template (Word) and read it back after the meeting?", "Can it send email on its own, and read the replies?"]},
     {n: 1, name: "Guide agent and Kick-off", col: "var(--green-d)", where: "Only the project team uses it. No dashboard.",
-      items: ["The Holistic Design Guide Agent: fed the whole guide and relevant HGA content; one per project", "The Kick-off agent nested under it: who to invite, the filled-in kick-off doc, the invite text, the kick-off summary", "Private Team growth notes, with a reminder to the PM once per design phase"]},
+      items: ["The Holistic Design Guide Agent: fed the whole guide and relevant HGA content; one per project", "The Kick-off agent nested under it: who to invite, the filled-in kick-off doc, the invite text, the kick-off summary", "Team growth notes for the internal team the PM manages: a growth question by email, a note drafted from each reply for the PM to approve, private to the PM; a reminder to the PM once per design phase"]},
     {n: 2, name: "Tracking and Miro", col: "var(--blue)", where: "Later.",
       items: ["Tracking goals and next steps through the project, in the Holistic Design Guide Agent", "A Miro board for the kick-off: the agent fills it in before, the team finishes it together"]},
     {n: 3, name: "Data Warehouse", col: "#7A68A0", where: "Later.",
@@ -620,9 +632,9 @@
     ["The PM starts it by talking to the agent.", "In Iris, the PM opens the project's Holistic Design Guide Agent, tells it about the new project and drops documents into the project folder: the proposal, RFP, interview notes, team list. Each project gets its own agent, which reads that folder every time and asks only for what's missing."],
     ["The agent prepares the kick-off.", "The PM asks it to prepare the internal kick-off, and it hands the job to the Kick-off agent. That agent suggests who to invite, fills in HGA's kick-off template (the Word doc teams already use) with prompts from the guide on holistic goals, and drafts the invite text. The PM checks and edits."],
     ["The PM sets the meeting.", "The agent gives the PM the invite and agenda, ready to paste into Outlook. The PM sets the meeting and sends it."],
-    ["The meeting.", "The PM leads it in the room and on Zoom. The kick-off doc is on screen, and the team fills in the gaps together: leads, goals across the AIA Framework, sustainability targets, the project story, how they'll work, growth opportunities."],
-    ["After the meeting.", "The PM puts the filled-in kick-off doc back in the project folder. The agent writes the kick-off summary and drafts the PM's private Team growth notes. The PM approves the summary and shares it with the team."],
-    ["Through the project.", "The project team asks the agent questions about the guide, answered for their project. Once per design phase, the agent reminds the PM to check in with each person on their growth goals."]
+    ["The meeting.", "The PM leads it in the room and on Zoom. The kick-off doc is on screen, and the team fills in the gaps together: leads, goals across the AIA Framework, sustainability targets, the project story, how they'll work."],
+    ["After the meeting.", "The PM puts the filled-in kick-off doc back in the project folder. The agent writes the kick-off summary; the PM approves it and shares it with the team. The agent also emails each person on the internal team the PM manages one question about how they want to grow. They reply however they like; the agent drafts a note from each reply, and the PM approves it into their private Team growth notes."],
+    ["Through the project.", "The project team asks the agent questions about the guide, answered for their project. Once per design phase, the agent reminds the PM to check in with the people they manage on their growth goals."]
   ];
   const GLOSS = [
     ["Iris", "HGA's internal AI platform."],
@@ -645,13 +657,13 @@
   ];
   function how() {
     const split = [
-      ["Runs automatically", "Ordinary software rules", "var(--teal)", ["Once per design phase, a reminder email to the PM to check in on growth goals", "Saves the agent's files to the project folder"]],
-      ["The AI agent does", "Reading and writing", "var(--deep)", ["Answers questions from HGA's design guide, for this project, naming the page", "Suggests who to invite to the kick-off", "Fills in HGA's kick-off template, with prompts on holistic goals", "Drafts the invite text", "Writes the kick-off summary from the filled-in doc", "Drafts the PM's private Team growth notes"]],
-      ["People decide", "", "var(--green-d)", ["The PM starts it and checks each draft", "The PM sets the meeting in Outlook", "The team names the leads and agrees goals at the meeting", "The PM approves the summary before it's shared", "The PM does the growth check-ins"]]
+      ["Runs automatically", "Ordinary software rules", "var(--teal)", ["After the kick-off, the growth question to each person the PM manages", "Once per design phase, a reminder email to the PM to check in on growth goals", "Saves the agent's files to the project folder"]],
+      ["The AI agent does", "Reading and writing", "var(--deep)", ["Answers questions from HGA's design guide, for this project, naming the page", "Suggests who to invite to the kick-off", "Fills in HGA's kick-off template, with prompts on holistic goals", "Drafts the invite text", "Writes the kick-off summary from the filled-in doc", "Drafts growth notes from people's replies, for the PM to approve"]],
+      ["The team does", "", "var(--green-d)", ["The PM starts it and checks each draft", "The PM sets the meeting in Outlook", "The team names the leads and agrees goals at the meeting", "The PM approves the summary before it's shared", "The PM approves each growth note", "The PM checks in with the people they manage"]]
     ];
     const roles = [
-      ["Project manager (PM)", "Starts it, drops in documents, checks drafts, sets the meeting, does the growth check-ins.", "Prepares the kick-off, writes the summary and growth notes, reminds them once a phase."],
-      ["Project team", "Fill in the kick-off doc together at the meeting; ask the agent about the guide any time.", "Answers from the guide for their project, naming the page."],
+      ["Project manager (PM)", "Starts it, drops in documents, checks drafts, sets the meeting, approves growth notes, checks in with the people they manage.", "Prepares the kick-off, writes the summary and growth notes, reminds them once a phase."],
+      ["Project team", "Fill in the kick-off doc together at the meeting; answer the growth question privately (the internal team the PM manages); ask the agent about the guide any time.", "Answers from the guide for their project, naming the page."],
       ["Project leads (the six)", "Look after one topic, such as sustainability or equity.", "Answers questions on their topic from the guide."]
     ];
     const cover = [
@@ -666,7 +678,7 @@
       ["Pursuit hand-over: strategy, RFP, proposal", "Linked", "—", "—"],
       ["Start the AIA COTE SuperSpreadsheet", "—", "Next steps", "—"],
       ["Decisions and open questions", "Raised", "Decisions; Open questions", "—"],
-      ["Personal growth goals and mentoring", "Discussed", "—", "Team growth notes (private, PM only); check-in once a phase"],
+      ["Personal growth goals and mentoring", "Not in the meeting (HGA team only: project chances)", "—", "Growth question by email to the people the PM manages; PM approves each note; Team growth notes (private); check-in once a phase"],
       ["Fees", "Discussed at the meeting", "Not written down", "—"]
     ];
     const card = (h, sub, col, items) => `<div class="card" style="border-top:4px solid ${col}"><h3 style="margin-bottom:2px">${h}</h3>${sub ? `<div class="muted" style="margin-bottom:8px">${sub}</div>` : ""}<ul style="margin:0;padding-left:18px;font-size:14px">${items.map(i => `<li style="margin:4px 0">${i}</li>`).join("")}</ul></div>`;
@@ -682,7 +694,7 @@
         <button class="go" data-page="iris"><b>The Holistic Design Guide Agent in Iris</b><span>Knows the guide; the project team asks it questions. Kick-off work goes to the Kick-off agent.</span><em>Open mockup 2 →</em></button>
         <button class="go" data-view="kickdoc"><b>The kick-off doc</b><span>HGA's existing kick-off template, with suggested invitees, filled in before the meeting; finished by the team at it.</span><em>See it →</em></button>
         <button class="go" data-view="summary"><b>The kick-off summary</b><span>What was decided: leads, goals, targets, how we'll work.</span><em>See it →</em></button>
-        <button class="go" data-view="notes"><b>Team growth notes</b><span>Private for the PM, with a check-in reminder once per design phase.</span><em>See it →</em></button>
+        <button class="go" data-view="notes"><b>Team growth notes</b><span>For the internal team the PM manages: a growth email, notes the PM approves, a check-in reminder once per design phase.</span><em>See it →</em></button>
       </div>
       <div class="grid g2" style="margin-bottom:20px;grid-template-columns:1.3fr 1fr">
         <div class="card"><h3>Steps for a project in phase 1</h3>
@@ -715,7 +727,7 @@
   }
 
   // ---------- Iris ----------
-  const SUGG = ["Who should I invite to the kick-off?", "Fill in the kick-off doc", "Draft the invite", "Set up the weekly team meeting", "Write the summary", "Share the summary", "When is the next growth check-in?", "What does the guide ask about equity?", "What did we decide about all-electric?", "Who is the Story Champion?", "What's HGA's required LEED level for healthcare?"];
+  const SUGG = ["Who should I invite to the kick-off?", "Fill in the kick-off doc", "Draft the invite", "Set up the weekly team meeting", "Write the summary", "Share the summary", "Review the growth replies", "When is the next growth check-in?", "What does the guide ask about equity?", "What did we decide about all-electric?", "Who is the Story Champion?", "What's HGA's required LEED level for healthcare?"];
   function iris() {
     return `${mockLabel("The agent in Iris", "Where everything happens: there's no separate app. The PM and the project team talk to the project's Holistic Design Guide Agent in Iris, HGA's AI tool. The chat is scripted: try the suggestions.")}
       <div class="annot"><span><b>Phase 1:</b> each project's Holistic Design Guide Agent knows HGA's design guide and the project folder. Kick-off work goes to the Kick-off agent nested under it. Only the project team can open it.</span></div>
@@ -723,7 +735,7 @@
   }
   function renderChat() {
     const c = document.getElementById("chat"); if (!c) return;
-    if (!S.chat.length) S.chat.push({ai: true, html: `<div class="tool">Holistic Design Guide Agent → <b>Kick-off agent</b></div>Morning, Sam. I wrote the <b>kick-off summary</b> from yesterday's filled-in kick-off doc and your notes; it's waiting for you. Your private <b>Team growth notes</b> are drafted too.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the summary</button><button class="btn small ghost" data-view="kickdoc">Open the kick-off doc</button></div>`});
+    if (!S.chat.length) S.chat.push({ai: true, html: `<div class="tool">Holistic Design Guide Agent → <b>Kick-off agent</b></div>Morning, Sam. I wrote the <b>kick-off summary</b> from yesterday's filled-in kick-off doc and your notes; it's waiting for you. I also emailed the growth question to the people you manage; <b>3 replies</b> are drafted as notes, waiting for your approval.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the summary</button><button class="btn small ghost" data-ask="Review the growth replies">Review growth replies</button></div>`});
     c.innerHTML = `<div class="msgs" id="msgs">${S.chat.map(m => `<div class="bub ${m.ai ? "ai" : "me"}">${m.html}</div>`).join("")}</div>
       <div class="sugg">${SUGG.map(s => `<button data-ask="${esc(s)}">${esc(s)}</button>`).join("")}</div>
       <form class="chatin" id="chatform"><input id="chatq" placeholder="Message the Holistic Design Guide Agent…" aria-label="Message Iris"><button class="btn">Send</button></form>`;
@@ -748,9 +760,10 @@
     if (/approve/.test(ql)) { if (["drafted", "review"].includes(b.status)) setStatus("brief", "approved"); return k("approve_summary") + `The summary is approved. Say “Share the summary” when you're ready.`; }
     if (/summary|recap|write/.test(ql)) {
       if (!["drafted", "review"].includes(b.status)) return k("get_summary_status") + `The summary is already written, ${b.status === "shared" ? "approved and shared" : "approved, not yet shared"}.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the summary</button></div>`;
-      return k("write_summary") + `Done from the filled-in kick-off doc and your notes; the summary is waiting for you.<ul><li><b>Leads:</b> five named</li><li><b>Goals:</b> all-electric as the base concept; daylight in every exam room</li><li><b>Decisions:</b> 6 · <b>Next steps:</b> ${NEXT_STEPS.length}, listed with who and when</li></ul>Growth goals people shared went into your private Team growth notes, not the summary.<div class="acts"><button class="btn small green" data-approve="brief" data-fromchat="1">Approve it</button><button class="btn small ghost" data-doc="brief">Read it first</button></div>`;
+      return k("write_summary") + `Done from the filled-in kick-off doc and your notes; the summary is waiting for you.<ul><li><b>Leads:</b> five named</li><li><b>Goals:</b> all-electric as the base concept; daylight in every exam room</li><li><b>Decisions:</b> 6 · <b>Next steps:</b> ${NEXT_STEPS.length}, listed with who and when</li></ul>Growth goals aren't in the summary: they come by email and go to your private Team growth notes.<div class="acts"><button class="btn small green" data-approve="brief" data-fromchat="1">Approve it</button><button class="btn small ghost" data-doc="brief">Read it first</button></div>`;
     }
-    if (/growth|check-in|check in/.test(ql)) return k("get_growth_checkin") + `The next one is at the start of schematic design, <b>Feb 1</b>. I'll email you a reminder to check in with ${GROWTH.map(x => P(x[0]).split(" ")[0]).join(", ")} on the growth goals in your private notes. It's the only reminder I send: once per design phase, to you only.<div class="acts"><button class="btn small ghost" data-view="notes">Open Team growth notes</button></div>`;
+    if (/growth repl|review.*growth/.test(ql)) return k("draft_growth_notes") + `Three replies so far, each drafted as a note. Nothing goes into your private Team growth notes until you approve it.<table><thead><tr><th>Person</th><th>Wants to grow in</th><th>Chance on this project</th></tr></thead><tbody>${GROWTH.slice(0, 3).map(g => `<tr><td>${P(g[0])}</td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join("")}</tbody></table>Still waiting on: ${P(GROWTH[3][0])}.<div class="acts"><button class="btn small green" data-act="approvegrowth">Approve all 3</button><button class="btn small ghost" data-view="notes">Open Team growth notes</button></div>`;
+    if (/growth|check-in|check in/.test(ql)) return k("get_growth_checkin") + `The next one is at the start of schematic design, <b>Feb 1</b>. I'll email you a reminder to check in with ${GROWTH.map(x => P(x[0]).split(" ")[0]).join(", ")} on the growth goals in your private notes: once per design phase, to you only.<div class="acts"><button class="btn small ghost" data-view="notes">Open Team growth notes</button></div>`;
     if (/equit/.test(ql)) return g("search_design_guide") + `The guide asks the team to name an <b>Equity lead</b> at the internal kick-off, and to look for ways the project can advance HGA's equity commitments. For goals, its Design for Equitable Communities questions include:<ul><li>Who should influence the design of this project? Who might not be represented?</li><li>What relationships do you want to strengthen through this project?</li><li>What people-focused success outcomes will this project strive for?</li></ul>For Riverside, the team's draft equity goal is the community wellness room; Priya Shah is the Equity lead.<div class="src">Source: Field Guide to Holistic Design, p. 4 and the Design for Equitable Communities questions; this project's kick-off summary</div>`;
     if (/electric/.test(ql)) return g("search_project_folder") + `At the Jan 12 kick-off the team agreed to <b>carry all-electric into schematic design as the base concept</b>, to confirm after. Tom Becker is pricing it against gas. Status: internal; to confirm with the client.<div class="acts"><button class="btn small ghost" data-doc="brief">Open the summary</button></div><div class="src">Kick-off summary, section 7</div>`;
     if (/story champion/.test(ql)) return g("search_design_guide") + `<b>Priya Shah</b>. HGA's design guide (p. 4) says the Story Champion records the project's story as it evolves and works with marketing at regular points, and notes it can be a chance for less experienced staff.<div class="src">Source: Field Guide to Holistic Design, p. 4; this project's kick-off summary</div>`;
@@ -784,6 +797,8 @@
       render(); return;
     }
     if (ds.act === "copyinvite") toast("Invite copied, ready to paste into Outlook (simulated)");
+    if (ds.act === "approvegrowth") toast("Approved: added to your private Team growth notes (simulated)");
+    if (ds.act === "editgrowth") toast("Opens the note to edit before approving (simulated)");
   });
   document.addEventListener("submit", e => { if (e.target.id === "chatform") { e.preventDefault(); const q = document.getElementById("chatq").value.trim(); if (q) ask(q); } });
 
