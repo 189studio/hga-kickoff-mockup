@@ -5,7 +5,7 @@ window.CX_FILES = [
   "name": "Kick-off Summary (sample)",
   "ext": "docx",
   "web": false,
-  "size": "41 KB"
+  "size": "42 KB"
  },
  {
   "href": "files/Invite-with-Agenda-sample.docx",
@@ -20,12 +20,5 @@ window.CX_FILES = [
   "ext": "xlsx",
   "web": false,
   "size": "10 KB"
- },
- {
-  "href": "files/How-People-Use-It-open-in-browser.html",
-  "name": "How People Use It",
-  "ext": "html",
-  "web": true,
-  "size": "34 KB"
  }
 ];
